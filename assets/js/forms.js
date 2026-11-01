@@ -323,7 +323,16 @@ const CCSForms = (function () {
         // 1. Fail-safe local backup
         saveLeadLocally(payload);
 
-        // 2. Dispatch to Webhook / API
+        // 2. Dispatch Analytics Event (DPDP Compliant)
+        try {
+            if (window.CCSAnalytics && typeof window.CCSAnalytics.trackLeadSubmission === 'function') {
+                window.CCSAnalytics.trackLeadSubmission(payload);
+            }
+        } catch (analyticsErr) {
+            console.warn('[CCSForms] Analytics dispatch skipped:', analyticsErr);
+        }
+
+        // 3. Dispatch to Webhook / API
         try {
             await dispatchLeadPayload(payload);
             console.log('[CCSForms] Webhook received lead payload successfully.');
@@ -331,7 +340,7 @@ const CCSForms = (function () {
             console.warn('[CCSForms] Webhook dispatch bypassed or offline, lead safely persisted locally.', err);
         }
 
-        // 3. Render clean conversion confirmation state
+        // 4. Render clean conversion confirmation state
         setTimeout(() => {
             renderSuccessState(form, payload);
         }, 400);

@@ -33,9 +33,7 @@ PAGE_RULES = {
     # Informational & Legal
     "/about.html": {"priority": "0.7", "changefreq": "monthly"},
     "/contact.html": {"priority": "0.7", "changefreq": "monthly"},
-    "/terms-and-conditions.html": {"priority": "0.5", "changefreq": "monthly"},
     "/terms.html": {"priority": "0.5", "changefreq": "monthly"},
-    "/privacy-policy.html": {"priority": "0.5", "changefreq": "monthly"},
     "/privacy.html": {"priority": "0.5", "changefreq": "monthly"},
     "/data-policy.html": {"priority": "0.5", "changefreq": "monthly"},
 }
@@ -134,3 +132,4 @@ Sitemap: {CANONICAL_DOMAIN}/sitemap.xml
 if __name__ == '__main__':
     generate_sitemap()
     generate_robots()
+

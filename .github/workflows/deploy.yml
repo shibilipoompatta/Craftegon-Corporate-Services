@@ -44,6 +44,7 @@ jobs:
       - name: Step 4: Verify Site Integrity & Structured Data Schemas
         run: |
           python verify_site.py
+          python audit_production_health.py
 
       - name: Step 5: Build Production Sitemap & Robots Configuration
         run: |

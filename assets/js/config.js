@@ -27,6 +27,11 @@
         enableLocalStorageBackup: true,
         localStorageKey: 'ccs_lead_intakes',
 
+        // Analytics & Conversion Tracking (GA4 & GTM)
+        gaMeasurementId: window.CCS_GA_MEASUREMENT_ID || 'G-CRAFTEGON2026',
+        gtmId: window.CCS_GTM_ID || '',
+        enableAnalytics: true,
+
         // SLA & Performance
         callbackPromiseMinutes: 10,
         enableDebugLogging: false

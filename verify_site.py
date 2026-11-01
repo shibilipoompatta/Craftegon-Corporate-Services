@@ -65,6 +65,8 @@ def verify():
     mandatory_disclaimer_snippet = "CraftEgon Corporate Services (CCS) is a corporate technology, compliance, and management platform"
     disclaimer_missing = []
     forms_missing = []
+    analytics_missing = []
+    config_missing = []
     
     for f in html_files:
         with open(f, encoding="utf-8") as fh:
@@ -76,17 +78,28 @@ def verify():
         if "/assets/js/forms.js" not in content and "forms.js" not in content:
             forms_missing.append(f)
 
+        if "/assets/js/analytics.js" not in content and "analytics.js" not in content:
+            analytics_missing.append(f)
+
+        if "/assets/js/config.js" not in content and "config.js" not in content:
+            config_missing.append(f)
+
     if disclaimer_missing:
         print(f"  [ERROR] Missing Regulatory Disclaimer in {len(disclaimer_missing)} files: {disclaimer_missing[:5]}...")
         failed = True
     else:
         print(f"  [OK] All {len(html_files)} HTML pages contain the mandatory regulatory notice.")
 
-    if forms_missing:
-        print(f"  [ERROR] Missing forms.js script in {len(forms_missing)} files: {forms_missing[:5]}...")
+    if forms_missing or analytics_missing or config_missing:
+        if forms_missing:
+            print(f"  [ERROR] Missing forms.js script in {len(forms_missing)} files: {forms_missing[:5]}...")
+        if analytics_missing:
+            print(f"  [ERROR] Missing analytics.js script in {len(analytics_missing)} files: {analytics_missing[:5]}...")
+        if config_missing:
+            print(f"  [ERROR] Missing config.js script in {len(config_missing)} files: {config_missing[:5]}...")
         failed = True
     else:
-        print(f"  [OK] All {len(html_files)} HTML pages include forms.js.")
+        print(f"  [OK] All {len(html_files)} HTML pages include config.js, forms.js, and analytics.js.")
 
     # 3. Technical SEO, Open Graph & JSON-LD Structured Data
     print("\n[3/6] Verifying Technical SEO, Metadata & JSON-LD Schemas...")
