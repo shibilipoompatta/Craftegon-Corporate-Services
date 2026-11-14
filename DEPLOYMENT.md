@@ -149,3 +149,4 @@ flowchart LR
 In compliance with the Advocates Act, 1961 and ICAI/ICSI statutory guidelines, all public pages must preserve the standardized regulatory notice in the global footer:
 
 > **Regulatory Notice:** CraftEgon Corporate Services (CCS) is a corporate technology, compliance, and management platform. CCS is not a law firm and does not provide court litigation or judicial representation before courts or tribunals. All court litigation and tribunal appearances are executed exclusively through independent, licensed advocates or associate law firms in accordance with the Advocates Act, 1961. Statutory audits, tax certifications, and regulated professional services are fulfilled by qualified, independent Chartered Accountants, Company Secretaries, and registered professionals in compliance with ICAI, ICSI, and statutory guidelines.
+
