@@ -1,698 +1,614 @@
+# -*- coding: utf-8 -*-
 """
 build_knowledge_pages.py
-Compiles dedicated, SEO-optimized standalone Knowledge Guide pages into /knowledge/
-from data/craftegon-knowledge-hub.json.
+Compiles dedicated Sovereign Telemetry (v3) Knowledge Guide pages in Gazette polarity
+into /knowledge/ from data/craftegon-knowledge-hub.json.
+Generates:
+  - /knowledge/index.html (with client-side filter/search wired to knowledge-hub.js)
+  - 11 /knowledge/<slug>.html standalone statutory manuals
 """
 
+import html
 import json
 import os
-import html
 import re
+from urllib.parse import quote
+
+from shared_chrome import (
+    BRAND,
+    EMAIL,
+    LEGAL_ENTITY,
+    PHONE_DISPLAY,
+    PHONE_HREF,
+    WA_URL,
+    render_footer,
+    render_head,
+    render_header,
+)
+
+CANONICAL_DOMAIN = "https://corporateservices.craftegon.com"
 
 CATEGORY_HUBS = {
-    "business-setup": {"name": "Business Setup & Formation", "hub_url": "/business-setup/"},
-    "gst-advisory": {"name": "GST Advisory & Filings", "hub_url": "/gst-advisory/"},
-    "corporate-governance": {"name": "Corporate Governance & MCA", "hub_url": "/corporate-governance/"},
-    "direct-tax": {"name": "Direct Tax & TDS Advisory", "hub_url": "/direct-tax/"},
-    "brand-protection": {"name": "Brand Protection & Trademarks", "hub_url": "/brand-protection/"},
-    "workforce-digital": {"name": "Workforce & Digital Infrastructure", "hub_url": "/workforce-digital/"}
+    "business-setup": {
+        "name": "Business Setup & Formation",
+        "short": "Business Setup",
+        "hub_url": "/business-setup/",
+        "code": "HUB-01",
+    },
+    "gst-advisory": {
+        "name": "GST Advisory & Filings",
+        "short": "GST Advisory",
+        "hub_url": "/gst-advisory/",
+        "code": "HUB-02",
+    },
+    "corporate-governance": {
+        "name": "Corporate Governance & MCA",
+        "short": "MCA & Governance",
+        "hub_url": "/corporate-governance/",
+        "code": "HUB-03",
+    },
+    "direct-tax": {
+        "name": "Direct Tax & TDS Advisory",
+        "short": "Direct Tax",
+        "hub_url": "/direct-tax/",
+        "code": "HUB-04",
+    },
+    "brand-protection": {
+        "name": "Brand Protection & Trademarks",
+        "short": "Trademark & IP",
+        "hub_url": "/brand-protection/",
+        "code": "HUB-05",
+    },
+    "workforce-digital": {
+        "name": "Workforce & Digital Infrastructure",
+        "short": "Workforce & DPDP",
+        "hub_url": "/workforce-digital/",
+        "code": "HUB-06",
+    },
 }
 
-NAVBAR_HTML = """
-    <!-- Top Announcement Bar -->
-    <div class="bg-gradient-to-r from-brand-sky to-brand-skyHover text-white text-xs md:text-sm py-2 px-4 text-center font-medium shadow-sm flex items-center justify-center gap-2">
-        <span>🚀 <strong>Special Offer:</strong> Get 20% OFF MCA Filing &amp; Free Expert Consultation this week!</span>
-        <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20want%20to%20claim%20the%2020%25%20OFF%20MCA%20Filing%20offer." target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-goldLight font-bold transition ml-2">Claim Offer &rarr;</a>
-    </div>
+FILTER_CATEGORIES = [
+    ("all", "All Manuals"),
+    ("business-setup", "Business Setup"),
+    ("gst-advisory", "GST Advisory"),
+    ("corporate-governance", "MCA & Governance"),
+    ("direct-tax", "Direct Tax"),
+    ("brand-protection", "Trademark & IP"),
+    ("workforce-digital", "Workforce & DPDP"),
+]
 
-    <!-- Header Navigation -->
-    <header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-            <a href="/" class="flex items-center gap-3 group">
-                <div class="w-10 h-10 bg-gradient-to-tr from-brand-sky to-brand-gold rounded-xl flex items-center justify-center text-white font-black text-xl shadow-md group-hover:scale-105 transition">
-                    C
-                </div>
-                <div class="flex flex-col">
-                    <span class="font-extrabold text-base tracking-tight text-brand-dark group-hover:text-brand-sky transition">CRAFTEGON</span>
-                    <span class="text-[10px] tracking-widest text-slate-500 font-semibold uppercase">Corporate Services</span>
-                </div>
-            </a>
 
-            <!-- Desktop Nav Links -->
-            <nav class="hidden lg:flex items-center gap-6 text-sm font-semibold text-slate-700">
-                <a href="/business-setup/" class="hover:text-brand-sky transition">Business Setup</a>
-                <a href="/gst-advisory/" class="hover:text-brand-sky transition">GST Advisory</a>
-                <a href="/corporate-governance/" class="hover:text-brand-sky transition">Governance &amp; MCA</a>
-                <a href="/direct-tax/" class="hover:text-brand-sky transition">Direct Tax</a>
-                <a href="/brand-protection/" class="hover:text-brand-sky transition">Brand &amp; IP</a>
-                <a href="/workforce-digital/" class="hover:text-brand-sky transition">Workforce &amp; Digital</a>
-            </nav>
+def sanitize_text(text):
+    """Strip emojis, replace em/en dashes, and normalize currency/quote typography."""
+    if text is None:
+        return ""
+    s = str(text)
+    s = s.replace("\u2014", " - ").replace("\u2013", " - ")
+    s = s.replace("\u2018", "'").replace("\u2019", "'")
+    s = s.replace("\u201c", '"').replace("\u201d", '"')
+    s = s.replace("\u2026", "...")
+    s = s.replace("\u20b9", "INR ")
+    s = re.sub(
+        r"[\U0001F000-\U0001FFFF\u2600-\u27BF\u2300-\u23FF\u2B00-\u2BFF\uFE0F\u200D]",
+        "",
+        s,
+    )
+    s = re.sub(r"  +", " ", s).strip()
+    return s
 
-            <!-- Actions -->
-            <div class="hidden sm:flex items-center gap-4">
-                <a href="tel:+918606918247" class="text-xs font-bold text-slate-700 hover:text-brand-sky flex items-center gap-1.5">
-                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                    <span>Desk: +91 86069 18247</span>
-                </a>
-                <a href="/experts.html" class="bg-brand-sky hover:bg-brand-skyHover text-white text-xs font-bold px-4 py-2.5 rounded-lg shadow-sm hover:shadow transition">
-                    Book Consultation
-                </a>
-            </div>
 
-            <!-- Mobile Menu Toggle Button -->
-            <button id="mobileMenuBtn" aria-label="Toggle Navigation Menu" class="lg:hidden p-2 rounded-lg text-slate-600 hover:text-brand-sky hover:bg-slate-100 transition min-touch flex items-center justify-center">
-                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
-                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-                </svg>
-            </button>
-        </div>
+def esc(text):
+    return html.escape(sanitize_text(text), quote=True)
 
-        <!-- Mobile Drawer Navigation -->
-        <div id="mobileMenu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 pt-3 pb-6 space-y-3 shadow-xl">
-            <a href="/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">&larr; Home</a>
-            <a href="/business-setup/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Business Setup &amp; Formation</a>
-            <a href="/gst-advisory/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">GST Advisory &amp; Filings</a>
-            <a href="/corporate-governance/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Corporate Governance &amp; MCA</a>
-            <a href="/direct-tax/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Direct Tax &amp; TDS</a>
-            <a href="/brand-protection/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Brand Protection &amp; Trademarks</a>
-            <a href="/workforce-digital/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Workforce &amp; Digital Infrastructure</a>
-            <a href="/knowledge/" class="block text-sm font-semibold text-brand-sky py-2 border-b border-slate-100">Knowledge Hub</a>
-            <a href="/experts.html" class="flex text-sm font-semibold text-brand-sky py-2 border-b border-slate-100 items-center justify-between">
-                <span>Talk to CA/CS Experts</span>
-                <span class="bg-brand-goldLight text-brand-gold text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Live</span>
-            </a>
-            <div class="pt-2 flex flex-col gap-2">
-                <a href="tel:+918606918247" class="block w-full text-center bg-slate-100 text-slate-800 font-bold text-sm py-2.5 rounded-lg border border-slate-200">
-                    📞 Call: +91 86069 18247
-                </a>
-            </div>
-        </div>
-    </header>
-"""
 
-FOOTER_HTML = """
-    <!-- Global Footer -->
-    <footer class="bg-slate-900 text-slate-400 text-xs pt-16 pb-12 border-t border-slate-800 mt-20">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-8 mb-12">
-                <!-- Brand Summary -->
-                <div class="lg:col-span-2 space-y-4">
-                    <div class="flex items-center gap-3">
-                        <div class="w-9 h-9 bg-gradient-to-tr from-brand-sky to-brand-gold rounded-xl flex items-center justify-center text-white font-black text-lg">
-                            C
-                        </div>
-                        <span class="text-white font-extrabold text-base tracking-tight">CRAFTEGON CORPORATE SERVICES</span>
-                    </div>
-                    <p class="text-slate-400 text-xs leading-relaxed max-w-sm">
-                        Enterprise LegalTech &amp; Compliance Management Platform. Fast-tracking corporate registrations, indirect &amp; direct taxation, regulatory secretarial audits, and trademark filings for Indian and global enterprises.
-                    </p>
-                    <div class="pt-2 text-slate-300 font-medium space-y-1">
-                        <div>🏢 <strong>HQ:</strong> Markaz Knowledge City, Calicut, Kerala 673580</div>
-                        <div>📞 <strong>Grievance / Helpline:</strong> <a href="tel:+918606918247" class="text-brand-sky hover:underline">+91 86069 18247</a></div>
-                        <div>💬 <strong>WhatsApp Priority:</strong> <a href="https://wa.me/918606918247" class="text-emerald-400 hover:underline">+91 86069 18247</a></div>
-                    </div>
-                </div>
+def build_wa_href(message):
+    return f"{WA_URL}?text={quote(sanitize_text(message), safe='')}"
 
-                <!-- Strategic Practice Hubs -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Practice Hubs</h4>
-                    <ul class="space-y-2.5">
-                        <li><a href="/business-setup/" class="hover:text-white transition">Business Setup &amp; Incorporation</a></li>
-                        <li><a href="/gst-advisory/" class="hover:text-white transition">GST Advisory &amp; Return Filing</a></li>
-                        <li><a href="/corporate-governance/" class="hover:text-white transition">Corporate Governance &amp; MCA</a></li>
-                        <li><a href="/direct-tax/" class="hover:text-white transition">Direct Tax &amp; TDS Filings</a></li>
-                        <li><a href="/brand-protection/" class="hover:text-white transition">Brand Protection &amp; Trademarks</a></li>
-                        <li><a href="/workforce-digital/" class="hover:text-white transition">Workforce &amp; Digital Infrastructure</a></li>
-                    </ul>
-                </div>
 
-                <!-- Knowledge Hub -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Knowledge Guides</h4>
-                    <ul class="space-y-2.5">
-                        <li><a href="/knowledge/pvt-ltd-incorporation-guide.html" class="hover:text-white transition">Pvt Ltd Incorporation Manual</a></li>
-                        <li><a href="/knowledge/gst-registration-guide.html" class="hover:text-white transition">GST Registration &amp; ITC Guide</a></li>
-                        <li><a href="/knowledge/trademark-registration-guide.html" class="hover:text-white transition">Trademark Search &amp; TM-A Filing</a></li>
-                        <li><a href="/knowledge/annual-roc-filing-guide.html" class="hover:text-white transition">Annual ROC Compliance (AOC-4)</a></li>
-                        <li><a href="/knowledge/corporate-itr-tax-audit-guide.html" class="hover:text-white transition">Corporate ITR &amp; Tax Audit</a></li>
-                        <li><a href="/knowledge/dpdp-compliance-guide.html" class="hover:text-white transition">DPDP Act 2023 Implementation</a></li>
-                    </ul>
-                </div>
+def render_related_guides(current_guide, all_guides):
+    """Render up to 3 related statutory manuals prioritizing the same category."""
+    cur_slug = current_guide.get("slug", "")
+    cur_cat = current_guide.get("category", "")
+    same_cat = [g for g in all_guides if g.get("slug") != cur_slug and g.get("category") == cur_cat]
+    other_cat = [g for g in all_guides if g.get("slug") != cur_slug and g.get("category") != cur_cat]
+    picks = (same_cat + other_cat)[:3]
+    if not picks:
+        return ""
 
-                <!-- Corporate Legal Links -->
-                <div>
-                    <h4 class="text-white font-bold text-sm mb-4 uppercase tracking-wider">Corporate &amp; Legal</h4>
-                    <ul class="space-y-2.5">
-                        <li><a href="/about.html" class="hover:text-white transition">About CraftEgon</a></li>
-                        <li><a href="/contact.html" class="hover:text-white transition">Contact &amp; Grievances</a></li>
-                        <li><a href="/experts.html" class="hover:text-white transition">Empaneled CA/CS Directory</a></li>
-                        <li><a href="/terms-and-conditions.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
-                        <li><a href="/privacy-policy.html" class="hover:text-white transition">Privacy Policy</a></li>
-                        <li><a href="/data-policy.html" class="hover:text-white transition">Data Protection Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-
-            <!-- Mandatory Statutory Regulatory Notice -->
-            <div class="pt-8 border-t border-slate-800 text-[11px] leading-relaxed text-slate-500">
-                <p>
-                    <strong>Regulatory Notice:</strong> CraftEgon Corporate Services (CCS) is a corporate technology, compliance, and management platform. CCS is not a law firm and does not provide court litigation or judicial representation before courts or tribunals. All court litigation and tribunal appearances are executed exclusively through independent, licensed advocates or associate law firms in accordance with the Advocates Act, 1961. Statutory audits, tax certifications, and regulated professional services are fulfilled by qualified, independent Chartered Accountants, Company Secretaries, and registered professionals in compliance with ICAI, ICSI, and statutory guidelines.
-                </p>
-                <div class="mt-4 flex flex-col sm:flex-row items-center justify-between gap-2 text-slate-600">
-                    <div>&copy; 2026 CraftEgon Corporate Services Private Limited. All Rights Reserved.</div>
-                    <div class="flex items-center gap-4">
-                        <a href="/privacy-policy.html" class="hover:underline">Privacy Policy</a>
-                        <span>&middot;</span>
-                        <a href="/terms-and-conditions.html" class="hover:underline">Terms of Service</a>
-                        <span>&middot;</span>
-                        <a href="/data-policy.html" class="hover:underline">Data Policy</a>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Unified Mobile Sticky Bottom Action Bar (<768px) -->
-    <div id="ccs-mobile-sticky-bar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center gap-3 shadow-2xl">
-        <a href="tel:+918606918247" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs py-3 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2 transition min-touch">
-            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            <span>Talk to CA/CS</span>
-        </a>
-        <a href="https://wa.me/918606918247?text=Hi%20Craftegon,%20I%20need%20assistance%20with%20corporate%20compliance" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition min-touch">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <span>Instant WhatsApp</span>
-        </a>
-    </div>
-
-    <!-- Desktop Floating WhatsApp Widget (>=768px) -->
-    <aside id="ccs-desktop-floating-cta" aria-label="WhatsApp Consultation Support" class="hidden md:block fixed bottom-6 right-6 z-40">
-        <a href="https://wa.me/918606918247?text=Hi%20Craftegon,%20I%20need%20assistance%20with%20corporate%20compliance" target="_blank" rel="noopener noreferrer" aria-label="Chat with CA/CS on WhatsApp" class="flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-105 group">
-            <span class="relative flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
-            </span>
-            <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <div class="text-left font-sans">
-                <span class="block text-[10px] text-emerald-100 uppercase tracking-wider font-semibold">Verified Online</span>
-                <span class="block text-xs font-bold leading-tight">Chat with CA/CS</span>
-            </div>
-        </a>
-    </aside>
-
-"""
-
-GUIDE_SCRIPTS = """
-    <!-- Knowledge Guide Interactive Scripts -->
-    <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/config.js"></script>
-<script src="/assets/js/forms.js"></script>
-    <script src="/assets/js/knowledge-hub.js"></script>
-    <script>
-        // Toggle FAQ accordions
-        function toggleFaq(index) {
-            var answer = document.getElementById('faq-answer-' + index);
-            var icon = document.getElementById('faq-icon-' + index);
-            if (answer) {
-                var isHidden = answer.classList.contains('hidden');
-                answer.classList.toggle('hidden');
-                if (icon) {
-                    icon.style.transform = isHidden ? 'rotate(180deg)' : 'rotate(0deg)';
-                }
-            }
-        }
-
-        // Mobile nav toggle
-        var mobBtn = document.getElementById('mobileMenuBtn');
-        var mobMenu = document.getElementById('mobileMenu');
-        if (mobBtn && mobMenu) {
-            mobBtn.addEventListener('click', function() {
-                mobMenu.classList.toggle('hidden');
-            });
-        }
-
-        // Sidebar consultation submission
-        function handleSidebarSubmit(e) {
-            e.preventDefault();
-            var form = e.target;
-            var btn = document.getElementById('sidebarSubmitBtn');
-            var data = Object.fromEntries(new FormData(form));
-
-            btn.disabled = true;
-            btn.innerHTML = 'Connecting to Legal Desk...';
-
-            var waMsg = encodeURIComponent(
-                '*Craftegon Knowledge Hub Inquiry*\\n' +
-                '• Name: ' + data.name + '\\n' +
-                '• Phone: ' + data.phone + '\\n' +
-                '• Topic: ' + data.service + '\\n' +
-                '• Desk: Requesting 10-Minute CA Consultation'
-            );
-
-            setTimeout(function() {
-                window.open('https://wa.me/918606918247?text=' + waMsg, '_blank');
-                btn.disabled = false;
-                btn.innerHTML = 'Connected! Thank you.';
-                btn.classList.add('bg-emerald-600');
-                form.reset();
-            }, 500);
-        }
-    </script>
-"""
-
-INDEX_SCRIPTS = """
-    <script src="/assets/js/main.js"></script>
-    <script src="/assets/js/config.js"></script>
-<script src="/assets/js/forms.js"></script>
-    <script src="/assets/js/knowledge-hub.js"></script>
-    <script>
-        var mobBtn = document.getElementById('mobileMenuBtn');
-        var mobMenu = document.getElementById('mobileMenu');
-        if (mobBtn && mobMenu) {
-            mobBtn.addEventListener('click', function() {
-                mobMenu.classList.toggle('hidden');
-            });
-        }
-    </script>
-"""
-
-def generate_guide_page(guide):
-    title = html.escape(guide['title'])
-    meta_desc = html.escape(guide['meta_description'])
-    slug = guide['slug']
-    cat_key = guide.get('category', 'business-setup')
-    cat_info = CATEGORY_HUBS.get(cat_key, {"name": "Corporate Compliance", "hub_url": "/"})
-    hub_name = html.escape(cat_info['name'])
-    hub_url = cat_info['hub_url']
-    sections = guide.get('detailed_sections', {})
-
-    # Steps HTML
-    steps_html = ""
-    for s in sections.get('step_by_step_procedure', []):
-        steps_html += f"""
-        <div class="flex gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm hover:border-brand-sky/40 transition">
-            <div class="w-10 h-10 rounded-xl bg-brand-sky text-white flex items-center justify-center font-extrabold text-base shrink-0 shadow-sm">
-                {s['step']}
-            </div>
+    cards = []
+    for g in picks:
+        cat_info = CATEGORY_HUBS.get(g.get("category", ""), {"short": "Statutory Manual"})
+        g_slug = g.get("slug", "")
+        cards.append(
+            f"""          <article class="ccs-frame p-5 flex flex-col justify-between gap-3">
             <div>
-                <h4 class="text-base font-bold text-brand-dark mb-1">{html.escape(s['title'])}</h4>
-                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">{html.escape(s['detail'])}</p>
+              <div class="flex items-center justify-between gap-2 mb-2">
+                <span class="ccs-mono-tag ccs-badge-ice">{esc(cat_info['short'])}</span>
+                <span class="ccs-mono-tag text-ink-muted">{esc(g.get('read_time', '6 min read'))}</span>
+              </div>
+              <h3 class="text-base font-bold text-ink-primary leading-snug">
+                <a href="/knowledge/{esc(g_slug)}.html" class="hover:text-ice transition-colors">{esc(g.get('title', ''))}</a>
+              </h3>
             </div>
+            <a href="/knowledge/{esc(g_slug)}.html" class="ccs-link text-xs font-semibold min-h-[44px] inline-flex items-center">Read Manual</a>
+          </article>"""
+        )
+
+    return f"""    <section aria-labelledby="related-heading" class="py-12 border-t border-hairline">
+      <div class="ccs-container">
+        <div class="flex flex-wrap items-end justify-between gap-4 mb-6">
+          <div>
+            <p class="ccs-mono-tag text-brass">CROSS-REFERENCE INDEX</p>
+            <h2 id="related-heading" class="text-2xl font-bold text-ink-primary mt-1">Related Statutory Manuals</h2>
+          </div>
+          <a href="/knowledge/" class="ccs-link text-xs font-semibold min-h-[44px] inline-flex items-center">View All {len(all_guides)} Manuals</a>
         </div>
-        """
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-5">
+{chr(10).join(cards)}
+        </div>
+      </div>
+    </section>"""
 
-    # Eligibility HTML
-    eligibility_html = "".join([f'<li class="flex items-start gap-2.5 text-xs sm:text-sm text-slate-700"><span class="text-emerald-500 font-bold shrink-0">✓</span><span>{html.escape(item)}</span></li>' for item in sections.get('eligibility', [])])
 
-    # Documents HTML
-    docs_html = "".join([f'<div class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 text-xs text-slate-700 font-medium"><span class="text-brand-sky font-bold shrink-0">📄</span><span>{html.escape(item)}</span></div>' for item in sections.get('required_documents', [])])
+def generate_guide_page(guide, all_guides):
+    raw_title = sanitize_text(guide.get("title", "Statutory Manual"))
+    title = esc(raw_title)
+    meta_desc = sanitize_text(guide.get("meta_description", ""))
+    slug = guide.get("slug", "")
+    cat_key = guide.get("category", "business-setup")
+    cat_info = CATEGORY_HUBS.get(
+        cat_key,
+        {"name": "Corporate Compliance", "short": "Compliance", "hub_url": "/business-setup/", "code": "HUB-00"},
+    )
+    hub_name = esc(cat_info["name"])
+    hub_short = esc(cat_info["short"])
+    hub_url = cat_info["hub_url"]
+    hub_code = esc(cat_info["code"])
+    read_time = esc(guide.get("read_time", "6 min read"))
+    last_updated = esc(guide.get("last_updated", "2026-10-31"))
+    sections = guide.get("detailed_sections", {})
+    overview = esc(sections.get("overview", ""))
+    canonical_url = f"{CANONICAL_DOMAIN}/knowledge/{slug}.html"
+    wa_href = build_wa_href(f"Hi CraftEgon, I have a question regarding: {raw_title}")
 
-    # Compliance Checklist Table
-    compliance_rows = "".join([f'<tr class="border-b border-slate-100 hover:bg-slate-50 transition"><td class="py-3 px-4 font-bold text-brand-dark text-xs whitespace-nowrap">{html.escape(item.get("timeline", ""))}</td><td class="py-3 px-4 text-slate-600 text-xs">{html.escape(item.get("compliance", ""))}</td></tr>' for item in sections.get('compliance_checklist', [])])
+    # 01 Eligibility
+    eligibility_items = []
+    for item in sections.get("eligibility", []):
+        eligibility_items.append(
+            f"""              <li class="flex items-start gap-3">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" class="text-ice shrink-0 mt-1" aria-hidden="true"><path d="M5 13l4 4L19 7"/></svg>
+                <span class="text-sm text-ink-secondary leading-relaxed">{esc(item)}</span>
+              </li>"""
+        )
+    eligibility_html = "\n".join(eligibility_items)
 
-    # FAQs HTML
-    faqs_html = ""
-    for idx, f in enumerate(guide.get('faqs', [])):
-        faqs_html += f"""
-        <div class="border border-slate-200 rounded-xl overflow-hidden bg-white">
-            <button onclick="toggleFaq({idx})" class="w-full text-left px-5 py-4 font-bold text-xs sm:text-sm text-brand-dark flex items-center justify-between hover:bg-slate-50 transition">
-                <span>{html.escape(f['question'])}</span>
-                <span id="faq-icon-{idx}" class="text-slate-400 font-bold ml-2 transition-transform transform">▼</span>
-            </button>
-            <div id="faq-answer-{idx}" class="hidden px-5 pb-4 text-xs sm:text-sm text-slate-600 leading-relaxed border-t border-slate-100 pt-3">
-                {html.escape(f['answer'])}
+    # 02 Step-by-Step Procedure
+    step_cards = []
+    for s in sections.get("step_by_step_procedure", []):
+        step_num = f"{int(s.get('step', 0)):02d}"
+        step_cards.append(
+            f"""              <article class="ccs-frame-elevated rounded-md p-5 flex items-start gap-4">
+                <span class="ccs-mono-tag ccs-badge-brass shrink-0 mt-0.5 tabular-nums">STEP {step_num}</span>
+                <div class="min-w-0">
+                  <h3 class="text-base font-bold text-ink-primary">{esc(s.get('title', ''))}</h3>
+                  <p class="text-sm text-ink-secondary leading-relaxed mt-1.5">{esc(s.get('detail', ''))}</p>
+                </div>
+              </article>"""
+        )
+    steps_html = "\n".join(step_cards)
+
+    # 03 Mandatory Documents
+    doc_cards = []
+    for idx, doc_item in enumerate(sections.get("required_documents", []), start=1):
+        doc_cards.append(
+            f"""              <li class="ccs-frame-elevated rounded-md p-4 flex items-start gap-3">
+                <span class="ccs-mono-tag text-ice shrink-0 mt-0.5 tabular-nums">D{idx:02d}</span>
+                <span class="text-sm text-ink-secondary leading-relaxed">{esc(doc_item)}</span>
+              </li>"""
+        )
+    docs_html = "\n".join(doc_cards)
+
+    # 04 Compliance Timeline Table
+    compliance_rows = []
+    for item in sections.get("compliance_checklist", []):
+        compliance_rows.append(
+            f"""                  <tr class="border-b border-hairline">
+                    <td class="py-3 px-4 font-mono text-xs text-ink-primary whitespace-nowrap tabular-nums">{esc(item.get('timeline', ''))}</td>
+                    <td class="py-3 px-4 text-sm text-ink-secondary leading-relaxed">{esc(item.get('compliance', ''))}</td>
+                  </tr>"""
+        )
+    compliance_html = "\n".join(compliance_rows)
+
+    # 05 FAQs (delegated data-faq-target accordion - zero inline onclick)
+    faq_blocks = []
+    for idx, faq in enumerate(guide.get("faqs", [])):
+        panel_id = f"faq-{slug}-{idx}"
+        faq_blocks.append(
+            f"""              <div class="ccs-frame rounded-md overflow-hidden">
+                <button type="button" data-faq-target="{esc(panel_id)}" aria-expanded="false" aria-controls="{esc(panel_id)}" class="w-full text-left px-5 py-4 min-h-[48px] flex items-center justify-between gap-4 text-sm font-semibold text-ink-primary hover:bg-elevated transition-colors">
+                  <span>{esc(faq.get('question', ''))}</span>
+                  <span data-faq-icon class="ccs-mono-tag text-ice shrink-0" aria-hidden="true">+</span>
+                </button>
+                <div id="{esc(panel_id)}" class="ccs-faq-panel px-5 pb-4 pt-3 border-t border-hairline text-sm text-ink-secondary leading-relaxed" hidden>
+                  {esc(faq.get('answer', ''))}
+                </div>
+              </div>"""
+        )
+    faqs_html = "\n".join(faq_blocks)
+
+    head = render_head(
+        title=f"{raw_title} | CraftEgon Knowledge Hub",
+        description=meta_desc,
+        canonical_url=canonical_url,
+        polarity="gazette",
+    )
+    header = render_header(active="knowledge")
+    related = render_related_guides(guide, all_guides)
+    footer = render_footer(include_knowledge=False)
+
+    return f"""{head}
+<body class="ccs-grid-backdrop min-h-screen flex flex-col">
+{header}
+
+  <main id="main-content" class="flex-grow">
+    <section class="py-10 md:py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-ink-muted">
+            <li><a href="/" class="hover:text-ice transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="/knowledge/" class="hover:text-ice transition-colors">Knowledge Hub</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="{hub_url}" class="hover:text-ice transition-colors">{hub_short}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink-primary truncate max-w-xs">{title}</li>
+          </ol>
+        </nav>
+
+        <div class="ccs-frame ccs-strata-plate rounded-md p-6 sm:p-10">
+          <div class="flex flex-wrap items-center gap-2.5 mb-5">
+            <span class="ccs-mono-tag ccs-badge-ice">{hub_code} | {hub_short}</span>
+            <span class="ccs-mono-tag ccs-badge-brass">UPDATED {last_updated}</span>
+            <span class="ccs-mono-tag text-ink-muted">{read_time}</span>
+          </div>
+
+          <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-ink-primary tracking-tight leading-tight max-w-4xl">{title}</h1>
+
+          <div class="ccs-prose mt-4">
+            <p class="text-base text-ink-secondary">{overview}</p>
+          </div>
+
+          <div class="mt-6 pt-6 border-t border-hairline flex flex-wrap items-center justify-between gap-4">
+            <div class="text-xs text-ink-muted">
+              <p class="font-semibold text-ink-primary">{BRAND} Reference Desk</p>
+              <p class="mt-0.5">Informational statutory summary. Regulated filings are executed by empaneled ICAI / ICSI / IP professionals.</p>
             </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <a href="#dispatch" class="ccs-btn-primary text-xs">Coordinate Filing</a>
+              <a href="{wa_href}" target="_blank" rel="noopener noreferrer" data-contextual-wa class="ccs-btn-ghost text-xs">Ask Desk on WhatsApp</a>
+            </div>
+          </div>
         </div>
-        """
+      </div>
+    </section>
 
-    page_html = f"""<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{title} | CraftEgon Knowledge Hub</title>
-    <meta name="description" content="{meta_desc}">
-    <link rel="canonical" href="https://corporateservices.craftegon.com/knowledge/{slug}.html" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Production Compiled Stylesheets -->
-    <link rel="stylesheet" href="/assets/css/output.css" />
-    <link rel="stylesheet" href="/assets/css/theme.css" />
-</head>
-<body class="bg-slate-50 text-brand-dark font-sans antialiased min-h-screen flex flex-col justify-between">
-
-{NAVBAR_HTML}
-
-    <!-- Main Content Container -->
-    <main class="flex-grow py-10 md:py-14">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Breadcrumbs -->
-            <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6 font-medium" aria-label="Breadcrumb">
-                <a href="/" class="hover:text-brand-sky transition">Home</a>
-                <span>/</span>
-                <a href="/knowledge/" class="hover:text-brand-sky transition">Knowledge Hub</a>
-                <span>/</span>
-                <a href="{hub_url}" class="hover:text-brand-sky transition">{hub_name}</a>
-                <span>/</span>
-                <span class="text-slate-800 font-semibold truncate max-w-xs">{title}</span>
+    <section class="py-10 md:py-14">
+      <div class="ccs-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-start">
+          <div class="lg:col-span-8 space-y-10 min-w-0">
+            <nav aria-label="In this manual" class="ccs-frame rounded-md p-6">
+              <p class="ccs-mono-tag text-brass mb-3">TABLE OF CONTENTS</p>
+              <ol class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-sm font-medium">
+                <li><a href="#eligibility" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">01</span>Eligibility &amp; Prerequisites</a></li>
+                <li><a href="#procedure" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">02</span>Step-by-Step Procedure</a></li>
+                <li><a href="#documents" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">03</span>Mandatory Documents</a></li>
+                <li><a href="#compliance" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">04</span>Compliance Windows</a></li>
+                <li><a href="#faqs" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">05</span>Frequently Asked Questions</a></li>
+                <li><a href="#dispatch" class="ccs-link min-h-[44px] inline-flex items-center gap-2"><span class="ccs-mono-tag text-ink-muted">06</span>Direct Coordination Brief</a></li>
+              </ol>
             </nav>
 
-            <!-- Guide Header Hero -->
-            <div class="bg-white rounded-3xl p-6 sm:p-10 border border-slate-200 shadow-sm mb-10">
-                <div class="flex flex-wrap items-center gap-2 mb-4">
-                    <span class="bg-brand-skyLight text-brand-sky text-xs font-bold px-3 py-1 rounded-full uppercase tracking-wider">
-                        {hub_name}
-                    </span>
-                    <span class="bg-slate-100 text-slate-600 text-xs font-medium px-3 py-1 rounded-full">
-                        ⏱️ {guide.get('read_time', '6 min read')}
-                    </span>
-                    <span class="bg-emerald-50 text-emerald-700 text-xs font-semibold px-3 py-1 rounded-full">
-                        Verified 2026 Edition
-                    </span>
+            <section id="eligibility" class="scroll-mt-24 ccs-frame rounded-md p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="ccs-section-num">01</span>
+                <span class="ccs-mono-tag text-brass">PREREQUISITES</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink-primary">Eligibility Criteria &amp; Statutory Requirements</h2>
+              <div class="ccs-prose mt-3">
+                <p>Verify the following statutory requirements before initiating electronic filings on MCA V3, GSTN, CBDT, FoSCoS, or IP India portals.</p>
+              </div>
+              <ul class="space-y-3 mt-5">
+{eligibility_html}
+              </ul>
+            </section>
+
+            <section id="procedure" class="scroll-mt-24 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="ccs-section-num">02</span>
+                <span class="ccs-mono-tag text-brass">EXECUTION SEQUENCE</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink-primary">Step-by-Step Filing Procedure</h2>
+              <div class="ccs-prose">
+                <p>Standard electronic filing sequence used by our coordination desk and empaneled professionals to reduce avoidable resubmission queries.</p>
+              </div>
+              <div class="space-y-3 pt-1">
+{steps_html}
+              </div>
+            </section>
+
+            <section id="documents" class="scroll-mt-24 ccs-frame rounded-md p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="ccs-section-num">03</span>
+                <span class="ccs-mono-tag text-brass">DOSSIER INPUTS</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink-primary">Mandatory Document Checklist</h2>
+              <div class="ccs-prose mt-3">
+                <p>Keep clear, legible PDF or JPEG scans ready for identity verification and portal attachment. Never share passwords over unencrypted channels.</p>
+              </div>
+              <ul class="grid grid-cols-1 sm:grid-cols-2 gap-3 mt-5">
+{docs_html}
+              </ul>
+            </section>
+
+            <section id="compliance" class="scroll-mt-24 ccs-frame rounded-md p-6 sm:p-8">
+              <div class="flex items-center gap-3 mb-4">
+                <span class="ccs-section-num">04</span>
+                <span class="ccs-mono-tag text-brass">POST-APPROVAL SCHEDULE</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink-primary">Post-Registration Compliance Windows</h2>
+              <div class="ccs-prose mt-3">
+                <p>Standard statutory timelines referenced below are indicative and subject to official circulars or portal extensions issued by the respective authority.</p>
+              </div>
+              <div class="overflow-x-auto border border-hairline rounded-md mt-5">
+                <table class="w-full text-left border-collapse">
+                  <thead>
+                    <tr class="bg-elevated border-b border-hairline">
+                      <th scope="col" class="py-3 px-4 font-mono text-xs uppercase tracking-wider text-ink-muted">Standard Timeline</th>
+                      <th scope="col" class="py-3 px-4 font-mono text-xs uppercase tracking-wider text-ink-muted">Compliance Obligation</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+{compliance_html}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+
+            <section id="faqs" class="scroll-mt-24 space-y-4">
+              <div class="flex items-center gap-3">
+                <span class="ccs-section-num">05</span>
+                <span class="ccs-mono-tag text-brass">CLARIFICATIONS</span>
+              </div>
+              <h2 class="text-xl sm:text-2xl font-bold text-ink-primary">Frequently Asked Questions</h2>
+              <div class="space-y-3 pt-1">
+{faqs_html}
+              </div>
+            </section>
+
+            <section class="ccs-frame-elevated rounded-md p-6 sm:p-8">
+              <p class="ccs-mono-tag text-brass mb-2">FEE &amp; CUSTODY DISCLOSURE</p>
+              <h2 class="text-lg font-bold text-ink-primary">Transparent Statutory Billing Structure</h2>
+              <div class="ccs-prose mt-2">
+                <p class="text-sm">Published fees across CraftEgon are indicative coordination fees: <strong>Total = Coordination Fee + Actual Government Disbursements + Taxes</strong>. Statutory attestations and portal signatures are handled strictly by empaneled professionals under Tier-02 custody; litigation and tribunal matters are referred to enrolled advocates under the Advocates Act, 1961 (INR 0 referral fee).</p>
+              </div>
+              <div class="flex flex-wrap gap-3 mt-5">
+                <a href="{hub_url}" class="ccs-btn-primary text-xs">Open {hub_short} Hub</a>
+                <a href="/experts.html" class="ccs-btn-ghost text-xs">Inspect 3-Tier Framework</a>
+              </div>
+            </section>
+          </div>
+
+          <aside id="dispatch" class="lg:col-span-4 lg:sticky lg:top-28 space-y-5 scroll-mt-24">
+            <div class="ccs-frame rounded-md p-6">
+              <div class="flex items-center justify-between gap-2 mb-4">
+                <span class="ccs-mono-tag ccs-badge-ice">DIRECT DISPATCH</span>
+                <span class="ccs-mono-tag ccs-badge-live"><span class="ccs-dot-live" aria-hidden="true"></span>DESK OPEN</span>
+              </div>
+
+              <h2 class="text-lg font-bold text-ink-primary">Request Coordination Brief</h2>
+              <p class="text-xs text-ink-muted mt-1 leading-relaxed">Prepare a local inquiry brief for this topic. Choose WhatsApp or Email after validation to dispatch directly to {LEGAL_ENTITY}.</p>
+
+              <form data-ccs-form="guide_dispatch" data-service="{title}" data-tier="2" class="space-y-4 mt-5" novalidate>
+                <div class="sr-only" aria-hidden="true">
+                  <label for="website_url_check_{esc(slug)}">Leave this field empty</label>
+                  <input id="website_url_check_{esc(slug)}" type="text" name="website_url_check" tabindex="-1" autocomplete="off">
                 </div>
 
-                <h1 class="text-2xl sm:text-3xl md:text-4xl font-extrabold text-brand-dark tracking-tight leading-tight mb-4">
-                    {title}
-                </h1>
-
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed max-w-4xl">
-                    {html.escape(sections.get('overview', ''))}
-                </p>
-
-                <div class="mt-6 pt-6 border-t border-slate-100 flex flex-wrap items-center justify-between gap-4 text-xs text-slate-500">
-                    <div class="flex items-center gap-3">
-                        <div class="w-8 h-8 rounded-full bg-brand-sky text-white flex items-center justify-center font-bold text-xs">
-                            CE
-                        </div>
-                        <div>
-                            <span class="font-bold text-brand-dark block">CraftEgon Legal &amp; Tax Research Desk</span>
-                            <span>Reviewed by Fellow Chartered Accountants &amp; Company Secretaries</span>
-                        </div>
-                    </div>
-                    <div class="flex items-center gap-2">
-                        <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20have%20a%20question%20regarding%20{title}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white font-bold text-xs px-4 py-2.5 rounded-xl shadow-sm transition">
-                            <span>💬 Ask CA on WhatsApp</span>
-                        </a>
-                    </div>
+                <div>
+                  <label for="guide-name" class="block ccs-mono-tag text-ink-secondary mb-1.5">Full Name *</label>
+                  <input id="guide-name" type="text" name="name" required autocomplete="name" placeholder="Applicant or Director Name" class="ccs-control">
                 </div>
+
+                <div>
+                  <label for="guide-phone" class="block ccs-mono-tag text-ink-secondary mb-1.5">Mobile / WhatsApp *</label>
+                  <input id="guide-phone" type="tel" name="phone" required data-validate="phone" autocomplete="tel" placeholder="+91 98765 43210" class="ccs-control">
+                </div>
+
+                <div>
+                  <label for="guide-email" class="block ccs-mono-tag text-ink-secondary mb-1.5">Email (Optional)</label>
+                  <input id="guide-email" type="email" name="email" data-validate="email" autocomplete="email" placeholder="name@company.com" class="ccs-control">
+                </div>
+
+                <div>
+                  <label for="guide-service" class="block ccs-mono-tag text-ink-secondary mb-1.5">Reference Topic</label>
+                  <input id="guide-service" type="text" name="service" readonly value="{title}" class="ccs-control text-ink-muted">
+                </div>
+
+                <button type="submit" class="ccs-btn-primary w-full text-xs">Prepare Direct Dispatch</button>
+              </form>
+
+              <div class="mt-5 pt-4 border-t border-hairline text-xs text-ink-muted space-y-2">
+                <p>Indicative billing: Total = Coordination Fee + Actual Government Disbursements + Taxes.</p>
+                <p class="font-mono"><a href="{PHONE_HREF}" class="ccs-link">{PHONE_DISPLAY}</a> | <a href="mailto:{EMAIL}" class="ccs-link">{EMAIL}</a></p>
+              </div>
             </div>
 
-            <!-- Two-Column Article Grid -->
-            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10">
-                <!-- Main Article Column (8 Cols) -->
-                <div class="lg:col-span-8 space-y-10">
-                    
-                    <!-- Table of Contents -->
-                    <div class="p-6 rounded-2xl bg-white border border-slate-200 shadow-sm">
-                        <h3 class="text-sm font-bold text-brand-dark uppercase tracking-wider mb-3 flex items-center gap-2">
-                            <span>📌</span> In This Practical Manual
-                        </h3>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs font-semibold text-brand-sky">
-                            <a href="#eligibility" class="hover:underline flex items-center gap-1.5 p-1"><span>1.</span> Eligibility &amp; Prerequisites</a>
-                            <a href="#procedure" class="hover:underline flex items-center gap-1.5 p-1"><span>2.</span> Step-by-Step Filing Procedure</a>
-                            <a href="#documents" class="hover:underline flex items-center gap-1.5 p-1"><span>3.</span> Mandatory Document Checklist</a>
-                            <a href="#compliance" class="hover:underline flex items-center gap-1.5 p-1"><span>4.</span> Post-Approval Compliance Slabs</a>
-                            <a href="#faqs" class="hover:underline flex items-center gap-1.5 p-1"><span>5.</span> Frequently Asked Questions</a>
-                            <a href="#advisory" class="hover:underline flex items-center gap-1.5 p-1"><span>6.</span> Expert CA/CS Consultation</a>
-                        </div>
-                    </div>
-
-                    <!-- Section: Eligibility -->
-                    <section id="eligibility" class="scroll-mt-24 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">📋</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark">1. Eligibility Criteria &amp; Statutory Requirements</h2>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600 leading-relaxed">
-                            Prior to initiating electronic filings on government portals (MCA V3, GSTN, or IP India), ensure full compliance with the following statutory parameters:
-                        </p>
-                        <ul class="space-y-3 pt-2">
-                            {eligibility_html}
-                        </ul>
-                    </section>
-
-                    <!-- Section: Step-by-Step Procedure -->
-                    <section id="procedure" class="scroll-mt-24 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">⚙️</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark">2. Step-by-Step Filing Procedure</h2>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600">
-                            Our streamlined end-to-end execution workflow designed to minimize rejection queries and achieve fastest statutory approval:
-                        </p>
-                        <div class="space-y-4 pt-2">
-                            {steps_html}
-                        </div>
-                    </section>
-
-                    <!-- Section: Documents Required -->
-                    <section id="documents" class="scroll-mt-24 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">📁</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark">3. Mandatory Document Checklist</h2>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600">
-                            Keep these documents scanned and self-attested in clear high-resolution PDF/JPEG format:
-                        </p>
-                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-                            {docs_html}
-                        </div>
-                    </section>
-
-                    <!-- Section: Compliance Timelines -->
-                    <section id="compliance" class="scroll-mt-24 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-sm space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">⏳</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark">4. Post-Registration Compliance Slabs</h2>
-                        </div>
-                        <p class="text-xs sm:text-sm text-slate-600">
-                            Failure to adhere to post-registration filing dates attracts heavy recurring statutory fines and director disqualification risks:
-                        </p>
-                        <div class="overflow-x-auto rounded-xl border border-slate-200 mt-2">
-                            <table class="w-full text-left border-collapse">
-                                <thead>
-                                    <tr class="bg-slate-100 text-slate-700 text-xs uppercase tracking-wider font-bold">
-                                        <th class="py-3 px-4">Statutory Due Date</th>
-                                        <th class="py-3 px-4">Compliance Requirement</th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    {compliance_rows}
-                                </tbody>
-                            </table>
-                        </div>
-                    </section>
-
-                    <!-- Section: FAQs -->
-                    <section id="faqs" class="scroll-mt-24 space-y-4">
-                        <div class="flex items-center gap-3">
-                            <span class="text-2xl">💡</span>
-                            <h2 class="text-xl sm:text-2xl font-extrabold text-brand-dark">5. Frequently Asked Questions</h2>
-                        </div>
-                        <div class="space-y-3 pt-2">
-                            {faqs_html}
-                        </div>
-                    </section>
-
-                    <!-- Section: Next Steps CTA -->
-                    <div id="advisory" class="p-8 rounded-3xl bg-gradient-to-r from-brand-sky to-brand-skyHover text-white shadow-lg space-y-4">
-                        <h3 class="text-xl sm:text-2xl font-black">Need Dedicated CA/CS Assistance for {title}?</h3>
-                        <p class="text-xs sm:text-sm text-sky-100 leading-relaxed max-w-xl">
-                            Our team of empaneled Chartered Accountants and Corporate Lawyers manage your entire drafting, digital signature verification, and government filing with guaranteed turnaround times.
-                        </p>
-                        <div class="flex flex-wrap gap-4 pt-2">
-                            <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20want%20to%20apply%20for%20{title}" target="_blank" rel="noopener noreferrer" class="bg-white text-brand-sky hover:bg-slate-100 font-extrabold text-xs sm:text-sm px-6 py-3.5 rounded-xl shadow transition">
-                                Start Application via WhatsApp &rarr;
-                            </a>
-                            <a href="tel:+918606918247" class="bg-sky-800/80 hover:bg-sky-800 text-white font-bold text-xs sm:text-sm px-5 py-3.5 rounded-xl transition border border-white/20">
-                                📞 Call Direct Desk
-                            </a>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Sticky Sidebar (4 Cols) -->
-                <div class="lg:col-span-4 space-y-6">
-                    <!-- Quick Lead Intake Card -->
-                    <div class="sticky top-28 bg-white p-6 sm:p-8 rounded-3xl border border-slate-200 shadow-xl space-y-5">
-                        <div class="flex items-center justify-between">
-                            <span class="text-xs font-bold uppercase tracking-wider text-brand-sky bg-brand-skyLight px-2.5 py-1 rounded-md">Instant Filing</span>
-                            <span class="text-[11px] font-bold text-emerald-600 flex items-center gap-1">
-                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
-                                Specialist Online
-                            </span>
-                        </div>
-
-                        <div>
-                            <h3 class="text-lg font-bold text-brand-dark">Request 10-Min Callback</h3>
-                            <p class="text-xs text-slate-500 mt-1">Get immediate quote &amp; timeline from an empaneled professional.</p>
-                        </div>
-
-                        <form id="knowledgeSidebarForm" class="space-y-4" onsubmit="handleSidebarSubmit(event)">
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Your Full Name *</label>
-                                <input type="text" name="name" required placeholder="e.g. Vikram Malhotra" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">WhatsApp / Phone Number *</label>
-                                <input type="tel" name="phone" required placeholder="+91 86069 18247" class="w-full px-3.5 py-2.5 text-xs sm:text-sm rounded-xl bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition">
-                            </div>
-                            <div>
-                                <label class="block text-xs font-bold text-slate-700 mb-1">Target Service</label>
-                                <input type="text" name="service" readonly value="{title}" class="w-full px-3.5 py-2.5 text-xs rounded-xl bg-slate-100 border border-slate-200 text-slate-600 font-semibold cursor-not-allowed">
-                            </div>
-
-                            <button type="submit" id="sidebarSubmitBtn" class="w-full bg-brand-sky hover:bg-brand-skyHover text-white font-extrabold text-xs sm:text-sm py-3 rounded-xl shadow-md hover:shadow-lg transition">
-                                Request Priority Consultation &rarr;
-                            </button>
-                        </form>
-
-                        <div class="pt-4 border-t border-slate-100 flex items-center justify-center gap-3 text-slate-500 text-xs">
-                            <span>🛡️ 100% Confidential</span>
-                            <span>·</span>
-                            <span>⚡ 10-Min Response</span>
-                        </div>
-
-                        <!-- Hub Quick Links -->
-                        <div class="pt-4 border-t border-slate-100">
-                            <h4 class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">Explore {hub_name}</h4>
-                            <a href="{hub_url}" class="block text-xs font-bold text-brand-sky hover:underline">
-                                Browse all {hub_name} services &rarr;
-                            </a>
-                        </div>
-                    </div>
-                </div>
+            <div class="ccs-frame-elevated rounded-md p-5">
+              <p class="ccs-mono-tag text-brass mb-2">RELATED PRACTICE HUB</p>
+              <p class="text-sm font-semibold text-ink-primary">{hub_name}</p>
+              <div class="flex flex-col gap-2 mt-3">
+                <a href="{hub_url}" class="ccs-link text-xs font-semibold min-h-[44px] inline-flex items-center">Browse {hub_short} Services</a>
+                <a href="/licenses.html" class="ccs-link text-xs font-semibold min-h-[44px] inline-flex items-center">Statutory Licenses Directory</a>
+              </div>
             </div>
+          </aside>
         </div>
-    </main>
+      </div>
+    </section>
 
-{FOOTER_HTML}
+{related}
+  </main>
 
-{GUIDE_SCRIPTS}
-</body>
-</html>
-"""
-    return page_html
+{footer}"""
+
 
 def generate_knowledge_index(guides):
-    cards_html = ""
+    filter_buttons = []
+    for key, label in FILTER_CATEGORIES:
+        is_all = key == "all"
+        pressed = "true" if is_all else "false"
+        active_cls = " is-active" if is_all else ""
+        filter_buttons.append(
+            f'          <button type="button" data-knowledge-filter="{esc(key)}" aria-pressed="{pressed}" class="ccs-chip{active_cls}">{esc(label)}</button>'
+        )
+
+    fallback_cards = []
     for g in guides:
-        cat_key = g.get('category', 'business-setup')
-        cat_info = CATEGORY_HUBS.get(cat_key, {"name": "Corporate Law", "hub_url": "/"})
-        title = html.escape(g['title'])
-        meta = html.escape(g['meta_description'])
-        slug = g['slug']
-        read_time = g.get('read_time', '5 min read')
-        hub_name = html.escape(cat_info['name'])
+        cat_key = g.get("category", "business-setup")
+        cat_info = CATEGORY_HUBS.get(cat_key, {"short": "Statutory Manual"})
+        g_slug = g.get("slug", "")
+        fallback_cards.append(
+            f"""        <article class="ccs-frame p-6 flex flex-col justify-between gap-4">
+          <div>
+            <div class="flex items-center justify-between gap-2 mb-3">
+              <span class="ccs-mono-tag ccs-badge-ice">{esc(cat_info['short'])}</span>
+              <span class="ccs-mono-tag text-ink-muted">{esc(g.get('read_time', '6 min read'))}</span>
+            </div>
+            <h3 class="text-lg font-bold text-ink-primary leading-snug mb-2">
+              <a href="/knowledge/{esc(g_slug)}.html" class="hover:text-ice transition-colors">{esc(g.get('title', ''))}</a>
+            </h3>
+            <p class="text-sm text-ink-secondary leading-relaxed">{esc(g.get('meta_description', ''))}</p>
+          </div>
+          <div class="pt-4 border-t border-hairline flex items-center justify-between gap-2">
+            <a href="/knowledge/{esc(g_slug)}.html" class="text-xs font-semibold text-ice hover:underline min-h-[44px] inline-flex items-center">Read Manual</a>
+            <span class="ccs-mono-tag text-ink-muted">{esc(cat_key.upper())}</span>
+          </div>
+        </article>"""
+        )
 
-        cards_html += f"""
-        <div class="bg-white rounded-3xl p-6 sm:p-8 border border-slate-200 shadow-sm hover:shadow-md transition flex flex-col justify-between group">
-            <div>
-                <div class="flex items-center justify-between mb-4">
-                    <span class="text-[11px] font-bold text-brand-sky uppercase bg-brand-skyLight px-3 py-1 rounded-full">
-                        {hub_name}
-                    </span>
-                    <span class="text-xs text-slate-400 font-medium">⏱️ {read_time}</span>
-                </div>
-                <h3 class="text-lg font-bold text-brand-dark group-hover:text-brand-sky transition line-clamp-2 mb-2">
-                    <a href="/knowledge/{slug}.html">{title}</a>
-                </h3>
-                <p class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-3 mb-6">
-                    {meta}
-                </p>
-            </div>
-            <div class="pt-4 border-t border-slate-100 flex items-center justify-between">
-                <a href="/knowledge/{slug}.html" class="text-xs font-bold text-brand-sky hover:text-brand-skyHover flex items-center gap-1">
-                    <span>Read Complete Manual</span>
-                    <span>&rarr;</span>
-                </a>
-                <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20have%20questions%20regarding%20{title}" target="_blank" rel="noopener noreferrer" class="text-[11px] font-bold text-emerald-600 hover:text-emerald-700">
-                    Ask on WhatsApp
-                </a>
-            </div>
+    hub_tiles = []
+    for key, info in CATEGORY_HUBS.items():
+        count = sum(1 for g in guides if g.get("category") == key)
+        hub_tiles.append(
+            f"""        <a href="{info['hub_url']}" class="ccs-frame p-5 hover:border-ice transition-colors block min-h-[44px]">
+          <div class="flex items-center justify-between gap-2 mb-2">
+            <span class="ccs-mono-tag text-brass">{esc(info['code'])}</span>
+            <span class="ccs-mono-tag text-ink-muted">{count} manual{'s' if count != 1 else ''}</span>
+          </div>
+          <p class="text-sm font-bold text-ink-primary">{esc(info['name'])}</p>
+        </a>"""
+        )
+
+    head = render_head(
+        title="Statutory Manuals & Compliance Knowledge Hub | CraftEgon Corporate Services",
+        description="Reference manuals covering Private Limited and LLP incorporation, GST registration and returns, Trademark filings, Annual ROC compliance, Corporate ITR, and DPDP Act 2023 in India.",
+        canonical_url=f"{CANONICAL_DOMAIN}/knowledge/",
+        polarity="gazette",
+    )
+    header = render_header(active="knowledge")
+    footer = render_footer(include_knowledge=True)
+
+    return f"""{head}
+<body class="ccs-grid-backdrop min-h-screen flex flex-col">
+{header}
+
+  <main id="main-content" class="flex-grow">
+    <section class="py-10 md:py-16 border-b border-hairline">
+      <div class="ccs-container">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 text-xs font-mono text-ink-muted">
+            <li><a href="/" class="hover:text-ice transition-colors">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ink-primary">Knowledge Hub</li>
+          </ol>
+        </nav>
+
+        <div class="max-w-3xl">
+          <p class="ccs-mono-tag text-brass mb-3">GAZETTE ARCHIVE // {len(guides)} STATUTORY MANUALS</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-primary tracking-tight leading-tight">Statutory Manuals &amp; Compliance Guides</h1>
+          <div class="ccs-prose mt-4">
+            <p class="text-base text-ink-secondary">Structured reference manuals covering eligibility thresholds, MCA V3 / GSTN / IP India filing sequences, document checklists, and post-registration compliance windows across Indian corporate law.</p>
+          </div>
         </div>
-        """
+      </div>
+    </section>
 
-    index_html = f"""<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Corporate Compliance &amp; Legal Knowledge Hub | CraftEgon Corporate Services</title>
-    <meta name="description" content="Official regulatory guides and statutory manuals for Private Limited company setup, GST registration, Trademark filing, Annual ROC compliance, and DPDP Act in India.">
-    <link rel="canonical" href="https://corporateservices.craftegon.com/knowledge/" />
-    
-    <!-- Google Fonts -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-    
-    <!-- Production Compiled Stylesheets -->
-    <link rel="stylesheet" href="/assets/css/output.css" />
-    <link rel="stylesheet" href="/assets/css/theme.css" />
-</head>
-<body class="bg-slate-50 text-brand-dark font-sans antialiased min-h-screen flex flex-col justify-between">
+    <section aria-labelledby="catalog-heading" class="py-10 md:py-14">
+      <div class="ccs-container">
+        <h2 id="catalog-heading" class="sr-only">Filter Statutory Manuals</h2>
 
-{NAVBAR_HTML}
-
-    <main class="flex-grow py-12 md:py-16">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-            <!-- Header Hero -->
-            <div class="text-center max-w-3xl mx-auto mb-14">
-                <span class="text-xs font-bold text-brand-sky uppercase tracking-widest bg-brand-skyLight px-3.5 py-1.5 rounded-full inline-block mb-3">
-                    Corporate LegalTech Knowledge Engine
-                </span>
-                <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-dark tracking-tight mb-4">
-                    Statutory Manuals &amp; Compliance Guides
-                </h1>
-                <p class="text-sm sm:text-base text-slate-600 leading-relaxed">
-                    Authoritative, step-by-step procedures, MCA V3 electronic filing checklists, and regulatory tax guidelines authored and verified by practicing Chartered Accountants and Company Secretaries.
-                </p>
+        <div class="ccs-frame rounded-md p-5 sm:p-6 mb-8 space-y-4">
+          <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-end">
+            <div class="lg:col-span-5">
+              <label for="ccs-knowledge-search" class="block ccs-mono-tag text-ink-secondary mb-1.5">Search Manuals</label>
+              <input id="ccs-knowledge-search" type="search" placeholder="Search SPICe+, GSTR-3B, TM-A, AOC-4, DPDP..." autocomplete="off" class="ccs-control">
             </div>
-
-            <!-- Guides Grid -->
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
-                {cards_html}
+            <div class="lg:col-span-7 flex flex-wrap items-center justify-between gap-2">
+              <p id="ccs-knowledge-status" role="status" aria-live="polite" class="ccs-mono-tag text-ink-muted">{len(guides)} statutory manuals shown</p>
+              <span class="ccs-mono-tag ccs-badge-brass">GAZETTE READING EDITION</span>
             </div>
+          </div>
+
+          <div class="flex flex-wrap gap-2 pt-3 border-t border-hairline" role="group" aria-label="Filter manuals by statutory hub">
+{chr(10).join(filter_buttons)}
+          </div>
         </div>
-    </main>
 
-{FOOTER_HTML}
+        <div id="ccs-knowledge-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+{chr(10).join(fallback_cards)}
+        </div>
+      </div>
+    </section>
 
-{INDEX_SCRIPTS}
-</body>
-</html>
-"""
-    return index_html
+    <section aria-labelledby="hubs-heading" class="py-12 border-t border-hairline">
+      <div class="ccs-container">
+        <div class="flex items-center gap-3 mb-2">
+          <span class="ccs-section-num">01</span>
+          <span class="ccs-mono-tag text-brass">PRACTICE DIRECTORY</span>
+        </div>
+        <h2 id="hubs-heading" class="text-2xl font-bold text-ink-primary mb-6">Explore by Practice Hub</h2>
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+{chr(10).join(hub_tiles)}
+        </div>
+      </div>
+    </section>
+  </main>
+
+{footer}"""
+
 
 def main():
-    print("Compiling Standalone Knowledge Pages...")
-    with open('data/craftegon-knowledge-hub.json', 'r', encoding='utf-8') as f:
+    print("Compiling Sovereign Telemetry (v3) Knowledge Pages (Gazette polarity)...")
+    with open("data/craftegon-knowledge-hub.json", "r", encoding="utf-8") as f:
         data = json.load(f)
 
-    guides = data.get('guides', [])
-    os.makedirs('knowledge', exist_ok=True)
+    guides = data.get("guides", [])
+    os.makedirs("knowledge", exist_ok=True)
 
-    # 1. Generate individual guide pages
-    for g in guides:
-        slug = g['slug']
-        filepath = os.path.join('knowledge', f"{slug}.html")
-        page_content = generate_guide_page(g)
-        with open(filepath, 'w', encoding='utf-8') as out_f:
-            out_f.write(page_content)
+    for guide in guides:
+        slug = guide["slug"]
+        filepath = os.path.join("knowledge", f"{slug}.html")
+        with open(filepath, "w", encoding="utf-8") as out_f:
+            out_f.write(generate_guide_page(guide, guides))
         print(f"Generated: {filepath}")
 
-    # 2. Generate knowledge index page
-    index_content = generate_knowledge_index(guides)
-    index_path = os.path.join('knowledge', 'index.html')
-    with open(index_path, 'w', encoding='utf-8') as out_f:
-        out_f.write(index_content)
+    index_path = os.path.join("knowledge", "index.html")
+    with open(index_path, "w", encoding="utf-8") as out_f:
+        out_f.write(generate_knowledge_index(guides))
     print(f"Generated: {index_path}")
 
-    print(f"Successfully compiled {len(guides)} standalone knowledge guide pages in /knowledge/!")
+    print(f"Done: 1 index + {len(guides)} guide pages ({1 + len(guides)} total HTML files).")
 
-if __name__ == '__main__':
+
+if __name__ == "__main__":
     main()

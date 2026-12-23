@@ -2,69 +2,83 @@
 @tailwind components;
 @tailwind utilities;
 
-:root {
-  /* Colors */
-  --color-brand-white: #ffffff;
-  --color-brand-sky: #0284c7;
-  --color-brand-sky-light: #e0f2fe;
-  --color-brand-sky-hover: #0369a1;
-  --color-brand-slate: #f1f5f9;
-  --color-brand-slate-50: #f8fafc;
-  --color-brand-silver: #94a3b8;
-  --color-brand-gold: #d97706;
-  --color-brand-gold-light: #fef3c7;
-  --color-brand-dark: #0f172a;
-  --color-brand-dark-alt: #1e293b;
-
-  /* Typography */
-  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'DM Mono', monospace;
-
-  /* Shadows */
-  --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-  --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1), 0 2px 4px -2px rgb(0 0 0 / 0.1);
-  --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -4px rgb(0 0 0 / 0.1);
-  --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1), 0 8px 10px -6px rgb(0 0 0 / 0.1);
-  --shadow-sky: 0 10px 25px -5px rgba(2, 132, 199, 0.25);
-}
-
 @layer base {
-  html {
-    font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-    scroll-behavior: smooth;
+  h1, h2, h3, h4, h5, h6 {
+    color: var(--ink-primary);
+    letter-spacing: -0.02em;
+  }
+
+  .font-display {
+    letter-spacing: 0.06em;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+  }
+
+  th {
+    font-family: 'DM Mono', ui-monospace, monospace;
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ink-muted);
+    text-align: left;
+  }
+
+  summary::-webkit-details-marker {
+    display: none;
   }
 }
 
 @layer components {
-  /* Common Input Field Styling */
-  .form-input {
-    @apply w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-sky-600 focus:bg-white focus:outline-none transition-all duration-200;
+  .ccs-container {
+    width: 100%;
+    max-width: 82rem;
+    margin-left: auto;
+    margin-right: auto;
+    padding-left: 1rem;
+    padding-right: 1rem;
   }
 
-  /* Core Action Button Styling */
-  .btn-primary {
-    @apply bg-gradient-to-r from-sky-600 to-sky-700 hover:from-sky-700 hover:to-sky-800 text-white font-bold text-sm px-5 py-3 rounded-lg shadow-md hover:shadow-lg transition-all duration-200 text-center inline-block;
+  @media (min-width: 640px) {
+    .ccs-container {
+      padding-left: 1.5rem;
+      padding-right: 1.5rem;
+    }
   }
 
-  /* Card Hover Enhancements */
-  .card-hover {
-    @apply transition-all duration-300 hover:-translate-y-1 hover:shadow-md;
-  }
-  
-  .min-touch {
-    min-height: 44px;
-    min-width: 44px;
+  @media (min-width: 1024px) {
+    .ccs-container {
+      padding-left: 2rem;
+      padding-right: 2rem;
+    }
   }
 
-  .glass-nav {
-    background: rgba(255, 255, 255, 0.95);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
+  .ccs-section-num {
+    font-family: 'Cinzel', Georgia, serif;
+    font-size: 1.5rem;
+    line-height: 1;
+    color: var(--accent-brass);
+    letter-spacing: 0.08em;
+    font-weight: 600;
   }
-}
 
-@media screen and (max-width: 768px) {
-  input, select, textarea {
-    font-size: 16px !important;
+  .ccs-table-wrap {
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+  }
+
+  .ccs-link {
+    color: var(--accent-ice);
+    text-underline-offset: 3px;
+  }
+
+  .ccs-link:hover {
+    text-decoration: underline;
   }
 }

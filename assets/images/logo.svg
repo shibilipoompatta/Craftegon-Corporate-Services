@@ -1,6 +1,8 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" width="120" height="120" role="img" aria-label="CraftEgon Corporate Services">
   <title>CraftEgon Corporate Services</title>
-  <rect x="4" y="4" width="112" height="112" rx="18" fill="#071324" stroke="#c59b27" stroke-width="5"/>
-  <rect x="14" y="14" width="92" height="92" rx="11" fill="none" stroke="#c59b27" stroke-width="1.5" stroke-opacity="0.35"/>
-  <text x="60" y="79" text-anchor="middle" font-family="Cinzel, Georgia, 'Times New Roman', serif" font-size="60" font-weight="700" fill="#f8fafc" letter-spacing="1">C</text>
+  <rect x="4" y="4" width="112" height="112" rx="14" fill="#07090D" stroke="#D4AF37" stroke-width="3.5"/>
+  <rect x="14" y="14" width="92" height="92" rx="8" fill="#0D121B" stroke="#7DD3FC" stroke-width="1.2" stroke-opacity="0.45"/>
+  <path d="M14 26V14H26M94 14H106V26M106 94V106H94M26 106H14V94" fill="none" stroke="#D4AF37" stroke-width="2.5"/>
+  <text x="60" y="79" text-anchor="middle" font-family="Cinzel, Georgia, 'Times New Roman', serif" font-size="58" font-weight="700" fill="#E2E8F0" letter-spacing="1">C</text>
+  <circle cx="96" cy="24" r="3.5" fill="#34D399"/>
 </svg>

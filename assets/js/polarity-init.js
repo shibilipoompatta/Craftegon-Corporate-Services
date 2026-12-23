@@ -1,0 +1,1 @@
+(function(){try{var v=localStorage.getItem('ccs_polarity');if(v==='deck'||v==='gazette'){document.documentElement.setAttribute('data-polarity',v);}}catch(e){if(!document.documentElement.getAttribute('data-polarity')){document.documentElement.setAttribute('data-polarity','deck');}}})();

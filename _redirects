@@ -1,0 +1,10 @@
+# Block deferred Phase 2 routes and sensitive paths with 404
+/api/* /404.html 404
+/admin/* /404.html 404
+/portal/* /404.html 404
+/.env* /404.html 404
+/.git* /404.html 404
+
+# Legacy legal link redirects (301)
+/terms-and-conditions.html /terms.html 301
+/privacy-policy.html /privacy.html 301
