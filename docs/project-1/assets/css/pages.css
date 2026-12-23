@@ -1,0 +1,564 @@
+/* ==========================================================================
+   CraftEgon Corporate Services — Page-Specific Layouts
+   WCAG 2.1 AA Compliant Touch Targets & Responsive Service Layouts
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   Hero Section (Homepage & Landing)
+   -------------------------------------------------------------------------- */
+.hero-section {
+  background: linear-gradient(135deg, var(--color-primary-900) 0%, var(--color-primary-800) 65%, var(--color-primary-700) 100%);
+  color: var(--color-text-inverse);
+  padding-top: calc(var(--space-3xl) + 1rem);
+  padding-bottom: var(--space-3xl);
+  position: relative;
+  overflow: hidden;
+  border-bottom: 2px solid var(--color-accent-500);
+}
+
+.hero-section::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 45%;
+  height: 100%;
+  background: radial-gradient(circle at 80% 20%, rgba(197, 155, 39, 0.12) 0%, transparent 60%);
+  pointer-events: none;
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: var(--space-2xl);
+  align-items: center;
+}
+
+.hero-grid > * {
+  min-width: 0;
+}
+
+@media (min-width: 992px) {
+  .hero-grid {
+    grid-template-columns: 1.25fr 0.95fr;
+  }
+}
+
+.hero-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-xs);
+  background-color: rgba(197, 155, 39, 0.15);
+  border: 1px solid var(--color-accent-500);
+  color: var(--color-accent-400);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  padding: 0.35rem 0.85rem;
+  border-radius: var(--radius-full);
+  margin-bottom: var(--space-md);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.hero-title {
+  color: var(--color-text-inverse);
+  font-size: clamp(1.65rem, 1.35rem + 1.8vw, 3.25rem);
+  margin-bottom: var(--space-md);
+  line-height: 1.15;
+  overflow-wrap: break-word;
+}
+
+.hero-title span {
+  color: var(--color-accent-400);
+}
+
+.hero-lead {
+  font-size: var(--text-md);
+  color: var(--color-text-inverse-muted);
+  line-height: 1.65;
+  margin-bottom: var(--space-xl);
+}
+
+.hero-ctas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-md);
+  margin-bottom: var(--space-xl);
+}
+
+.hero-trust-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-lg);
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  padding-top: var(--space-lg);
+}
+
+.trust-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.trust-num {
+  font-family: var(--font-mono);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--color-accent-400);
+}
+
+.trust-lbl {
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-muted);
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+}
+
+/* Quick Consultation Intake Box (Hero Sidebar) */
+.hero-intake-card {
+  background-color: var(--color-canvas-pure);
+  color: var(--color-text-main);
+  border-radius: var(--radius-lg);
+  padding: var(--space-xl);
+  box-shadow: var(--shadow-hover);
+  border: 1px solid var(--color-canvas-inset);
+  position: relative;
+  z-index: 2;
+  min-width: 0;
+  max-width: 100%;
+}
+
+.hero-intake-title {
+  font-size: var(--text-lg);
+  color: var(--color-primary-900);
+  margin-bottom: var(--space-2xs);
+}
+
+.hero-intake-subtitle {
+  font-size: var(--text-xs);
+  color: var(--color-text-muted);
+  margin-bottom: var(--space-md);
+}
+
+/* --------------------------------------------------------------------------
+   6-Stage Lifecycle Explorer (Accessible Tabs)
+   -------------------------------------------------------------------------- */
+.lifecycle-nav {
+  display: flex;
+  overflow-x: auto;
+  gap: var(--space-xs);
+  padding-bottom: var(--space-sm);
+  margin-bottom: var(--space-xl);
+  border-bottom: 2px solid var(--color-canvas-inset);
+  -webkit-overflow-scrolling: touch;
+}
+
+.lifecycle-tab {
+  background: transparent;
+  border: none;
+  min-height: var(--touch-target-min);
+  padding: var(--space-sm) var(--space-md);
+  font-family: var(--font-sans);
+  font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  white-space: nowrap;
+  border-radius: var(--radius-sm);
+  transition: all var(--transition-fast);
+  display: inline-flex;
+  align-items: center;
+}
+
+.lifecycle-tab:hover {
+  color: var(--color-primary-900);
+  background-color: var(--color-canvas-muted);
+}
+
+.lifecycle-tab.active {
+  color: var(--color-primary-900);
+  background-color: var(--color-accent-100);
+  box-shadow: inset 0 -3px 0 var(--color-accent-600);
+  font-weight: 700;
+}
+
+.stage-panel {
+  display: none;
+}
+
+.stage-panel.active {
+  display: block;
+  animation: fadeIn 0.2s ease-out;
+}
+
+.stage-panel:focus-visible {
+  outline: var(--focus-ring);
+  outline-offset: 4px;
+}
+
+.stage-hero-card {
+  background-color: var(--color-primary-900);
+  color: var(--color-text-inverse);
+  padding: var(--space-xl);
+  border-radius: var(--radius-md);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-xs);
+}
+
+.stage-hero-kicker {
+  color: var(--color-accent-400);
+  font-size: var(--text-xs);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.stage-hero-title {
+  color: var(--color-text-inverse);
+  font-size: var(--text-xl);
+}
+
+.stage-hero-desc {
+  color: var(--color-text-inverse-muted);
+  font-size: var(--text-sm);
+  max-width: 750px;
+}
+
+/* --------------------------------------------------------------------------
+   Service Detail Page Architecture
+   -------------------------------------------------------------------------- */
+.service-header {
+  background: linear-gradient(180deg, var(--color-canvas-subtle) 0%, var(--color-canvas-pure) 100%);
+  border-bottom: var(--border-light);
+  padding-top: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+}
+
+.service-header-meta {
+  display: flex;
+  align-items: center;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+  margin-bottom: var(--space-sm);
+}
+
+.service-title {
+  font-size: clamp(1.8rem, 1.5rem + 1.2vw, 2.75rem);
+  margin-bottom: var(--space-sm);
+}
+
+.service-lead {
+  font-size: var(--text-md);
+  color: var(--color-text-muted);
+  max-width: 820px;
+  line-height: 1.65;
+  margin-bottom: var(--space-lg);
+}
+
+.service-specs-strip {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: var(--space-md);
+  background-color: var(--color-canvas-pure);
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-subtle);
+  margin-bottom: var(--space-lg);
+}
+
+.specs-strip-item {
+  display: flex;
+  flex-direction: column;
+}
+
+.specs-strip-label {
+  font-size: var(--text-xs);
+  color: var(--color-text-light);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: var(--space-2xs);
+}
+
+.specs-strip-value {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-900);
+}
+
+/* Deep Service Detail Layout */
+.service-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-2xl);
+  align-items: flex-start;
+}
+
+@media (min-width: 992px) {
+  .service-layout-grid {
+    grid-template-columns: 1fr 340px;
+  }
+}
+
+.service-content-body section {
+  margin-bottom: var(--space-2xl);
+  padding-bottom: var(--space-2xl);
+  border-bottom: var(--border-light);
+}
+
+.service-content-body section:last-child {
+  border-bottom: none;
+}
+
+.service-sticky-sidebar {
+  position: sticky;
+  top: calc(var(--header-height) + 1.5rem);
+}
+
+.consultation-box {
+  background-color: var(--color-canvas-subtle);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-md);
+  padding: var(--space-lg);
+  box-shadow: var(--shadow-card);
+}
+
+.consultation-box-title {
+  font-size: var(--text-md);
+  color: var(--color-primary-900);
+  margin-bottom: var(--space-2xs);
+}
+
+/* Refined Fee Breakdown Card (Clear Statutory Separation) */
+.fee-breakdown-card {
+  background-color: var(--color-canvas-pure);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  margin-bottom: var(--space-md);
+}
+
+.fee-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: var(--text-sm);
+  margin-bottom: var(--space-xs);
+  line-height: 1.4;
+}
+
+.fee-row.statutory-pass-through {
+  color: var(--color-text-light);
+  font-size: var(--text-xs);
+}
+
+.fee-row:last-child {
+  margin-bottom: 0;
+  padding-top: var(--space-xs);
+  border-top: 1px dashed var(--color-border-input);
+  font-weight: 700;
+}
+
+/* Document & Checklist Cards */
+.checklist-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-md);
+}
+
+@media (min-width: 640px) {
+  .checklist-grid {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+.checklist-card {
+  background-color: var(--color-canvas-subtle);
+  border-radius: var(--radius-sm);
+  padding: var(--space-md);
+  border-left: 3px solid var(--color-primary-600);
+}
+
+.checklist-card-title {
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-primary-900);
+  margin-bottom: var(--space-xs);
+}
+
+.checklist-items {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  font-size: var(--text-xs);
+}
+
+.checklist-items li {
+  position: relative;
+  padding-left: 1.25rem;
+  margin-bottom: 0.35rem;
+  color: var(--color-text-muted);
+}
+
+.checklist-items li::before {
+  content: '✓';
+  position: absolute;
+  left: 0;
+  color: var(--color-primary-600);
+  font-weight: 700;
+}
+
+/* Step-by-Step Workflow Timeline */
+.timeline-track {
+  position: relative;
+  padding-left: 2rem;
+  margin-top: var(--space-lg);
+}
+
+.timeline-track::before {
+  content: '';
+  position: absolute;
+  left: 11px;
+  top: 6px;
+  bottom: 6px;
+  width: 2px;
+  background-color: var(--color-canvas-inset);
+}
+
+.timeline-step {
+  position: relative;
+  margin-bottom: var(--space-xl);
+}
+
+.timeline-step:last-child {
+  margin-bottom: 0;
+}
+
+.timeline-step-num {
+  position: absolute;
+  left: -2rem;
+  top: 0;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--radius-full);
+  background-color: var(--color-primary-900);
+  color: var(--color-accent-400);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 0 0 4px var(--color-canvas-pure);
+}
+
+.timeline-step-title {
+  font-size: var(--text-md);
+  margin-bottom: var(--space-2xs);
+}
+
+/* --------------------------------------------------------------------------
+   Directory & Filter Toolbar (Accessible 44px Touch Targets)
+   -------------------------------------------------------------------------- */
+.filter-toolbar {
+  background-color: var(--color-canvas-subtle);
+  border: var(--border-light);
+  border-radius: var(--radius-md);
+  padding: var(--space-md);
+  margin-bottom: var(--space-xl);
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-md);
+}
+
+@media (min-width: 768px) {
+  .filter-toolbar {
+    flex-direction: row;
+    align-items: center;
+    justify-content: space-between;
+  }
+}
+
+.search-input-wrapper {
+  position: relative;
+  flex-grow: 1;
+}
+
+.filter-btn-group {
+  display: flex;
+  gap: var(--space-xs);
+  flex-wrap: wrap;
+}
+
+.filter-btn {
+  background-color: var(--color-canvas-pure);
+  border: 1px solid var(--color-border-input);
+  border-radius: var(--radius-sm);
+  min-height: var(--touch-target-min);
+  padding: 0.5rem 1rem;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  color: var(--color-text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all var(--transition-fast);
+}
+
+.filter-btn:hover {
+  color: var(--color-primary-900);
+  border-color: var(--color-border-hover);
+  background-color: var(--color-canvas-subtle);
+}
+
+.filter-btn.active {
+  background-color: var(--color-primary-900);
+  color: var(--color-canvas-pure);
+  border-color: var(--color-primary-900);
+}
+
+/* --------------------------------------------------------------------------
+   Mobile Sticky Quick-Jump CTA Bar (Service Pages)
+   -------------------------------------------------------------------------- */
+.mobile-service-cta-bar {
+  display: flex;
+  position: sticky;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  background-color: rgba(7, 19, 36, 0.98);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border-top: 1px solid var(--color-accent-500);
+  padding: var(--space-sm) var(--space-lg);
+  z-index: 950;
+  align-items: center;
+  justify-content: space-between;
+  box-shadow: 0 -4px 16px rgba(0, 0, 0, 0.2);
+}
+
+.mobile-service-cta-info {
+  display: flex;
+  flex-direction: column;
+}
+
+.mobile-service-cta-fee {
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--color-accent-400);
+}
+
+.mobile-service-cta-lbl {
+  font-size: var(--text-xs);
+  color: var(--color-text-inverse-muted);
+}
+
+@media (min-width: 992px) {
+  .mobile-service-cta-bar {
+    display: none;
+  }
+}

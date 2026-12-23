@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+Disallow: /_headers
+Disallow: /_redirects
+Disallow: /data/
+
+Sitemap: https://ccs.craftegon.com/sitemap.xml

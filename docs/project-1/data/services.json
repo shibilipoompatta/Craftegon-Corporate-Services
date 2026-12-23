@@ -1,0 +1,139 @@
+{
+  "launchServices": [
+    {
+      "id": "SVC-LAUNCH-01",
+      "slug": "private-limited-company",
+      "name": "Private Limited Company Incorporation Coordination",
+      "shortName": "Pvt Ltd Company Incorporation",
+      "verticalId": "V01",
+      "stage": "establish",
+      "tier": "professional-led",
+      "accountableProvider": "Coordinated by CraftEgon; certified & filed by empaneled Practising Company Secretary / Chartered Accountant",
+      "statutoryRequirement": "Section 7(1)(b) Companies Act 2013: Professional declaration in SPICe+ Part B & Form INC-9",
+      "summary": "End-to-end statutory coordination for incorporating a Private Limited Company in India via MCA SPICe+ portal, including RUN name approval, MoA/AoA drafting, DIN allocation, PAN, TAN, EPFO, ESIC, and Bank Account opening.",
+      "indicativeBaseFee": "₹4,999",
+      "disbursementNotice": "Exclusive of variable MCA V3 portal stamp duty, name reservation fees, and partner digital signature tokens.",
+      "estimatedTurnaround": "3 to 7 working days (subject to CRC MCA processing)",
+      "isCoreLaunch": true,
+      "url": "/services/private-limited-company.html"
+    },
+    {
+      "id": "SVC-LAUNCH-02",
+      "slug": "limited-liability-partnership",
+      "name": "Limited Liability Partnership (LLP) Registration Coordination",
+      "shortName": "LLP Registration Coordination",
+      "verticalId": "V01",
+      "stage": "establish",
+      "tier": "professional-led",
+      "accountableProvider": "Coordinated by CraftEgon; certified & filed by empaneled Practising Company Secretary / Chartered Accountant",
+      "statutoryRequirement": "Section 11(1)(c) LLP Act 2008: Professional certification in Form FiLLiP & Form 3 LLP Agreement drafting",
+      "summary": "Complete corporate assistance for establishing an LLP under the LLP Act 2008, combining limited liability with partnership operational flexibility, including RUN-LLP name reservation, FiLLiP filing, and Form 3 agreement execution.",
+      "indicativeBaseFee": "₹3,999",
+      "disbursementNotice": "Exclusive of state-specific stamp duty on LLP Agreement, DPIN fees, and partner DSCs.",
+      "estimatedTurnaround": "5 to 9 working days",
+      "isCoreLaunch": true,
+      "url": "/services/limited-liability-partnership.html"
+    },
+    {
+      "id": "SVC-LAUNCH-03",
+      "slug": "udyam-msme-registration",
+      "name": "Udyam / MSME Registration Assistance",
+      "shortName": "Udyam MSME Registration",
+      "verticalId": "V06",
+      "stage": "establish",
+      "tier": "direct",
+      "accountableProvider": "Delivered directly by CraftEgon Corporate Services operational desk",
+      "statutoryRequirement": "Ministry of MSME self-declaration portal (Aadhaar & PAN linked; zero government statutory fee)",
+      "summary": "Direct administrative support to obtain the official Udyam Registration Certificate from the Ministry of MSME, unlocking priority sector lending, collateral-free bank loans, delayed payment protection (MSMED Act), and government tender preferences.",
+      "indicativeBaseFee": "₹999",
+      "disbursementNotice": "Official government portal application is statutory free; fee is purely for professional documentation assistance & classification guidance.",
+      "estimatedTurnaround": "1 to 2 working days",
+      "isCoreLaunch": true,
+      "url": "/services/udyam-msme-registration.html"
+    },
+    {
+      "id": "SVC-LAUNCH-04",
+      "slug": "dir-3-kyc-compliance",
+      "name": "Director KYC (DIR-3 KYC) Compliance Coordination",
+      "shortName": "DIR-3 KYC Compliance",
+      "verticalId": "V02",
+      "stage": "comply",
+      "tier": "professional-led",
+      "accountableProvider": "Coordinated by CraftEgon; certified by empaneled Practising Company Secretary",
+      "statutoryRequirement": "Rule 12A of Companies (Appointment and Qualification of Directors) Rules 2014; CS DSC attestation for e-Form",
+      "summary": "Mandatory annual statutory identity verification for every individual allotted a Director Identification Number (DIN). Covers both Web-KYC (for unchanged credentials with OTP) and e-Form DIR-3 KYC with PCS attestation to prevent DIN deactivation and ₹5,000 late penalties.",
+      "indicativeBaseFee": "₹799",
+      "disbursementNotice": "Zero government fee if filed before statutory deadline; MCA imposes strict ₹5,000 mandatory statutory penalty per DIN for delayed filings.",
+      "estimatedTurnaround": "Same-day to 24 hours",
+      "isCoreLaunch": true,
+      "url": "/services/dir-3-kyc-compliance.html"
+    },
+    {
+      "id": "SVC-LAUNCH-05",
+      "slug": "trademark-registration",
+      "name": "Trademark Clearance Search & Filing Coordination",
+      "shortName": "Trademark Filing Coordination",
+      "verticalId": "V05",
+      "stage": "protect",
+      "tier": "professional-led",
+      "accountableProvider": "Coordinated by CraftEgon; filed by registered Trade Marks Agent (IP India)",
+      "statutoryRequirement": "Section 18 Trade Marks Act 1999: Form TM-A submitted via Registered Agent Code",
+      "summary": "Comprehensive trademark clearance search across 45 Nice classes, strategic class selection, specification drafting, and Form TM-A online filing coordination to secure brand ownership, priority date, and the right to use the ™ symbol.",
+      "indicativeBaseFee": "₹2,499",
+      "disbursementNotice": "Exclusive of official IP India statutory government fee (₹4,500 for Individual/Startup/MSME; ₹9,000 for other legal entities).",
+      "estimatedTurnaround": "1 to 2 working days for filing & application number generation",
+      "isCoreLaunch": true,
+      "url": "/services/trademark-registration.html"
+    }
+  ],
+  "catalogHighlights": [
+    {
+      "name": "Annual RoC Secretarial Filings (AOC-4 & MGT-7)",
+      "verticalId": "V02",
+      "stage": "comply",
+      "tier": "professional-led",
+      "qualification": "Practising Company Secretary / Chartered Accountant",
+      "summary": "Mandatory financial statements and annual return filings under Section 92 & 137 of Companies Act 2013."
+    },
+    {
+      "name": "GST Registration & Return Filing",
+      "verticalId": "V04",
+      "stage": "comply",
+      "tier": "direct",
+      "qualification": "CraftEgon Tax Compliance Desk",
+      "summary": "New GSTIN allotment, monthly GSTR-1 & GSTR-3B filings, and input tax credit reconciliation."
+    },
+    {
+      "name": "Startup India (DPIIT) Recognition",
+      "verticalId": "V13",
+      "stage": "grow",
+      "tier": "direct",
+      "qualification": "CraftEgon Startup Operations Desk",
+      "summary": "Department for Promotion of Industry and Internal Trade certificate application for tax exemptions and tender benefits."
+    },
+    {
+      "name": "Founders' Agreement & Commercial Contracts",
+      "verticalId": "V09",
+      "stage": "operate",
+      "tier": "direct",
+      "qualification": "CraftEgon Commercial Contracts Desk",
+      "summary": "Bespoke equity vesting schedules, IP assignment, dispute mechanisms, and non-compete covenants."
+    },
+    {
+      "name": "Company Strike-Off (Form STK-2)",
+      "verticalId": "V11",
+      "stage": "continue",
+      "tier": "professional-led",
+      "qualification": "Practising Company Secretary attestation",
+      "summary": "Formal fast-track exit and closure of inoperative companies under Section 248 of Companies Act 2013."
+    },
+    {
+      "name": "Contentious Legal Advocacy & NCLT Representation",
+      "verticalId": "V15",
+      "stage": "protect",
+      "tier": "referral-only",
+      "qualification": "Independent Bar Council Enrolled Advocates",
+      "summary": "Contentious disputes and tribunal appearances referred directly under the Advocates Act 1961 with zero referral fee."
+    }
+  ]
+}

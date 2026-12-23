@@ -67,7 +67,10 @@ def run_health_audit():
     print("Target Domain:", CANONICAL_DOMAIN)
     print("=" * 75)
 
-    html_files = [f for f in glob.glob("**/*.html", recursive=True) if 'node_modules' not in f and '.git' not in f]
+    html_files = [
+        f for f in glob.glob("**/*.html", recursive=True)
+        if 'node_modules' not in f and '.git' not in f and not f.replace('\\', '/').startswith('docs/')
+    ]
     print(f"\n[1/6] Discovered {len(html_files)} production HTML files for deep link crawl...")
 
     # 1. Internal Link Crawler & 404 Verifier

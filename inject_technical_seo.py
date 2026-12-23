@@ -285,7 +285,7 @@ def main():
     count = 0
     for f in html_files:
         norm = f.replace('\\', '/')
-        if 'node_modules' in norm or '.git' in norm:
+        if 'node_modules' in norm or '.git' in norm or norm.startswith('docs/'):
             continue
         if process_file(f):
             count += 1

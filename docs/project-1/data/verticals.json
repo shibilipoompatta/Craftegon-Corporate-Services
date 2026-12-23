@@ -1,0 +1,162 @@
+{
+  "stages": [
+    {
+      "id": "establish",
+      "name": "Establish",
+      "tagline": "Entity Formation & Initial Setup",
+      "description": "Foundational structuring, registrations, and regulatory clearances to start your business on solid legal footing."
+    },
+    {
+      "id": "operate",
+      "name": "Operate",
+      "tagline": "Day-to-Day Operations & Commercials",
+      "description": "Essential commercial agreements, accounting, bookkeeping, and operational workflows for smooth business execution."
+    },
+    {
+      "id": "comply",
+      "name": "Comply",
+      "tagline": "Statutory MCA, RoC & Tax Filings",
+      "description": "Timely compliance with corporate laws, MCA filings, Director KYC, and tax returns to prevent penalties and disqualification."
+    },
+    {
+      "id": "protect",
+      "name": "Protect",
+      "tagline": "Intellectual Property & Data Governance",
+      "description": "Defending your brand identity, proprietary assets, customer privacy, and board governance frameworks."
+    },
+    {
+      "id": "grow",
+      "name": "Grow",
+      "tagline": "Startup Recognition & Strategic Scaling",
+      "description": "Accessing government incentives, DPIIT startup recognition, licenses, valuations, and expansion infrastructure."
+    },
+    {
+      "id": "continue",
+      "name": "Continue / Exit",
+      "tagline": "Restructuring, Succession & Formal Exit",
+      "description": "Smooth structural reorganization, partner transitions, or orderly fast-track strike-off and winding up."
+    }
+  ],
+  "verticals": [
+    {
+      "id": "V01",
+      "name": "Business Incorporation",
+      "stage": "establish",
+      "tier": "professional-led",
+      "shortDescription": "Company formation across Private Limited, LLP, OPC, and Section 8 entities with statutory CS/CA certification.",
+      "canonicalServicesCount": 5
+    },
+    {
+      "id": "V02",
+      "name": "Statutory Compliance",
+      "stage": "comply",
+      "tier": "professional-led",
+      "shortDescription": "RoC Annual Filings (AOC-4, MGT-7), Director DIR-3 KYC, Form INC-20A, and corporate secretarial retainers.",
+      "canonicalServicesCount": 6
+    },
+    {
+      "id": "V03",
+      "name": "Accounting & Payroll",
+      "stage": "operate",
+      "tier": "direct",
+      "shortDescription": "Cloud bookkeeping, MIS reporting, payroll management, and statutory audit coordination with CA panels.",
+      "canonicalServicesCount": 4
+    },
+    {
+      "id": "V04",
+      "name": "Tax Compliance",
+      "stage": "comply",
+      "tier": "direct",
+      "shortDescription": "GST registration, monthly return filing, TDS compliance, and corporate income tax return coordination.",
+      "canonicalServicesCount": 4
+    },
+    {
+      "id": "V05",
+      "name": "Intellectual Property",
+      "stage": "protect",
+      "tier": "professional-led",
+      "shortDescription": "Trademark clearance search, Form TM-A filings, copyright, and brand defense via registered Trademark Agents.",
+      "canonicalServicesCount": 4
+    },
+    {
+      "id": "V06",
+      "name": "Licensing & Registrations",
+      "stage": "establish",
+      "tier": "direct",
+      "shortDescription": "Udyam MSME, Import Export Code (IEC), FSSAI food licenses, Shop & Establishment, and local trade permits.",
+      "canonicalServicesCount": 5
+    },
+    {
+      "id": "V07",
+      "name": "Corporate Governance",
+      "stage": "protect",
+      "tier": "professional-led",
+      "shortDescription": "Board meetings, shareholder resolutions, statutory registers, and Secretarial Audit (Form MR-3) coordination.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V08",
+      "name": "Financial Advisory",
+      "stage": "grow",
+      "tier": "direct",
+      "shortDescription": "Financial modeling, CMA reports for bank debt, and statutory valuations coordinated with IBBI-registered valuers.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V09",
+      "name": "Commercial Contracts",
+      "stage": "operate",
+      "tier": "direct",
+      "shortDescription": "Founders' agreements, Non-Disclosure Agreements (NDAs), master service agreements, and vendor contracts.",
+      "canonicalServicesCount": 4
+    },
+    {
+      "id": "V10",
+      "name": "HR & Labor Compliance",
+      "stage": "operate",
+      "tier": "direct",
+      "shortDescription": "EPFO and ESIC employer registration, monthly return filings, employment contracts, and POSH policy setup.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V11",
+      "name": "Restructuring & Exit",
+      "stage": "continue",
+      "tier": "professional-led",
+      "shortDescription": "Fast-Track Exit (Form STK-2) strike-off, LLP winding up (Form 24), and structural corporate changes.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V12",
+      "name": "International Business",
+      "stage": "grow",
+      "tier": "professional-led",
+      "shortDescription": "FEMA compliance, RBI foreign inward remittance reporting (Form FC-GPR), and overseas direct investment coordination.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V13",
+      "name": "Industry-Specific Programs",
+      "stage": "grow",
+      "tier": "direct",
+      "shortDescription": "Startup India DPIIT recognition (tax holiday & self-certification), ISO compliance coordination, and RERA.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V14",
+      "name": "Digital & Privacy Compliance",
+      "stage": "protect",
+      "tier": "direct",
+      "shortDescription": "Digital Personal Data Protection (DPDP) Act 2023 readiness audits, website privacy policies, and terms.",
+      "canonicalServicesCount": 3
+    },
+    {
+      "id": "V15",
+      "name": "Dispute Resolution & Advocacy",
+      "stage": "protect",
+      "tier": "referral-only",
+      "shortDescription": "Contentious litigation, NCLT insolvency petitions, and trademark hearings referred exclusively to independent Advocates.",
+      "canonicalServicesCount": 4
+    }
+  ]
+}

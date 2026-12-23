@@ -59,7 +59,10 @@ def verify():
 
     # 2. HTML Integrity & Regulatory Disclaimers
     print("\n[2/6] Verifying HTML Files & Mandatory Compliance Notices...")
-    html_files = [f for f in glob.glob("**/*.html", recursive=True) if 'node_modules' not in f and '.git' not in f]
+    html_files = [
+        f for f in glob.glob("**/*.html", recursive=True)
+        if 'node_modules' not in f and '.git' not in f and not f.replace('\\', '/').startswith('docs/')
+    ]
     print(f"  Found {len(html_files)} production HTML files to verify.")
 
     mandatory_disclaimer_snippet = "CraftEgon Corporate Services (CCS) is a corporate technology, compliance, and management platform"

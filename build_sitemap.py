@@ -68,7 +68,7 @@ def generate_sitemap():
 
     for f in all_files:
         norm = f.replace('\\', '/')
-        if 'node_modules' in norm or '.git' in norm:
+        if 'node_modules' in norm or '.git' in norm or norm.startswith('docs/'):
             continue
         
         url_path = clean_url_path(f)
