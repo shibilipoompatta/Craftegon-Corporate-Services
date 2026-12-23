@@ -74,6 +74,7 @@ def render_legal_page(
     meta_pairs,
     toc_items,
     body_html,
+    article_footer_html="",
     after_main_section="",
 ):
     canonical_url = f"{CANONICAL_DOMAIN}/{slug}.html"
@@ -162,6 +163,7 @@ def render_legal_page(
             <div class="ccs-prose space-y-8">
 {body_html}
             </div>
+{article_footer_html}
           </article>
         </div>
       </div>
@@ -484,11 +486,12 @@ def generate_about():
                 <h2>4. Dual-Office Presence &amp; Direct Desk</h2>
                 <p>Our coordination desk operates across two Kerala offices, supporting businesses across Indian states and union territories:</p>
 {dual_office_card("Dual-Office Coordination Desk")}
-                <div class="flex flex-wrap gap-3 mt-5">
-                  <a href="/contact.html" class="ccs-btn-primary text-xs no-underline">Open Contact Desk</a>
-                  <a href="{WA_URL}" target="_blank" rel="noopener noreferrer" data-contextual-wa class="ccs-btn-ghost text-xs no-underline">WhatsApp Desk</a>
-                </div>
               </section>"""
+
+    about_footer = f"""            <div class="flex flex-wrap gap-3 mt-6 pt-6 border-t border-hairline">
+              <a href="/contact.html" class="ccs-btn-primary text-xs">Open Contact Desk</a>
+              <a href="{WA_URL}" target="_blank" rel="noopener noreferrer" data-contextual-wa class="ccs-btn-ghost text-xs">WhatsApp Desk</a>
+            </div>"""
 
     return render_legal_page(
         slug="about",
@@ -505,6 +508,7 @@ def generate_about():
         ],
         toc_items=toc,
         body_html=body,
+        article_footer_html=about_footer,
         after_main_section=render_guilloche_trust_strip(),
     )
 

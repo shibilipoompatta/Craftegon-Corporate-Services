@@ -203,6 +203,7 @@ def render_command_palette():
       <div class="p-3 border-b border-hairline flex items-center gap-2">
         <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="text-ice shrink-0" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
         <h2 id="ccs-palette-title" class="sr-only">Statutory Command Palette</h2>
+        <label for="ccs-palette-input" class="sr-only">Search statutory forms, services, and guides</label>
         <input id="ccs-palette-input" type="search" role="combobox" aria-autocomplete="list" aria-expanded="true" aria-controls="ccs-palette-results" placeholder="Search SPICe+, INC-20A, GSTR-3B, states, guides..." autocomplete="off" class="w-full bg-transparent text-ink-primary placeholder-ink-muted text-sm focus:outline-none min-h-[44px]">
         <button type="button" data-command-close class="ccs-mono-tag text-ink-muted hover:text-ink-primary border border-control rounded px-2 min-h-[36px]">ESC</button>
       </div>

@@ -295,6 +295,25 @@ body {
   cursor: pointer;
 }
 
+.hidden.ccs-btn-primary,
+.hidden.ccs-btn-ghost {
+  display: none;
+}
+
+@media (min-width: 640px) {
+  .sm\:inline-flex.ccs-btn-primary,
+  .sm\:inline-flex.ccs-btn-ghost {
+    display: inline-flex;
+  }
+}
+
+@media (min-width: 768px) {
+  .md\:inline-flex.ccs-btn-primary,
+  .md\:inline-flex.ccs-btn-ghost {
+    display: inline-flex;
+  }
+}
+
 .ccs-btn-primary:hover {
   background-color: var(--btn-primary-hover);
 }
@@ -683,11 +702,17 @@ input, textarea, select, [id] {
     transform: none !important;
   }
 
-  a[href^="http"]::after {
+  a[href^="http"]:not([href^="https://wa.me/"])::after {
     content: " (" attr(href) ")";
     font-size: 9pt;
     color: #333333;
     word-break: break-all;
+  }
+
+  a[href^="https://wa.me/"]::after {
+    content: " (wa.me/918606918247)";
+    font-size: 9pt;
+    color: #333333;
   }
 
   table {

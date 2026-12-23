@@ -1,865 +1,758 @@
 # -*- coding: utf-8 -*-
 """
-Builds the 12 High-Intent Phase 1 Product Pages with the new modern LegalTech UI/UX design:
-- Plus Jakarta Sans typography
-- Sky Blue (#0284C7), Sky Light (#E0F2FE), Slate (#F1F5F9), Gold (#D97706), Dark (#0F172A)
-- 9-Part High-Conversion Layout
+Builds the 12 Phase 1 deep product pages (phase == 1 in data/services.json)
+using the Sovereign Telemetry (v3) design system and shared_chrome.py.
 """
-import os
 import json
+import os
+import re
+from html import escape
+from urllib.parse import quote
 
-MANDATORY_DISCLAIMER = """<p class="text-xs text-slate-400 leading-relaxed text-justify">
-  <strong class="text-brand-gold font-bold uppercase">Regulatory Notice:</strong> CraftEgon Corporate Services (CCS) is a corporate technology, compliance, and management platform. CCS is not a law firm and does not provide court litigation or judicial representation before courts or tribunals. All court litigation and tribunal appearances are executed exclusively through independent, licensed advocates or associate law firms in accordance with the Advocates Act, 1961. Statutory audits, tax certifications, and regulated professional services are fulfilled by qualified, independent Chartered Accountants, Company Secretaries, and registered professionals in compliance with ICAI, ICSI, and statutory guidelines.
-</p>"""
+from shared_chrome import (
+    BRAND,
+    LEGAL_ENTITY,
+    PHONE_DISPLAY,
+    PHONE_HREF,
+    WA_URL,
+    render_calculator_block,
+    render_constellation_block,
+    render_footer,
+    render_guilloche_trust_strip,
+    render_head,
+    render_header,
+)
 
-ANNOUNCEMENT_BAR = """<div class="bg-gradient-to-r from-brand-sky to-brand-skyHover text-white text-xs md:text-sm py-2 px-4 text-center font-medium shadow-sm flex items-center justify-center gap-2">
-  <span>🚀 <strong>Special Offer:</strong> Get 20% OFF MCA Filing &amp; Free Expert Consultation this week!</span>
-  <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20want%20to%20claim%20the%2020%25%20OFF%20MCA%20Filing%20offer." target="_blank" rel="noopener noreferrer" class="underline hover:text-brand-goldLight font-bold transition ml-2">Claim Offer &rarr;</a>
-</div>"""
+BASE_URL = "https://corporateservices.craftegon.com"
 
-NAV_HTML = """<header class="sticky top-0 z-50 bg-white/95 backdrop-blur-md border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
-    <!-- Logo -->
-    <a href="/" class="flex items-center gap-3 group">
-      <div class="w-10 h-10 bg-gradient-to-tr from-brand-sky to-brand-gold rounded-xl flex items-center justify-center text-white font-extrabold text-xl shadow-md group-hover:scale-105 transition-transform">
-        C
-      </div>
-      <div>
-        <span class="text-xl font-extrabold text-brand-dark tracking-tight">CRAFTEGON</span>
-        <span class="block text-[10px] font-bold text-brand-sky tracking-widest uppercase">Corporate Services</span>
-      </div>
-    </a>
-
-    <!-- Desktop Nav -->
-    <nav class="hidden lg:flex items-center space-x-7 text-sm font-semibold text-slate-600">
-      <a href="/business-setup/" class="hover:text-brand-sky transition">Business Setup</a>
-      <a href="/gst-advisory/" class="hover:text-brand-sky transition">GST Advisory</a>
-      <a href="/corporate-governance/" class="hover:text-brand-sky transition">Governance &amp; MCA</a>
-      <a href="/direct-tax/" class="hover:text-brand-sky transition">Direct Tax</a>
-      <a href="/brand-protection/" class="hover:text-brand-sky transition">Brand &amp; IP</a>
-      <a href="/licenses.html" class="hover:text-brand-sky transition">Licenses</a>
-      <a href="/experts.html" class="hover:text-brand-sky transition flex items-center gap-1.5 text-brand-sky">
-        <span>Talk to Experts</span>
-        <span class="bg-brand-goldLight text-brand-gold text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Live</span>
-      </a>
-    </nav>
-
-    <!-- CTA Buttons -->
-    <div class="flex items-center gap-3">
-      <a href="tel:+918606918247" class="hidden sm:flex items-center gap-2 text-xs font-bold text-slate-700 bg-brand-slate px-4 py-2.5 rounded-lg border border-slate-200 hover:bg-slate-200 transition">
-        <span class="text-emerald-600 font-bold">●</span> +91 86069 18247
-      </a>
-      <a href="#inquiry" class="bg-brand-sky hover:bg-brand-skyHover text-white font-bold text-xs md:text-sm px-5 py-2.5 rounded-lg shadow-md hover:shadow-lg transition">
-        Get Started
-      </a>
-      <button id="mobile-menu-toggle" class="lg:hidden text-slate-700 p-2 rounded-lg hover:bg-slate-100 min-touch flex items-center justify-center" aria-label="Toggle Menu">
-        <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
-          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
-        </svg>
-      </button>
-    </div>
-  </div>
-
-  <!-- Mobile Drawer Menu -->
-  <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-slate-200 px-4 py-4 space-y-3 shadow-lg">
-    <a href="/business-setup/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Business Setup &amp; Formation</a>
-    <a href="/gst-advisory/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">GST Advisory &amp; Filings</a>
-    <a href="/corporate-governance/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Corporate Governance &amp; MCA</a>
-    <a href="/direct-tax/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Direct Tax &amp; TDS</a>
-    <a href="/brand-protection/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Brand Protection &amp; Trademarks</a>
-    <a href="/licenses.html" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Licenses &amp; Certifications</a>
-    <a href="/workforce-digital/" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Workforce &amp; Digital Infrastructure</a>
-    <a href="/experts.html" class="flex text-sm font-semibold text-brand-sky py-2 border-b border-slate-100 items-center justify-between">
-      <span>Talk to CA/CS Experts</span>
-      <span class="bg-brand-goldLight text-brand-gold text-[10px] px-2 py-0.5 rounded-full font-bold uppercase">Live</span>
-    </a>
-    <a href="/about.html" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">About CraftEgon</a>
-    <a href="/contact.html" class="block text-sm font-semibold text-slate-700 hover:text-brand-sky py-2 border-b border-slate-100">Contact &amp; Grievance Desk</a>
-    <div class="pt-2 flex flex-col gap-2">
-      <a href="tel:+918606918247" class="block w-full text-center bg-slate-100 text-slate-800 font-bold text-sm py-2.5 rounded-lg border border-slate-200">
-        📞 Call: +91 86069 18247
-      </a>
-      <a href="#inquiry" class="block w-full text-center bg-brand-sky text-white font-bold text-sm py-2.5 rounded-lg shadow">
-        Get Free Consultation
-      </a>
-    </div>
-  </div>
-</header>"""
-
-FOOTER_HTML = f"""<footer class="bg-brand-dark text-slate-400 text-xs py-14 border-t border-slate-800">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
-    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-      <div>
-        <div class="flex items-center gap-3 mb-4">
-          <div class="w-8 h-8 bg-gradient-to-tr from-brand-sky to-brand-gold rounded-lg flex items-center justify-center text-white font-extrabold text-lg shadow">
-            C
-          </div>
-          <span class="text-lg font-bold text-white tracking-tight">CRAFTEGON</span>
-        </div>
-        <p class="text-slate-400 text-xs leading-relaxed mb-4">
-          India's enterprise corporate technology, secretarial governance, and compliance operations platform.
-        </p>
-        <p class="text-slate-400 text-xs">Markaz Knowledge City HQ, Kozhikode &amp; Technopark, Trivandrum, Kerala, India</p>
-        <p class="text-slate-400 text-xs mt-1">support@craftegon.com | +91 86069 18247</p>
-      </div>
-
-      <div>
-        <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Practice Hubs</h5>
-        <ul class="space-y-2">
-          <li><a href="/business-setup/" class="hover:text-brand-sky transition">Business Setup &amp; Formation</a></li>
-          <li><a href="/gst-advisory/" class="hover:text-brand-sky transition">GST Advisory &amp; Filings</a></li>
-          <li><a href="/corporate-governance/" class="hover:text-brand-sky transition">Corporate Governance &amp; MCA</a></li>
-          <li><a href="/direct-tax/" class="hover:text-brand-sky transition">Direct Tax &amp; TDS</a></li>
-          <li><a href="/brand-protection/" class="hover:text-brand-sky transition">Brand &amp; IP Protection</a></li>
-          <li><a href="/licenses.html" class="hover:text-brand-sky transition">Trade Licenses &amp; FSSAI</a></li>
-          <li><a href="/workforce-digital/" class="hover:text-brand-sky transition">Workforce &amp; Digital</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Platform &amp; Legal</h5>
-        <ul class="space-y-2">
-          <li><a href="/about.html" class="hover:text-brand-sky transition">About CraftEgon</a></li>
-          <li><a href="/terms.html" class="hover:text-brand-sky transition">Terms &amp; Conditions</a></li>
-          <li><a href="/privacy.html" class="hover:text-brand-sky transition">Privacy Policy</a></li>
-          <li><a href="/data-policy.html" class="hover:text-brand-sky transition">Data Protection Policy (DPDP)</a></li>
-          <li><a href="/experts.html" class="hover:text-brand-sky transition">Expert CA/CS Directory</a></li>
-          <li><a href="/contact.html" class="hover:text-brand-sky transition">Contact &amp; Grievance Desk</a></li>
-        </ul>
-      </div>
-
-      <div>
-        <h5 class="text-white font-bold text-xs uppercase tracking-wider mb-4">Direct Case Desk</h5>
-        <p class="text-slate-400 mb-3">Connect directly via WhatsApp Business for express onboarding:</p>
-        <a href="https://wa.me/918606918247" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366]/20 border border-[#25D366]/40 text-[#25D366] hover:bg-[#25D366]/30 px-3.5 py-2.5 rounded-lg text-xs font-bold transition">
-          <span>💬 Direct WhatsApp Case Desk</span>
-        </a>
-        <a href="tel:+918606918247" class="mt-3 block text-slate-300 hover:text-white font-semibold">
-          📞 +91 86069 18247
-        </a>
-      </div>
-    </div>
-
-    <!-- Mandatory Non-Litigation Disclaimer -->
-    <div class="border-t border-slate-800 pt-8">
-      <div class="p-4 rounded-xl bg-slate-900 border border-slate-800">
-        {MANDATORY_DISCLAIMER}
-      </div>
-      <div class="mt-4 flex flex-col sm:flex-row justify-between items-center text-[11px] text-slate-500 gap-3">
-        <p>&copy; 2026 CraftEgon Corporate Services. All rights reserved.</p>
-        <div class="flex flex-wrap items-center gap-4 text-[11px] text-slate-400">
-          <a href="/about.html" class="hover:text-white transition">About Us</a>
-          <span>·</span>
-          <a href="/terms.html" class="hover:text-white transition">Terms &amp; Conditions</a>
-          <span>·</span>
-          <a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a>
-          <span>·</span>
-          <a href="/data-policy.html" class="hover:text-white transition">Data Policy</a>
-        </div>
-        <p class="font-mono">corporateservices.craftegon.com</p>
-      </div>
-    </div>
-  </div>
-</footer>
-
-    <!-- Unified Mobile Sticky Bottom Action Bar (<768px) -->
-    <div id="ccs-mobile-sticky-bar" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-md border-t border-slate-200 px-4 py-2.5 flex items-center gap-3 shadow-2xl">
-        <a href="tel:+918606918247" class="flex-1 bg-slate-100 hover:bg-slate-200 text-slate-800 font-extrabold text-xs py-3 px-3 rounded-xl border border-slate-200 flex items-center justify-center gap-2 transition min-touch">
-            <svg class="w-4 h-4 text-brand-sky" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>
-            <span>Talk to CA/CS</span>
-        </a>
-        <a href="https://wa.me/918606918247?text=Hi%20Craftegon,%20I%20need%20assistance%20with%20corporate%20compliance" target="_blank" rel="noopener noreferrer" class="flex-1 bg-[#25D366] hover:bg-[#20bd5a] text-white font-extrabold text-xs py-3 px-3 rounded-xl shadow-md flex items-center justify-center gap-2 transition min-touch">
-            <svg class="w-4 h-4 fill-current" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <span>Instant WhatsApp</span>
-        </a>
-    </div>
-
-    <!-- Desktop Floating WhatsApp Widget (>=768px) -->
-    <aside id="ccs-desktop-floating-cta" aria-label="WhatsApp Consultation Support" class="hidden md:block fixed bottom-6 right-6 z-40">
-        <a href="https://wa.me/918606918247?text=Hi%20Craftegon,%20I%20need%20assistance%20with%20corporate%20compliance" target="_blank" rel="noopener noreferrer" aria-label="Chat with CA/CS on WhatsApp" class="flex items-center gap-3 bg-[#25D366] hover:bg-[#20bd5a] text-white px-4 py-3 rounded-full shadow-2xl hover:shadow-emerald-500/30 transition-all duration-300 hover:scale-105 group">
-            <span class="relative flex h-3 w-3">
-                <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-white opacity-75"></span>
-                <span class="relative inline-flex rounded-full h-3 w-3 bg-white"></span>
-            </span>
-            <svg class="w-6 h-6 fill-current shrink-0" viewBox="0 0 24 24"><path d="M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413z"/></svg>
-            <div class="text-left font-sans">
-                <span class="block text-[10px] text-emerald-100 uppercase tracking-wider font-semibold">Verified Online</span>
-                <span class="block text-xs font-bold leading-tight">Chat with CA/CS</span>
-            </div>
-        </a>
-    </aside>
-"""
-
-PRODUCT_DETAILS = {
-    "private-limited-company-incorporation": {
-        "statutory_badge_note": "",
-        "detailed_framework": """Under Section 7 of the Companies Act, 2013 and Rule 12 of the Companies (Incorporation) Rules, 2014, the incorporation of a Private Limited Company is processed electronically through the Ministry of Corporate Affairs (MCA) V3 portal via the integrated web form <strong>SPICe+ (INC-32)</strong>.<br><br>
-        The SPICe+ architecture encompasses:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Part A:</strong> Reservation of company name through Reserve Unique Name (RUN) web service.</li>
-          <li><strong>Part B:</strong> Unified statutory application covering incorporation, allotment of Director Identification Numbers (DIN), mandatory e-MOA (INC-33) and e-AOA (INC-34).</li>
-          <li><strong>AGILE-PRO-S (INC-35):</strong> Simultaneous integration for mandatory GSTIN, EPFO, ESIC, Professional Tax Registration (where applicable), Opening of Scheduled Bank Current Account, and Shops & Establishment Code.</li>
-          <li><strong>PAN & TAN:</strong> Automated allocation through NSDL/CBDT database integration embedded within Certificate of Incorporation (COI).</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Within 30 Days", "First Board Meeting of Directors", "Section 173(1)", "Mandatory minutes maintenance"),
-            ("Within 30 Days", "Appointment of First Statutory Auditor", "Form ADT-1 (Section 139)", "Penalty of ₹100/day on delay"),
-            ("Within 180 Days", "Declaration of Commencement of Business", "Form INC-20A (Section 10A)", "Inability to borrow capital; strike-off risk"),
-            ("Annual (30 days from AGM)", "Filing Financial Statements", "Form AOC-4 (Section 137)", "₹100 per day continuing penalty"),
-            ("Annual (60 days from AGM)", "Filing Annual Return", "Form MGT-7A (Section 92)", "₹100 per day continuing penalty")
-        ]
-    },
-    "llp-registration": {
-        "statutory_badge_note": "",
-        "detailed_framework": """Limited Liability Partnerships in India are governed under the <strong>Limited Liability Partnership Act, 2008</strong> as amended by the <strong>LLP (Amendment) Act, 2021</strong>, which decriminalized minor procedural defaults.<br><br>
-        Incorporation is executed via the <strong>FiLLiP (Form for Incorporation of Limited Liability Partnership)</strong> web form on the MCA V3 portal:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Name Reservation:</strong> RUN-LLP service enabling two proposed name choices reflecting permitted business activities.</li>
-          <li><strong>DPIN / DIN Allocation:</strong> Up to two Designated Partners can obtain DPIN directly through FiLLiP without prior standalone filing.</li>
-          <li><strong>LLP Agreement (Form 3):</strong> Governed by Section 23 of the LLP Act; must be drafted, stamped per state stamp act rules, and filed within 30 days of registration.</li>
-          <li><strong>Permanent Establishment:</strong> Direct issuance of LLPIN, PAN, and TAN on incorporation certificate.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Within 30 Days", "Filing of LLP Agreement with ROC", "Form 3 (Section 23)", "₹100/day penalty without cap"),
-            ("By May 30 Annually", "Annual Return of LLP", "Form 11 (Section 35)", "₹100/day penalty"),
-            ("By October 30 Annually", "Statement of Account & Solvency", "Form 8 (Section 34)", "Audit compulsory if turnover > ₹40L or capital > ₹25L")
-        ]
-    },
-    "gst-registration": {
-        "statutory_badge_note": "GST litigation before the Appellate Tribunal or High Court is executed via independent licensed Advocates.",
-        "detailed_framework": """Goods and Services Tax registration is regulated under Chapter VI (Sections 22 to 30) of the <strong>Central Goods and Services Tax (CGST) Act, 2017</strong> read with Chapter III of the <strong>CGST Rules, 2017</strong>.<br><br>
-        Key regulatory contours:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Threshold Limits (Section 22):</strong> ₹40 Lakhs for exclusive supply of goods (₹20 Lakhs in Special Category States) and ₹20 Lakhs for service providers (₹10 Lakhs in Special Category States).</li>
-          <li><strong>Compulsory Registration (Section 24):</strong> Irrespective of turnover for inter-state taxable supply, casual taxable persons, reverse charge liability, non-resident taxable persons, and e-commerce operators/suppliers.</li>
-          <li><strong>Aadhaar Authentication:</strong> Mandated under Rule 8 for promoters/partners. Failure triggers automated biometric-based physical site verification by GST field officers under Rule 9.</li>
-          <li><strong>Form GST REG-01:</strong> Part A (TRN generation) and Part B (comprehensive premise, bank, HSN/SAC, and authorized signatory submission).</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Within 30 Days of Threshold", "Application for GST Registration", "Form GST REG-01", "Loss of input tax credit; Section 122 penalty"),
-            ("Monthly by 11th", "Filing Outward Supplies", "Form GSTR-1", "Late fee ₹50/day (₹20 for Nil)"),
-            ("Monthly by 20th", "Filing Monthly Return & Tax Settlement", "Form GSTR-3B", "Interest @ 18% p.a. on net tax liability")
-        ]
-    },
-    "monthly-quarterly-gst-return-filing": {
-        "statutory_badge_note": "Reconciliation statements under GSTR-9C are audited and certified independently by qualified Chartered Accountants.",
-        "detailed_framework": """Continuous indirect tax compliance is governed by Sections 37, 38, and 39 of the <strong>CGST Act, 2017</strong> and Central Tax Notification rules.<br><br>
-        Operational mechanism:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Form GSTR-1 (Section 37):</strong> Invoice-wise reporting of B2B outward supplies, export transactions, debit/credit notes, and HSN 4/6-digit summary statements.</li>
-          <li><strong>GSTR-2B Automated Reconciliation:</strong> Static monthly statement auto-populated on the 14th reflecting eligible and ineligible ITC. Adherence to Rule 36(4) is strictly enforced.</li>
-          <li><strong>Form GSTR-3B (Section 39):</strong> Summary declaration of outward liability, eligible ITC claims, reverse charge liabilities, and cash ledger settlement through PMT-06 challans.</li>
-          <li><strong>QRMP Scheme:</strong> Quarterly Return Monthly Payment scheme available for taxpayers with aggregate annual turnover up to ₹5 Crore.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("11th of every month", "GSTR-1 Monthly Outward Supply", "Section 37 / Rule 59", "E-Way Bill generation blocked if 2 periods missed"),
-            ("20th of every month", "GSTR-3B Monthly Return & Tax Payment", "Section 39 / Rule 61", "Late fee ₹50/day + 18% interest on cash tax"),
-            ("December 31 Annually", "Annual Return Filing", "Form GSTR-9 (Section 44)", "₹200/day late fee subject to 0.5% turnover cap")
-        ]
-    },
-    "annual-mca-roc-filings": {
-        "statutory_badge_note": "Statutory audit reports forming the basis of Form AOC-4 are issued independently by qualified Chartered Accountants.",
-        "detailed_framework": """Every company registered under the <strong>Companies Act, 2013</strong> is mandated to maintain statutory registers, convene an Annual General Meeting (AGM), and file audited annual returns with the Registrar of Companies (ROC).<br><br>
-        Core statutory obligations:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Form AOC-4 (Section 137):</strong> Filing of audited financial statements, balance sheet, profit and loss account, auditor's report, and directors' report within 30 days of the AGM.</li>
-          <li><strong>Form MGT-7 / MGT-7A (Section 92):</strong> Annual Return containing shareholding structure, directorship changes, indebtedness, and board meeting disclosures within 60 days of AGM.</li>
-          <li><strong>DIR-3 KYC (Rule 12A):</strong> Mandatory annual verification of director credentials by September 30 via Web form or e-Form with personal mobile/email OTP.</li>
-          <li><strong>Secretarial Standards:</strong> Compliance with SS-1 (Board Meetings) and SS-2 (General Meetings) issued by ICSI.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("By September 30", "Annual General Meeting (AGM)", "Section 96(1)", "Mandatory within 6 months of FY close"),
-            ("By September 30", "Director DIR-3 KYC Filing", "Rule 12A", "Deactivation of DIN; ₹5,000 penalty for reactivation"),
-            ("Within 30 Days of AGM", "Filing Financial Statements (AOC-4)", "Section 137", "Continuing penalty of ₹100/day on company and officers"),
-            ("Within 60 Days of AGM", "Filing Annual Return (MGT-7/7A)", "Section 92", "Continuing penalty of ₹100/day")
-        ]
-    },
-    "director-kyc-appointment-resignation": {
-        "statutory_badge_note": "",
-        "detailed_framework": """Corporate board governance, director onboarding, credential maintenance, and resignations are governed under Chapter XI (Sections 149 to 172) of the <strong>Companies Act, 2013</strong> read with the <strong>Companies (Appointment and Qualification of Directors) Rules, 2014</strong>.<br><br>
-        Procedural mandates:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>DIR-3 KYC Web / e-Form:</strong> Governed by Rule 12A. Annual re-verification of personal contact details and DSC. Non-filing marks DIN as 'Deactivated due to non-filing of DIR-3 KYC'.</li>
-          <li><strong>Director Appointment (Form DIR-12):</strong> Submission of consent in Form DIR-2, intimation of disqualification in DIR-8, MBP-1 disclosure of interest, and ROC filing within 30 days.</li>
-          <li><strong>Director Resignation (Form DIR-11 & DIR-12):</strong> Resigning director intimates ROC in Form DIR-11; company files notice of resignation in Form DIR-12 with board resolution.</li>
-          <li><strong>Board Quorum:</strong> Ensuring minimum 2 directors for Private Limited and 3 for Public Limited remain active at all times.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("September 30 Annually", "Annual DIR-3 KYC Filing", "Rule 12A", "DIN deactivation; ₹5,000 reactivation fee"),
-            ("Within 30 Days of Event", "Intimation of Appointment / Resignation", "Form DIR-12 (Section 152/168)", "Additional MCA late filing slab fees"),
-            ("Within 30 Days of Resignation", "Director Individual Resignation Notice", "Form DIR-11 (Section 168)", "Optional but recommended statutory record")
-        ]
-    },
-    "corporate-income-tax-return-filing": {
-        "statutory_badge_note": "Tax Audits under Section 44AB and Transfer Pricing Certifications are issued independently by qualified Chartered Accountants.",
-        "detailed_framework": """Corporate income tax assessments and annual return filing are governed by the <strong>Income Tax Act, 1961</strong> and annual Finance Acts.<br><br>
-        Core tax mechanics:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Form ITR-6:</strong> Compulsory electronic filing for all companies registered in India, signed digitally via Class 3 DSC of the managing director or authorized signatory.</li>
-          <li><strong>Section 115BAA Regime:</strong> Concessional corporate tax rate of 22% (effective 25.17% with surcharge and cess) subject to forfeiture of specific exemptions and MAT exemption.</li>
-          <li><strong>Minimum Alternate Tax (MAT):</strong> Section 115JB applies to companies in the regular tax regime where normal tax liability is lower than 15% of book profits.</li>
-          <li><strong>Advance Tax (Section 208-211):</strong> Four quarterly statutory installments (June 15, Sept 15, Dec 15, March 15) to avoid interest under Sections 234B and 234C.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("October 31 of AY", "ITR-6 Filing for Corporate Audited Entities", "Section 139(1)", "Penal interest under 234A; Section 234F fee"),
-            ("Quarterly (15th Jun/Sep/Dec/Mar)", "Advance Tax Installments (15%, 45%, 75%, 100%)", "Section 211", "Interest @ 1% per month under Sections 234B & 234C"),
-            ("December 31 of AY", "Belated or Revised Return Deadline", "Section 139(4) & 139(5)", "No revisions permitted after this statutory cutoff")
-        ]
-    },
-    "tds-registration-quarterly-returns": {
-        "statutory_badge_note": "",
-        "detailed_framework": """Withholding tax compliance is regulated under Chapter XVII-B (Sections 192 to 206CCA) of the <strong>Income Tax Act, 1961</strong> and Rule 31A of the <strong>Income Tax Rules, 1962</strong>.<br><br>
-        Procedural mandates:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Tax Deduction Account Number (TAN):</strong> Mandatory 10-digit alphanumeric code obtained via Form 49B for deducting and remitting TDS.</li>
-          <li><strong>Key Deductions:</strong> Section 192 (Salaries), 194C (Contractors), 194J (Professional / Technical Fees), 194I (Rent), 194Q (Purchase of Goods).</li>
-          <li><strong>Quarterly Returns:</strong> Form 24Q for salary deductions; Form 26Q for non-salary domestic deductions; Form 27Q for non-resident payments.</li>
-          <li><strong>TRACES Certificates:</strong> Generating system-validated Form 16 (annual salary) and Form 16A (quarterly non-salary) for deductees.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("7th of following month", "Monthly TDS Deposit (ITNS 281)", "Section 200(1)", "Interest @ 1.5% per month on late deposit"),
-            ("July 31, Oct 31, Jan 31, May 31", "Quarterly TDS Returns (24Q/26Q)", "Rule 31A", "Late fee of ₹200/day under Section 234E"),
-            ("Within 15 days of filing", "Issuance of Form 16A to Deductees", "Section 203", "Penalty of ₹100/day under Section 272A(2)(g)")
-        ]
-    },
-    "trademark-registration-filing": {
-        "statutory_badge_note": "Trademark opposition proceedings before the Trade Marks Registry and judicial appeals are represented by licensed Trademark Advocates.",
-        "detailed_framework": """Brand registration and monopoly protections in India are governed under the <strong>Trade Marks Act, 1999</strong> and the <strong>Trade Marks Rules, 2017</strong> administered by the Controller General of Patents, Designs and Trade Marks (CGPDTM).<br><br>
-        Registration journey:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Prior Art Conflict Search:</strong> Comprehensive clearance on the IP India database across relevant Nice Classification classes (1 to 45).</li>
-          <li><strong>Form TM-A Filing:</strong> Electronic application filing with applicant identity, digital signature, goods/services description, and user affidavit if prior use is claimed.</li>
-          <li><strong>Fee Concession:</strong> 50% discount on statutory government fees for MSME (Udyam) and DPIIT-recognized startup entities.</li>
-          <li><strong>Examination & Journal Publication:</strong> Review under Sections 9 (absolute grounds) and 11 (relative grounds), followed by 4-month opposition window in the Trade Marks Journal before registration.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Day 1-3", "Filing & Allocation of TM Application Number", "Form TM-A", "Authorization to use the ™ symbol immediately"),
-            ("Within 30 Days of Notice", "Response to Examination Report (if objected)", "Section 9 & 11", "Application abandoned if reply not filed"),
-            ("Every 10 Years", "Renewal of Registered Trademark", "Form TM-R (Section 25)", "Mark removed from register if renewal missed")
-        ]
-    },
-    "trademark-examination-reply-objection": {
-        "statutory_badge_note": "Formal oral hearings before the Registrar of Trade Marks are argued by qualified independent Trademark Advocates.",
-        "detailed_framework": """When an application is flagged by the Trade Marks Registry, an Examination Report is issued raising statutory objections under the <strong>Trade Marks Act, 1999</strong>.<br><br>
-        Statutory grounds:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Section 9 Objections (Absolute Grounds):</strong> Refusal based on lack of distinctiveness, descriptive character of goods/services, or generic industry terminology. Rebutted via evidence of acquired distinctiveness and commercial usage.</li>
-          <li><strong>Section 11 Objections (Relative Grounds):</strong> Refusal based on phonetic, visual, or conceptual identity/similarity with an earlier cited registered mark. Rebutted via difference in customer base, market channels, and visual differences.</li>
-          <li><strong>Form TM-MISC Written Reply:</strong> Detailed legal submission accompanied by turnover certificates, marketing collateral, invoices, and relevant High Court / Supreme Court precedents.</li>
-          <li><strong>Show Cause Hearing:</strong> Scheduled if written submissions require verbal substantiation before the Assistant Registrar.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Within 30 Days of Dispatch", "Filing Formal Written Reply", "Rule 33", "Application marked 'Abandoned' upon lapse of deadline"),
-            ("Within 30 Days of Hearing Notice", "Filing Attendance / Adjournment Request", "Form TM-M", "Refusal order passed ex-parte if absent")
-        ]
-    },
-    "employment-agreements-ndas-noncompete": {
-        "statutory_badge_note": "Labour tribunal representation and formal employment litigation are conducted exclusively by licensed Advocates.",
-        "detailed_framework": """Employment structuring in India intersects the <strong>Indian Contract Act, 1872</strong>, the <strong>Specific Relief Act, 1963</strong>, the <strong>Information Technology Act, 2000</strong>, and state-specific Shops & Commercial Establishments Acts.<br><br>
-        Contractual architecture:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Section 27 Contract Act Restrictions:</strong> Agreements restraining trade are void in India. Post-employment non-compete covenants are generally unenforceable in Indian courts; enforceability is preserved through robust non-solicitation, confidentiality, and garden leave structures.</li>
-          <li><strong>Proprietary Information & Inventions (PIIA):</strong> Comprehensive assignment of all source code, patents, models, and intellectual property created by employees during service to the corporate entity.</li>
-          <li><strong>Confidentiality & Trade Secrets:</strong> Detailed definition of proprietary data, client lists, algorithms, and strict perpetual non-disclosure covenants.</li>
-          <li><strong>DPDP Act 2023 Conformance:</strong> Employee consent and data processing provisions tailored to meet digital privacy mandates.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Prior to Onboarding", "Execution of Employment Agreement & PIIA", "Section 10 Contract Act", "Unprotected intellectual property and trade secrets"),
-            ("At Termination / Exit", "Execution of Relieving & Non-Disclosure Affirmation", "Contractual covenant", "Protects client lists and non-solicitation enforcement")
-        ]
-    },
-    "dpdp-act-data-privacy-readiness": {
-        "statutory_badge_note": "Legal representation before the Data Protection Board of India (DPBI) and High Courts is conducted by licensed Advocates.",
-        "detailed_framework": """The <strong>Digital Personal Data Protection Act, 2023 (DPDP Act)</strong> establishes a comprehensive framework for processing digital personal data in India, governing corporate Data Fiduciaries and Significant Data Fiduciaries (SDF).<br><br>
-        Statutory compliance pillars:
-        <ul class="list-disc pl-5 mt-2 space-y-1">
-          <li><strong>Notice & Consent Architecture (Section 6):</strong> Clear, transparent consent notices in plain language, accessible in English and 22 languages specified in the Eighth Schedule to the Constitution.</li>
-          <li><strong>Data Principal Rights (Sections 11-14):</strong> Providing automated mechanisms for data access, correction, erasure, grievance redressal, and nomination.</li>
-          <li><strong>Data Security Safeguards (Section 8):</strong> Mandatory technical and organizational measures to prevent personal data breaches; failure triggers penalties up to ₹250 Crore.</li>
-          <li><strong>Breach Notification:</strong> Compulsory intimations to the Data Protection Board of India and affected Data Principals upon detection of data security compromises.</li>
-        </ul>""",
-        "deadlines_table": [
-            ("Continuous / Real-Time", "Consent Recording & Verification Logs", "Section 6 DPDP Act", "Invalid processing; severe monetary penalties"),
-            ("Immediate upon Detection", "Mandatory Breach Notification to DPBI", "Section 8(6)", "Penalties up to ₹250 Crore for concealment"),
-            ("Within 30 Days of Request", "Data Principal Correction/Erasure Resolution", "Section 12", "Escalation to Data Protection Board of India")
-        ]
-    }
+CATEGORY_FOCUS = {
+    "business-setup": "incorporation",
+    "gst-advisory": "gst",
+    "corporate-governance": "governance",
+    "direct-tax": "tax",
+    "brand-protection": "trademark",
+    "workforce-digital": "workforce",
 }
 
+CATEGORY_NAV_LABEL = {
+    "business-setup": "Business Setup",
+    "gst-advisory": "GST Advisory",
+    "corporate-governance": "Corporate Governance",
+    "direct-tax": "Direct Tax",
+    "brand-protection": "Brand Protection",
+    "workforce-digital": "Workforce & Digital",
+}
+
+CATEGORY_AUTHORITY = {
+    "business-setup": "Registrar of Companies (ROC) / MCA V3",
+    "gst-advisory": "GST Common Portal / CBIC / State GST Officer",
+    "corporate-governance": "Registrar of Companies (ROC) / MCA V3",
+    "direct-tax": "CBDT / Income Tax e-Filing & TRACES Portal",
+    "brand-protection": "CGPDTM / Trade Marks Registry (IP India)",
+    "workforce-digital": "Statutory Contract / DPBI / Labour Authority",
+}
+
+STATES = [
+    "Kerala",
+    "Maharashtra",
+    "Karnataka",
+    "Delhi",
+    "Tamil Nadu",
+    "Gujarat",
+    "Telangana",
+    "Uttar Pradesh",
+    "West Bengal",
+    "Rajasthan",
+    "Haryana",
+    "Punjab",
+    "Other",
+]
+
+EMOJI_RE = re.compile(
+    "["
+    "\U0001F300-\U0001FAFF"
+    "\U00002600-\U000027BF"
+    "\U0000FE0F"
+    "\U0000200D"
+    "\U00002122"
+    "\U000000AE"
+    "]+",
+    flags=re.UNICODE,
+)
+
+
+def scrub_plain(value):
+    """Scrub emojis, em/en dashes, rupee glyph (use INR), and promotional hype."""
+    if value is None:
+        return ""
+    text = str(value)
+    text = text.replace("\u2014", " - ").replace("\u2013", " - ")
+    text = text.replace("\u20b9", "INR ")
+    text = text.replace("\u2122", " TM").replace("\u00ae", " (R)")
+    text = text.replace("\u00b7", "|")
+    text = EMOJI_RE.sub("", text)
+    text = re.sub(r"\b20%\s*OFF\b", "", text, flags=re.IGNORECASE)
+    text = re.sub(r"\s+", " ", text).strip()
+    return text
+
+
+def sanitize_text(value):
+    """Return HTML-escaped, scrubbed plain text safe for rendering."""
+    return escape(scrub_plain(value), quote=True)
+
+
+def extract_base_fee(service):
+    """Extract numeric indicative baseline coordination fee if present."""
+    pricing = service.get("pricing") or {}
+    for key in ("base_professional_fee", "base_fee", "professional_fee"):
+        val = pricing.get(key)
+        if isinstance(val, (int, float)) and not isinstance(val, bool) and val > 0:
+            return int(round(val))
+    return None
+
+
+def json_ld_script(payload):
+    raw = json.dumps(payload, ensure_ascii=True, indent=2).replace("</", "<\\/")
+    return f'  <script type="application/ld+json">\n{raw}\n  </script>\n'
+
+
+# Structured statutory details (plain text paragraphs + bullet tuples -> escaped safely at render time)
+PRODUCT_DETAILS = {
+    "private-limited-company-incorporation": {
+        "statutory_badge_note": "DSC-signed incorporation certifications (SPICe+ INC-32, e-MOA, e-AOA) are executed by empaneled CA/CS/CMA professionals (Tier-02).",
+        "paragraphs": [
+            "Under Section 7 of the Companies Act, 2013 and Rule 12 of the Companies (Incorporation) Rules, 2014, incorporation of a Private Limited Company is processed electronically through the Ministry of Corporate Affairs (MCA) V3 portal via the integrated web form SPICe+ (INC-32).",
+        ],
+        "points": [
+            ("Part A (RUN)", "Reservation of company name through the Reserve Unique Name web service."),
+            ("Part B (SPICe+)", "Unified statutory application covering incorporation, DIN allotment, mandatory e-MOA (INC-33), and e-AOA (INC-34)."),
+            ("AGILE-PRO-S (INC-35)", "Simultaneous application integration for GSTIN, EPFO, ESIC, applicable Professional Tax, bank account setup, and Shops & Establishment registration."),
+            ("PAN & TAN", "Automated allocation through NSDL/CBDT integration embedded with the Certificate of Incorporation (COI)."),
+        ],
+        "deadlines_table": [
+            ("Within 30 Days", "First Board Meeting of Directors", "Section 173(1)", "Mandatory minutes maintenance"),
+            ("Within 30 Days", "Appointment of First Statutory Auditor", "Form ADT-1 (Section 139)", "Additional statutory filing fees on delay"),
+            ("Within 180 Days", "Declaration of Commencement of Business", "Form INC-20A (Section 10A)", "Borrowing restrictions and strike-off risk"),
+            ("Annual (30 days from AGM)", "Filing Financial Statements", "Form AOC-4 (Section 137)", "INR 100 per day continuing statutory fee"),
+            ("Annual (60 days from AGM)", "Filing Annual Return", "Form MGT-7A (Section 92)", "INR 100 per day continuing statutory fee"),
+        ],
+    },
+    "llp-registration": {
+        "statutory_badge_note": "FiLLiP attestations and Form 3 LLP Agreement filings are executed through empaneled CA/CS professionals (Tier-02).",
+        "paragraphs": [
+            "Limited Liability Partnerships in India are governed by the Limited Liability Partnership Act, 2008 as amended by the LLP (Amendment) Act, 2021, which decriminalized minor procedural defaults.",
+            "Incorporation is executed via the FiLLiP (Form for Incorporation of Limited Liability Partnership) web form on the MCA V3 portal.",
+        ],
+        "points": [
+            ("Name Reservation", "RUN-LLP service allowing two proposed name choices aligned with permitted business activities."),
+            ("DPIN / DIN Allocation", "Up to two Designated Partners can obtain DPIN directly within FiLLiP without a prior standalone filing."),
+            ("LLP Agreement (Form 3)", "Governed by Section 23 of the LLP Act; drafted, stamped per applicable state stamp law, and filed within 30 days of incorporation."),
+            ("Permanent Identification", "Issuance of LLPIN, PAN, and TAN upon incorporation approval."),
+        ],
+        "deadlines_table": [
+            ("Within 30 Days", "Filing of LLP Agreement with ROC", "Form 3 (Section 23)", "INR 100 per day additional fee"),
+            ("By May 30 Annually", "Annual Return of LLP", "Form 11 (Section 35)", "INR 100 per day additional fee"),
+            ("By October 30 Annually", "Statement of Account & Solvency", "Form 8 (Section 34)", "Audit applies if turnover > INR 40L or capital > INR 25L"),
+        ],
+    },
+    "gst-registration": {
+        "statutory_badge_note": "GST appellate proceedings before the Appellate Tribunal or High Court are handled exclusively by independent licensed advocates (Tier-03).",
+        "paragraphs": [
+            "Goods and Services Tax registration is regulated under Chapter VI (Sections 22 to 30) of the Central Goods and Services Tax (CGST) Act, 2017 read with Chapter III of the CGST Rules, 2017.",
+        ],
+        "points": [
+            ("Threshold Limits (Section 22)", "INR 40 Lakhs for exclusive supply of goods (INR 20 Lakhs in Special Category States) and INR 20 Lakhs for services (INR 10 Lakhs in Special Category States)."),
+            ("Compulsory Registration (Section 24)", "Applies regardless of turnover for inter-state taxable supplies, casual taxable persons, reverse charge cases, non-resident taxable persons, and notified e-commerce suppliers/operators."),
+            ("Aadhaar Authentication", "Mandated under Rule 8 for promoters/partners. Non-authentication or risk flags can trigger biometric or physical premise verification under Rule 9."),
+            ("Form GST REG-01", "Part A (TRN generation) and Part B (business premises, bank account, HSN/SAC, and authorized signatory submission)."),
+        ],
+        "deadlines_table": [
+            ("Within 30 Days of Liability", "Application for GST Registration", "Form GST REG-01", "Loss of ITC eligibility; Section 122 penalty exposure"),
+            ("Monthly by 11th", "Outward Supplies Statement", "Form GSTR-1", "Late fee per day (lower for Nil returns)"),
+            ("Monthly by 20th", "Summary Return & Tax Settlement", "Form GSTR-3B", "Statutory interest on delayed net cash tax"),
+        ],
+    },
+    "monthly-quarterly-gst-return-filing": {
+        "statutory_badge_note": "Reconciliation statements (Form GSTR-9C) and statutory certifications are handled independently by qualified Chartered Accountants (Tier-02).",
+        "paragraphs": [
+            "Recurring indirect tax compliance is governed by Sections 37, 38, and 39 of the CGST Act, 2017 and applicable Central Tax notification rules.",
+        ],
+        "points": [
+            ("Form GSTR-1 (Section 37)", "Invoice-wise reporting of B2B outward supplies, exports, debit/credit notes, and HSN summary tables."),
+            ("GSTR-2B Reconciliation", "Static monthly auto-drafted ITC statement reflecting eligible and ineligible credits under Rule 36(4)."),
+            ("Form GSTR-3B (Section 39)", "Summary declaration of outward liability, eligible ITC, reverse charge obligations, and cash ledger settlement via PMT-06 challans."),
+            ("QRMP Scheme", "Quarterly Return Monthly Payment option for eligible taxpayers with aggregate annual turnover up to INR 5 Crore."),
+        ],
+        "deadlines_table": [
+            ("11th of every month", "GSTR-1 Monthly Outward Supply", "Section 37 / Rule 59", "E-Way Bill restrictions after consecutive defaults"),
+            ("20th of every month", "GSTR-3B Monthly Return & Payment", "Section 39 / Rule 61", "Late fee per day plus statutory interest on cash tax"),
+            ("December 31 Annually", "Annual Return Filing", "Form GSTR-9 (Section 44)", "Late fee subject to turnover-based statutory cap"),
+        ],
+    },
+    "annual-mca-roc-filings": {
+        "statutory_badge_note": "Statutory audit reports underlying Form AOC-4 are issued independently by qualified Chartered Accountants (Tier-02).",
+        "paragraphs": [
+            "Every company registered under the Companies Act, 2013 must maintain statutory registers, convene an Annual General Meeting (AGM), and file audited financial statements and annual returns with the Registrar of Companies (ROC).",
+        ],
+        "points": [
+            ("Form AOC-4 (Section 137)", "Audited financial statements, balance sheet, profit and loss account, auditor report, and board report filed within 30 days of AGM."),
+            ("Form MGT-7 / MGT-7A (Section 92)", "Annual return covering shareholding structure, directorship changes, indebtedness, and meeting disclosures within 60 days of AGM."),
+            ("DIR-3 KYC (Rule 12A)", "Annual director credential verification due by September 30 via web form or e-Form with OTP/DSC."),
+            ("Secretarial Standards", "Alignment with SS-1 (Board Meetings) and SS-2 (General Meetings) notified by ICSI."),
+        ],
+        "deadlines_table": [
+            ("By September 30", "Annual General Meeting (AGM)", "Section 96(1)", "Required within 6 months of FY close"),
+            ("By September 30", "Director DIR-3 KYC Filing", "Rule 12A", "DIN deactivation; INR 5,000 reactivation fee"),
+            ("Within 30 Days of AGM", "Filing Financial Statements (AOC-4)", "Section 137", "INR 100 per day additional filing fee"),
+            ("Within 60 Days of AGM", "Filing Annual Return (MGT-7/7A)", "Section 92", "INR 100 per day additional filing fee"),
+        ],
+    },
+    "director-kyc-appointment-resignation": {
+        "statutory_badge_note": "MCA V3 DIR-series filings requiring professional certification are executed by empaneled CA/CS professionals (Tier-02).",
+        "paragraphs": [
+            "Board composition, director onboarding, annual credential maintenance, and resignations are governed under Chapter XI (Sections 149 to 172) of the Companies Act, 2013 and the Companies (Appointment and Qualification of Directors) Rules, 2014.",
+        ],
+        "points": [
+            ("DIR-3 KYC Web / e-Form", "Rule 12A annual verification of contact details and DSC. Non-filing marks DIN as deactivated."),
+            ("Director Appointment (DIR-12)", "Consent in DIR-2, non-disqualification declaration in DIR-8, MBP-1 interest disclosure, and ROC filing within 30 days."),
+            ("Director Resignation (DIR-11 & DIR-12)", "Individual notice by the resigning director in DIR-11 and company filing with board resolution in DIR-12."),
+            ("Board Quorum", "Maintain minimum 2 directors for a Private Limited Company and 3 for a Public Limited Company."),
+        ],
+        "deadlines_table": [
+            ("September 30 Annually", "Annual DIR-3 KYC Filing", "Rule 12A", "DIN deactivation; INR 5,000 reactivation fee"),
+            ("Within 30 Days of Event", "Intimation of Appointment / Resignation", "Form DIR-12 (Section 152/168)", "Additional MCA late filing slab fees"),
+            ("Within 30 Days of Resignation", "Director Individual Resignation Notice", "Form DIR-11 (Section 168)", "Individual statutory intimation record"),
+        ],
+    },
+    "corporate-income-tax-return-filing": {
+        "statutory_badge_note": "Tax Audits under Section 44AB and Transfer Pricing reports are issued exclusively by qualified, independent Chartered Accountants (Tier-02).",
+        "paragraphs": [
+            "Corporate income tax computation and annual return filing are governed by the Income Tax Act, 1961 and applicable Finance Acts.",
+        ],
+        "points": [
+            ("Form ITR-6", "Electronic filing applicable to registered companies in India, digitally verified using a Class 3 DSC of the authorized signatory."),
+            ("Section 115BAA Regime", "Optional concessional corporate base tax rate of 22% (effective 25.17% with surcharge and cess) subject to prescribed statutory conditions."),
+            ("Minimum Alternate Tax (MAT)", "Section 115JB applies to eligible companies outside concessional regimes where normal tax falls below 15% of book profits."),
+            ("Advance Tax (Sections 208-211)", "Four quarterly installments (June 15, September 15, December 15, March 15) to avoid statutory interest under Sections 234B and 234C."),
+        ],
+        "deadlines_table": [
+            ("October 31 of AY", "ITR-6 Filing for Audited Companies", "Section 139(1)", "Interest under Section 234A and fee under 234F"),
+            ("Quarterly (15th Jun/Sep/Dec/Mar)", "Advance Tax Installments (15%, 45%, 75%, 100%)", "Section 211", "Interest under Sections 234B and 234C"),
+            ("December 31 of AY", "Belated or Revised Return Cutoff", "Section 139(4) & 139(5)", "Revisions unavailable past statutory deadline"),
+        ],
+    },
+    "tds-registration-quarterly-returns": {
+        "statutory_badge_note": "TDS reconciliation reviews and statutory advisory sign-offs are coordinated with empaneled Chartered Accountants (Tier-02).",
+        "paragraphs": [
+            "Withholding tax obligations are regulated under Chapter XVII-B (Sections 192 to 206CCA) of the Income Tax Act, 1961 and Rule 31A of the Income Tax Rules, 1962.",
+        ],
+        "points": [
+            ("TAN Allotment (Form 49B)", "Mandatory 10-digit alphanumeric Tax Deduction and Collection Account Number for deducting and remitting TDS."),
+            ("Common Deduction Sections", "Section 192 (Salaries), 194C (Contractors), 194J (Professional / Technical Fees), 194I (Rent), and 194Q (Purchase of Goods)."),
+            ("Quarterly Statements", "Form 24Q (salaries), Form 26Q (non-salary domestic payments), and Form 27Q (non-resident payments)."),
+            ("TRACES Certificates", "System-generated Form 16 (annual salary) and Form 16A (quarterly non-salary) issued to deductees."),
+        ],
+        "deadlines_table": [
+            ("7th of following month", "Monthly TDS Deposit (ITNS 281)", "Section 200(1)", "Statutory interest at 1.5% per month on late deposit"),
+            ("July 31, Oct 31, Jan 31, May 31", "Quarterly TDS Returns (24Q/26Q)", "Rule 31A", "Late fee of INR 200 per day under Section 234E"),
+            ("Within 15 days of filing", "Issuance of Form 16A Certificates", "Section 203", "Penalty exposure under Section 272A(2)(g)"),
+        ],
+    },
+    "trademark-registration-filing": {
+        "statutory_badge_note": "Trademark opposition proceedings and court appeals are represented exclusively by independent licensed trademark advocates (Tier-03).",
+        "paragraphs": [
+            "Brand registration and exclusive statutory mark rights in India are governed by the Trade Marks Act, 1999 and the Trade Marks Rules, 2017 administered by CGPDTM (IP India).",
+        ],
+        "points": [
+            ("Prior Art Conflict Search", "Clearance review on the public IP India register across applicable Nice Classification classes (1 to 45)."),
+            ("Form TM-A Filing", "Electronic filing containing applicant identity, mark representation, goods/services specification, and user affidavit where prior use is claimed."),
+            ("Statutory Govt Fee Concession", "50% lower official government filing fee applies to eligible MSME (Udyam) and DPIIT-recognized startup applicants."),
+            ("Examination & Publication", "Review under Sections 9 (absolute grounds) and 11 (relative grounds), followed by a 4-month Journal opposition window."),
+        ],
+        "deadlines_table": [
+            ("Post-Filing", "Allocation of TM Application Number", "Form TM-A", "Allows use of the TM symbol for pending mark"),
+            ("Within 30 Days of Notice", "Response to Examination Report (if objected)", "Sections 9 & 11", "Application risks abandonment if unanswered"),
+            ("Every 10 Years", "Renewal of Registered Trademark", "Form TM-R (Section 25)", "Removal from register if renewal lapses"),
+        ],
+    },
+    "trademark-examination-reply-objection": {
+        "statutory_badge_note": "Formal oral show-cause hearings before the Registrar of Trade Marks are argued by qualified independent trademark advocates (Tier-03).",
+        "paragraphs": [
+            "When an application is flagged by the Trade Marks Registry, an Examination Report is issued citing statutory objections under the Trade Marks Act, 1999.",
+        ],
+        "points": [
+            ("Section 9 (Absolute Grounds)", "Objections based on distinctiveness, descriptive character, or generic terms. Addressed using evidence of acquired distinctiveness and commercial use."),
+            ("Section 11 (Relative Grounds)", "Objections citing phonetic, visual, or conceptual similarity with earlier marks. Addressed by distinguishing goods/services, trade channels, and visual elements."),
+            ("Written Reply Submission", "Structured written response accompanied by turnover documentation, invoices, usage evidence, and relevant legal citations."),
+            ("Show Cause Hearing", "Attended if the Registrar schedules verbal clarification before deciding acceptance or refusal."),
+        ],
+        "deadlines_table": [
+            ("Within 30 Days of Dispatch", "Filing Formal Written Reply", "Rule 33", "Application marked Abandoned if deadline lapses"),
+            ("Prior to Hearing Date", "Hearing Attendance / Adjournment Request", "Form TM-M", "Ex-parte refusal order possible if absent"),
+        ],
+    },
+    "employment-agreements-ndas-noncompete": {
+        "statutory_badge_note": "Labour tribunal appearances and formal employment litigation are handled exclusively by independent licensed advocates (Tier-03).",
+        "paragraphs": [
+            "Employment documentation in India operates across the Indian Contract Act, 1872, the Specific Relief Act, 1963, the Information Technology Act, 2000, and applicable state Shops & Commercial Establishments Acts.",
+        ],
+        "points": [
+            ("Section 27 Contract Act", "Agreements in restraint of trade are generally void in India. Post-employment non-compete clauses face strict enforceability limits; protection relies on confidentiality, IP assignment, and tailored non-solicitation."),
+            ("IP Assignment (PIIA)", "Clear assignment to the corporate entity of source code, designs, inventions, and works created during employment."),
+            ("Confidentiality & Trade Secrets", "Defined scope of proprietary records, client lists, and technical assets with continuing non-disclosure duties."),
+            ("DPDP Act Alignment", "Employee privacy notice and lawful data handling provisions mapped to DPDP Act, 2023 requirements."),
+        ],
+        "deadlines_table": [
+            ("Prior to Onboarding", "Execution of Employment Agreement & PIIA", "Section 10 Contract Act", "IP ownership and confidentiality gaps"),
+            ("At Exit / Separation", "Exit Affirmation & Asset Return Record", "Contractual Covenant", "Preserves ongoing confidentiality obligations"),
+        ],
+    },
+    "dpdp-act-data-privacy-readiness": {
+        "statutory_badge_note": "Formal representation before the Data Protection Board of India (DPBI) and High Courts is handled exclusively by independent licensed advocates (Tier-03).",
+        "paragraphs": [
+            "The Digital Personal Data Protection Act, 2023 (DPDP Act) establishes the statutory framework for processing digital personal data in India, applying to Data Fiduciaries and Significant Data Fiduciaries (SDF).",
+        ],
+        "points": [
+            ("Notice & Consent (Section 6)", "Itemized, plain-language notices supporting English and languages specified in the Eighth Schedule where applicable."),
+            ("Data Principal Rights (Sections 11-14)", "Documented workflows for access, correction, erasure, grievance redressal, and nomination."),
+            ("Security Safeguards (Section 8)", "Technical and organizational controls aimed at preventing personal data breaches; statutory penalty ceiling up to INR 250 Crore."),
+            ("Breach Notification", "Documented escalation procedures for notifying the DPBI and affected Data Principals per notified rules."),
+        ],
+        "deadlines_table": [
+            ("Continuous", "Consent Logs & Purpose Limitation", "Section 6 DPDP Act", "Risk of unlawful processing findings"),
+            ("Upon Detection (per Rules)", "Breach Notification Workflow", "Section 8(6)", "Penalties up to INR 250 Crore in schedule"),
+            ("Per Prescribed SLA", "Data Principal Request Resolution", "Section 12", "Grievance escalation to DPBI"),
+        ],
+    },
+}
+
+
 def render_product_page(service):
-    sid = service["id"]
-    cat = service["category"]
-    title = service["title"]
+    sid = scrub_plain(service["id"])
+    cat = scrub_plain(service["category"])
+    focus = CATEGORY_FOCUS[cat]
+    cat_label = CATEGORY_NAV_LABEL[cat]
+    hub_path = service.get("hub_path") or f"/{cat}/"
+    product_path = service.get("product_path") or f"/{cat}/{sid}/"
+    title = scrub_plain(service["title"])
+    short_desc = scrub_plain(service.get("short_description", ""))
+    framework = scrub_plain(service.get("statutory_framework", ""))
+    turnaround = scrub_plain(service.get("turnaround_time", "Indicative schedule"))
+    authority = CATEGORY_AUTHORITY[cat]
+    canonical = f"{BASE_URL}{product_path}"
+
+    base_fee = extract_base_fee(service)
+    calc_fee = base_fee if base_fee is not None else 7999
+    main_price_attr = f' data-service-price="{base_fee}"' if base_fee is not None else ""
+    is_govt_var = bool((service.get("pricing") or {}).get("is_govt_fee_variable"))
+
     details = PRODUCT_DETAILS.get(sid, {})
-    
     statutory_badge_note = details.get("statutory_badge_note", "")
-    detailed_framework = details.get("detailed_framework", service["short_description"])
-    deadlines_table = details.get("deadlines_table", [])
-    
-    eligibility_items = "".join([f'<li class="flex items-start gap-3 text-xs sm:text-sm text-slate-700"><span class="text-emerald-600 font-bold shrink-0">✓</span><span>{item}</span></li>' for item in service.get("eligibility", [])])
-    
-    docs = service.get("documents_required", {})
-    doc_tabs_html = ""
-    for group, doc_list in docs.items():
-        doc_cards = "".join([f'<li class="flex items-center gap-2 text-xs text-slate-700 py-1.5 border-b border-slate-100 last:border-0"><span class="text-brand-sky font-bold">•</span><span>{d}</span></li>' for d in doc_list])
-        doc_tabs_html += f"""
-        <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm">
-          <h4 class="text-xs font-bold uppercase tracking-wider text-brand-sky mb-4">{group.replace('_', ' ').title()} Checklist</h4>
-          <ul class="space-y-1">
-            {doc_cards}
-          </ul>
-        </div>
-        """
-        
-    steps = service.get("execution_steps", [])
-    steps_html = ""
-    for s in steps:
-        steps_html += f"""
-        <div class="flex items-start gap-4 p-5 rounded-2xl bg-white border border-slate-200 shadow-sm">
-          <div class="w-9 h-9 rounded-xl bg-brand-skyLight text-brand-sky flex items-center justify-center font-bold text-sm shrink-0 shadow-sm">
-            {s['step']}
-          </div>
-          <div>
-            <h4 class="text-sm font-bold text-brand-dark">{s['title']}</h4>
-            <p class="text-xs text-slate-500 mt-1">Processed digitally with real-time statutory portal verification.</p>
-          </div>
-        </div>
-        """
-        
-    deadlines_rows = ""
-    for dl in deadlines_table:
-        deadlines_rows += f"""
-        <tr class="border-b border-slate-100 text-xs hover:bg-slate-50">
-          <td class="py-3.5 px-4 font-mono font-bold text-brand-dark">{dl[0]}</td>
-          <td class="py-3.5 px-4 font-medium text-slate-700">{dl[1]}</td>
-          <td class="py-3.5 px-4 font-mono font-bold text-brand-sky">{dl[2]}</td>
-          <td class="py-3.5 px-4 text-slate-500">{dl[3]}</td>
-        </tr>
-        """
 
-    disclaimer_hero_badge = ""
+    breadcrumb_schema = {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Home", "item": f"{BASE_URL}/"},
+            {"@type": "ListItem", "position": 2, "name": cat_label, "item": f"{BASE_URL}{hub_path}"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": canonical},
+        ],
+    }
+    service_schema = {
+        "@context": "https://schema.org",
+        "@type": "Service",
+        "name": title,
+        "description": short_desc,
+        "provider": {
+            "@type": "Organization",
+            "name": BRAND,
+            "url": f"{BASE_URL}/",
+        },
+        "areaServed": {"@type": "Country", "name": "India"},
+        "serviceType": cat_label,
+        "url": canonical,
+    }
+    extra_meta = json_ld_script(breadcrumb_schema) + json_ld_script(service_schema)
+
+    head_html = render_head(
+        title=f"{title} | CraftEgon Corporate Services",
+        description=short_desc,
+        canonical_url=canonical,
+        polarity="deck",
+        extra_meta=extra_meta,
+    )
+    header_html = render_header(active=cat)
+    constellation_html = render_constellation_block(
+        focus=focus,
+        section_num="06",
+        title=f"{cat_label} Dependency Constellation",
+    )
+    calculator_html = render_calculator_block(
+        base_fee=calc_fee,
+        title=f"{title}: Indicative Fee & Stamp Duty Estimator",
+        section_num="07",
+    )
+    trust_html = render_guilloche_trust_strip()
+    footer_html = render_footer(include_constellation=True, include_calculator=True)
+
+    wa_raw = service.get("whatsapp_message_template") or f"Hi CraftEgon Desk, I need assistance with {title}."
+    wa_href = f"{WA_URL}?text={quote(scrub_plain(wa_raw), safe='')}"
+
+    state_options = "\n                    ".join(
+        f'<option value="{escape(st)}">{escape(st)}</option>' for st in STATES
+    )
+
+    fee_badge = (
+        f'<span class="ccs-mono-tag ccs-badge-brass">Indicative Fee: INR {base_fee:,}</span>'
+        if base_fee is not None
+        else '<span class="ccs-mono-tag ccs-badge-brass">Quote on Brief</span>'
+    )
+
+    notice_html = ""
     if statutory_badge_note:
-        disclaimer_hero_badge = f"""
-        <div class="mt-4 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2.5 max-w-2xl">
-          <span class="text-base">⚠️</span>
-          <span><strong>Statutory Practice Notice:</strong> {statutory_badge_note}</span>
-        </div>
-        """
+        notice_html = f"""            <div class="mt-6 rounded-md bg-brass-soft border border-hairline p-4">
+              <p class="ccs-mono-tag text-brass mb-1">STATUTORY CUSTODY NOTICE</p>
+              <p class="text-sm text-ink-secondary leading-relaxed">{sanitize_text(statutory_badge_note)}</p>
+            </div>"""
 
-    html = f"""<!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
-<head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>{title} | CraftEgon Corporate Services</title>
-  <meta name="description" content="{service['short_description']}" />
-  <link rel="canonical" href="https://corporateservices.craftegon.com{service['product_path']}" />
-  
-  <!-- Fonts: Plus Jakarta Sans -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;500;600;700;800&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
-  
-  <!-- Production Compiled Stylesheets -->
-  <link rel="stylesheet" href="/assets/css/output.css" />
-  <link rel="stylesheet" href="/assets/css/theme.css" />
-</head>
-<body class="bg-slate-50 text-brand-dark font-sans antialiased min-h-screen flex flex-col justify-between">
+    # Section 01: Statutory Framework prose
+    prose_parts = [f"<p>{sanitize_text(p)}</p>" for p in details.get("paragraphs", [short_desc])]
+    points = details.get("points", [])
+    if points:
+        li_items = "\n".join(
+            f"<li><strong>{sanitize_text(k)}:</strong> {sanitize_text(v)}</li>"
+            for k, v in points
+        )
+        prose_parts.append(f"<ul>\n{li_items}\n</ul>")
+    framework_prose_html = "\n              ".join(prose_parts)
 
-{ANNOUNCEMENT_BAR}
-{NAV_HTML}
+    # Section 02: Eligibility
+    eligibility_html = "\n".join(
+        f"""          <li class="ccs-frame rounded-md p-4 flex items-start gap-3">
+            <span class="ccs-mono-tag text-live-ink shrink-0 mt-0.5" aria-hidden="true">[+]</span>
+            <span class="text-sm text-ink-secondary leading-relaxed">{sanitize_text(item)}</span>
+          </li>"""
+        for item in service.get("eligibility", [])
+    )
 
-<!-- HERO SECTION & QUICK ONBOARDING -->
-<section class="relative bg-gradient-to-b from-brand-skyLight/50 via-white to-slate-50 py-12 md:py-16 border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <nav class="flex items-center space-x-2 text-xs font-semibold text-slate-500 mb-4">
-      <a href="/" class="hover:text-brand-sky transition">Home</a>
-      <span>/</span>
-      <a href="{service['hub_path']}" class="hover:text-brand-sky transition uppercase">{cat.replace('-', ' ')}</a>
-      <span>/</span>
-      <span class="text-brand-sky uppercase">{sid}</span>
-    </nav>
-    
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-      <div class="lg:col-span-7 space-y-4">
-        <div class="flex flex-wrap items-center gap-2">
-          <span class="px-3 py-1 rounded-full bg-brand-skyLight text-brand-sky border border-brand-sky/20 text-xs font-bold">
-            ⏱ {service['turnaround_time']}
-          </span>
-          <span class="px-3 py-1 rounded-full bg-slate-100 text-slate-600 border border-slate-200 text-xs font-semibold">
-            State Duty: Transparent
-          </span>
-          <span class="px-3 py-1 rounded-full bg-brand-goldLight text-brand-gold border border-brand-gold/30 text-xs font-bold">
-            Starting @ ₹{service['pricing']['base_professional_fee']:,}
-          </span>
-        </div>
-        
-        <h1 class="text-3xl sm:text-4xl md:text-5xl font-extrabold text-brand-dark tracking-tight leading-tight">
-          {title}
-        </h1>
-        
-        <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl">
-          {service['short_description']}
-        </p>
-        
-        {disclaimer_hero_badge}
-        
-        <div class="pt-2 flex flex-wrap items-center gap-5 text-xs text-slate-600 font-medium">
-          <span class="flex items-center gap-1.5"><span class="text-emerald-600 font-bold">✓</span> MCA V3 Portal Verified</span>
-          <span class="flex items-center gap-1.5"><span class="text-brand-sky font-bold">⚡</span> Express Fast-Track</span>
-          <span class="flex items-center gap-1.5"><span class="text-brand-gold font-bold">🔒</span> DPDP Act Compliant</span>
+    # Section 03: Documents Required
+    docs_dict = service.get("documents_required") or {}
+    doc_cards = []
+    for group_key, doc_list in docs_dict.items():
+        group_label = sanitize_text(group_key.replace("_", " ").title())
+        items_html = "\n".join(
+            f'                <li class="flex items-start gap-2.5 py-2 border-b border-hairline last:border-b-0 text-sm text-ink-secondary"><span class="ccs-mono-tag text-ice shrink-0 mt-0.5" aria-hidden="true">-</span><span>{sanitize_text(d)}</span></li>'
+            for d in doc_list
+        )
+        doc_cards.append(
+            f"""          <div class="ccs-frame rounded-md p-6">
+            <h3 class="ccs-mono-tag text-ice mb-4">{group_label} Checklist</h3>
+            <ul>
+{items_html}
+            </ul>
+          </div>"""
+        )
+    docs_html = "\n".join(doc_cards)
+
+    # Section 04: Execution Steps
+    steps = service.get("execution_steps") or []
+    steps_html = "\n".join(
+        f"""          <li class="ccs-frame rounded-md p-5 flex flex-col gap-3">
+            <span class="ccs-mono-tag ccs-badge-ice self-start">STEP {int(st.get('step', idx + 1)):02d}</span>
+            <h3 class="text-sm font-bold text-ink-primary leading-snug">{sanitize_text(st.get('title', ''))}</h3>
+            <p class="text-xs text-ink-muted mt-auto">Tracked through digital submission and official portal acknowledgement.</p>
+          </li>"""
+        for idx, st in enumerate(steps)
+    )
+
+    # Section 05: Deadlines table
+    deadlines_data = details.get("deadlines_table")
+    if not deadlines_data:
+        deadlines_data = [
+            (d.get("timeline", ""), d.get("action", ""), framework, "Per statutory provisions")
+            for d in service.get("post_registration_deadlines", [])
+        ]
+    deadlines_rows = "\n".join(
+        f"""              <tr class="border-b border-hairline last:border-b-0">
+                <td class="py-3.5 px-4 font-mono text-xs text-ink-primary whitespace-nowrap">{sanitize_text(row[0])}</td>
+                <td class="py-3.5 px-4 text-sm text-ink-secondary">{sanitize_text(row[1])}</td>
+                <td class="py-3.5 px-4 font-mono text-xs text-ice whitespace-nowrap">{sanitize_text(row[2])}</td>
+                <td class="py-3.5 px-4 text-xs text-ink-muted">{sanitize_text(row[3])}</td>
+              </tr>"""
+        for row in deadlines_data
+    )
+
+    govt_fee_label = "Variable by state/slab (at actuals)" if is_govt_var else "Per applicable portal challan (at actuals)"
+
+    return f"""{head_html}
+<body class="bg-void text-ink-primary ccs-grid-backdrop font-sans antialiased min-h-screen flex flex-col">
+{header_html}
+
+  <main id="main-content"{main_price_attr} class="flex-1">
+    <section class="py-12 lg:py-16 border-b border-hairline">
+      <div class="ccs-container">
+        <nav aria-label="Breadcrumb" class="mb-6">
+          <ol class="flex flex-wrap items-center gap-2 ccs-mono-tag text-ink-muted">
+            <li><a href="/" class="hover:text-ice min-h-[44px] inline-flex items-center">Home</a></li>
+            <li aria-hidden="true">/</li>
+            <li><a href="{escape(hub_path, quote=True)}" class="hover:text-ice min-h-[44px] inline-flex items-center">{sanitize_text(cat_label)}</a></li>
+            <li aria-hidden="true">/</li>
+            <li aria-current="page" class="text-ice">{sanitize_text(title)}</li>
+          </ol>
+        </nav>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-7">
+            <div class="flex flex-wrap items-center gap-2 mb-5">
+              <span class="ccs-mono-tag ccs-badge-ice">TIER-02 // COORDINATION</span>
+              {fee_badge}
+              <span class="ccs-mono-tag text-ink-muted">Indicative estimate: {sanitize_text(turnaround)}</span>
+            </div>
+
+            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-primary tracking-wide leading-tight">
+              {sanitize_text(title)}
+            </h1>
+
+            <p class="text-base sm:text-lg text-ink-secondary mt-4 leading-relaxed">
+              {sanitize_text(short_desc)}
+            </p>
+
+            <p class="ccs-mono-tag text-ink-muted mt-4">
+              Total = Coordination Fee + Actual Government Disbursements + Taxes
+            </p>
+            <p class="text-xs text-ink-muted mt-1">
+              Processing duration is an indicative processing estimate (subject to portal/officer review).
+            </p>
+
+{notice_html}
+
+            <div class="mt-7 flex flex-wrap gap-3">
+              <a href="#calculator" class="ccs-btn-primary text-sm">Open Fee Estimator</a>
+              <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="ccs-btn-ghost text-sm">WhatsApp Desk</a>
+              <a href="{PHONE_HREF}" class="ccs-btn-ghost text-sm">{PHONE_DISPLAY}</a>
+            </div>
+          </div>
+
+          <aside class="lg:col-span-5 ccs-frame rounded-md p-6 sm:p-7">
+            <p class="ccs-mono-tag text-brass">PRODUCT DISPATCH CONSOLE</p>
+            <h2 class="text-xl font-bold text-ink-primary mt-1">Request Scope &amp; Checklist</h2>
+            <p class="text-xs text-ink-muted mt-1.5 mb-5">Validated locally in your browser tab. Dispatch via WhatsApp, email, or clipboard.</p>
+
+            <form data-ccs-form="product_dispatch" data-service="{sanitize_text(title)}" data-tier="2" class="space-y-4" novalidate>
+              <input type="text" name="website_url_check" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+              <div>
+                <label for="hero-name-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Full Legal Name *</label>
+                <input id="hero-name-{sid}" type="text" name="name" required autocomplete="name" placeholder="Full name" class="ccs-control">
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label for="hero-email-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Work Email *</label>
+                  <input id="hero-email-{sid}" type="email" name="email" required autocomplete="email" data-validate="email" placeholder="name@company.com" class="ccs-control">
+                </div>
+                <div>
+                  <label for="hero-phone-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Mobile / WhatsApp *</label>
+                  <input id="hero-phone-{sid}" type="tel" name="phone" required autocomplete="tel" data-validate="phone" placeholder="+91 98765 43210" class="ccs-control">
+                </div>
+              </div>
+
+              <div>
+                <label for="hero-state-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">State / Jurisdiction *</label>
+                <select id="hero-state-{sid}" name="state" required class="ccs-control">
+                    {state_options}
+                </select>
+              </div>
+
+              <button type="submit" class="ccs-btn-primary w-full text-sm">Prepare Dispatch Brief</button>
+              <p class="text-xs text-ink-muted">No automated server storage. Coordination platform disclaimer applies.</p>
+            </form>
+          </aside>
         </div>
       </div>
-      
-      <!-- QUICK ONBOARDING FORM -->
-      <div class="lg:col-span-5">
-        <div class="bg-white rounded-2xl p-6 sm:p-8 shadow-xl border border-slate-200 relative overflow-hidden">
-          <div class="absolute top-0 right-0 bg-brand-gold text-white text-[10px] font-bold px-4 py-1 rounded-bl-lg uppercase tracking-wider">
-            Express Filing
+    </section>
+
+    <section id="framework" aria-labelledby="framework-heading" class="py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+          <div class="lg:col-span-8">
+            <div class="flex items-center gap-3 mb-2">
+              <span class="ccs-section-num">01</span>
+              <span class="ccs-mono-tag text-brass">STATUTORY PROVISIONS</span>
+            </div>
+            <h2 id="framework-heading" class="text-2xl sm:text-3xl font-bold text-ink-primary mb-5">Legal Framework &amp; Regulatory Mandate</h2>
+            <div class="ccs-prose">
+              {framework_prose_html}
+            </div>
           </div>
-          
-          <h3 class="text-xl font-bold text-brand-dark mb-1">Apply for {title}</h3>
-          <p class="text-xs text-slate-500 mb-6">Initiate statutory documentation in 60 seconds.</p>
-          
-          <form data-ccs-form="true" data-category="{cat}" data-service-id="{sid}" class="space-y-4">
+
+          <aside class="lg:col-span-4 ccs-frame rounded-md p-6 space-y-4">
+            <p class="ccs-mono-tag text-ice">STATUTORY METADATA</p>
+            <dl class="space-y-3 text-sm">
+              <div class="pb-3 border-b border-hairline">
+                <dt class="ccs-mono-tag text-ink-muted">Governing Framework</dt>
+                <dd class="text-ink-primary font-semibold mt-1">{sanitize_text(framework)}</dd>
+              </div>
+              <div class="pb-3 border-b border-hairline">
+                <dt class="ccs-mono-tag text-ink-muted">Portal / Authority</dt>
+                <dd class="text-ink-primary font-semibold mt-1">{sanitize_text(authority)}</dd>
+              </div>
+              <div class="pb-3 border-b border-hairline">
+                <dt class="ccs-mono-tag text-ink-muted">Indicative Processing Estimate</dt>
+                <dd class="text-ink-primary font-semibold mt-1">{sanitize_text(turnaround)} (subject to portal/officer review)</dd>
+              </div>
+              <div>
+                <dt class="ccs-mono-tag text-ink-muted">Government Disbursements</dt>
+                <dd class="text-ink-primary font-semibold mt-1">{sanitize_text(govt_fee_label)}</dd>
+              </div>
+            </dl>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <section id="eligibility" aria-labelledby="eligibility-heading" class="py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <div class="mb-8">
+          <div class="flex items-center gap-3">
+            <span class="ccs-section-num">02</span>
+            <span class="ccs-mono-tag text-brass">PREREQUISITES</span>
+          </div>
+          <h2 id="eligibility-heading" class="text-2xl sm:text-3xl font-bold text-ink-primary mt-1">Eligibility Criteria &amp; Structural Minimums</h2>
+        </div>
+
+        <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
+{eligibility_html}
+        </ul>
+      </div>
+    </section>
+
+    <section id="documents" aria-labelledby="documents-heading" class="py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <div class="mb-8">
+          <div class="flex items-center gap-3">
+            <span class="ccs-section-num">03</span>
+            <span class="ccs-mono-tag text-brass">VERIFICATION CHECKLIST</span>
+          </div>
+          <h2 id="documents-heading" class="text-2xl sm:text-3xl font-bold text-ink-primary mt-1">Mandatory Document Checklist</h2>
+          <p class="text-sm text-ink-secondary mt-2">Prepare clear, legible, self-attested scans matching statutory records to reduce portal resubmission queries.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+{docs_html}
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow" aria-labelledby="workflow-heading" class="py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <div class="mb-8">
+          <div class="flex items-center gap-3">
+            <span class="ccs-section-num">04</span>
+            <span class="ccs-mono-tag text-brass">EXECUTION TOPOLOGY</span>
+          </div>
+          <h2 id="workflow-heading" class="text-2xl sm:text-3xl font-bold text-ink-primary mt-1">Statutory Execution Workflow</h2>
+        </div>
+
+        <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+{steps_html}
+        </ol>
+      </div>
+    </section>
+
+    <section id="schedule" aria-labelledby="schedule-heading" class="py-14 border-b border-hairline">
+      <div class="ccs-container">
+        <div class="mb-8">
+          <div class="flex items-center gap-3">
+            <span class="ccs-section-num">05</span>
+            <span class="ccs-mono-tag text-brass">ONGOING GOVERNANCE</span>
+          </div>
+          <h2 id="schedule-heading" class="text-2xl sm:text-3xl font-bold text-ink-primary mt-1">Post-Registration Compliance Schedule</h2>
+          <p class="text-sm text-ink-secondary mt-2">Indicative statutory filing windows subject to MCA, GSTN, CBDT, or IP India circular notifications.</p>
+        </div>
+
+        <div class="ccs-frame rounded-md overflow-x-auto">
+          <table class="w-full text-left border-collapse min-w-[640px]">
+            <thead>
+              <tr class="border-b border-hairline bg-elevated">
+                <th scope="col" class="py-3.5 px-4 ccs-mono-tag text-ink-secondary">Statutory Timeline</th>
+                <th scope="col" class="py-3.5 px-4 ccs-mono-tag text-ink-secondary">Compliance Action</th>
+                <th scope="col" class="py-3.5 px-4 ccs-mono-tag text-ink-secondary">Section / Form</th>
+                <th scope="col" class="py-3.5 px-4 ccs-mono-tag text-ink-secondary">Key Exposure</th>
+              </tr>
+            </thead>
+            <tbody>
+{deadlines_rows}
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+{constellation_html}
+
+{calculator_html}
+
+    <section id="inquiry" aria-labelledby="inquiry-heading" class="py-14 border-t border-hairline">
+      <div class="ccs-container max-w-3xl">
+        <div class="ccs-frame rounded-md p-6 sm:p-8">
+          <div class="mb-6">
+            <div class="flex items-center gap-3">
+              <span class="ccs-section-num">08</span>
+              <span class="ccs-mono-tag text-brass">DIRECT DISPATCH CONSOLE</span>
+            </div>
+            <h2 id="inquiry-heading" class="text-2xl font-bold text-ink-primary mt-1">Initiate {sanitize_text(title)}</h2>
+            <p class="text-sm text-ink-secondary mt-2">Share basic parameters to generate a pre-formatted brief for the CraftEgon compliance desk.</p>
+          </div>
+
+          <form data-ccs-form="product_dispatch" data-service="{sanitize_text(title)}" data-tier="2" class="space-y-4" novalidate>
+            <input type="text" name="website_url_check" tabindex="-1" autocomplete="off" class="sr-only" aria-hidden="true">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-name-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Full Legal Name *</label>
+                <input id="inq-name-{sid}" type="text" name="name" required autocomplete="name" placeholder="Full name" class="ccs-control">
+              </div>
+              <div>
+                <label for="inq-email-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Work Email *</label>
+                <input id="inq-email-{sid}" type="email" name="email" required autocomplete="email" data-validate="email" placeholder="name@company.com" class="ccs-control">
+              </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+              <div>
+                <label for="inq-phone-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Indian Mobile / WhatsApp *</label>
+                <input id="inq-phone-{sid}" type="tel" name="phone" required autocomplete="tel" data-validate="phone" placeholder="+91 98765 43210" class="ccs-control">
+              </div>
+              <div>
+                <label for="inq-state-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">State / Jurisdiction *</label>
+                <select id="inq-state-{sid}" name="state" required class="ccs-control">
+                    {state_options}
+                </select>
+              </div>
+            </div>
+
             <div>
-              <label class="block text-xs font-bold text-slate-700 mb-1">Full Legal Name *</label>
-              <input type="text" name="user_name" required placeholder="e.g. Rahul Sharma" class="w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition" />
+              <label for="inq-notes-{sid}" class="block ccs-mono-tag text-ink-secondary mb-1.5">Case Notes / Existing Registrations</label>
+              <textarea id="inq-notes-{sid}" name="notes" rows="3" placeholder="Share proposed entity names, GSTIN/DIN status, or filing period details..." class="ccs-control"></textarea>
             </div>
-            
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Email ID *</label>
-                <input type="email" name="email" required placeholder="name@company.com" class="w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition" />
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Phone / WhatsApp *</label>
-                <input type="tel" name="phone" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition" />
-              </div>
+
+            <div class="flex flex-wrap items-center gap-3 pt-2">
+              <button type="submit" class="ccs-btn-primary text-sm">Prepare Dispatch Brief</button>
+              <a href="{wa_href}" target="_blank" rel="noopener noreferrer" class="ccs-btn-ghost text-sm">Open WhatsApp Directly</a>
             </div>
-            
-            <div class="grid grid-cols-2 gap-3">
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">State *</label>
-                <select name="selected_state" required class="w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition">
-                  <option value="Kerala">Kerala</option>
-                  <option value="Maharashtra">Maharashtra</option>
-                  <option value="Karnataka">Karnataka</option>
-                  <option value="Delhi">Delhi</option>
-                  <option value="Tamil Nadu">Tamil Nadu</option>
-                  <option value="Telangana">Telangana</option>
-                  <option value="Other">Other States</option>
-                </select>
-              </div>
-              <div>
-                <label class="block text-xs font-bold text-slate-700 mb-1">Timeline</label>
-                <select name="timeline" class="w-full px-4 py-2.5 text-sm rounded-lg bg-slate-50 border border-slate-200 focus:ring-2 focus:ring-brand-sky focus:bg-white focus:outline-none transition">
-                  <option value="Immediate">Immediate (1-3 days)</option>
-                  <option value="This Month">This Month</option>
-                  <option value="Planning">Information Only</option>
-                </select>
-              </div>
-            </div>
-            
-            <button type="submit" class="w-full bg-gradient-to-r from-brand-sky to-brand-skyHover text-white font-bold text-sm py-3.5 rounded-lg shadow-md hover:shadow-lg transition">
-              Get Started Now &rarr;
-            </button>
+            <p class="text-xs text-ink-muted">{LEGAL_ENTITY} is a compliance coordination platform, not a law firm or CA/CS practice. See <a href="/experts.html" class="ccs-link">3-Tier Custody Model</a> and <a href="/terms.html" class="ccs-link">Terms</a>.</p>
           </form>
         </div>
       </div>
-    </div>
-  </div>
-</section>
+    </section>
 
-<!-- STATUTORY FRAMEWORK -->
-<section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-  <div class="grid grid-cols-1 lg:grid-cols-12 gap-8">
-    <div class="lg:col-span-8">
-      <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Statutory Provisions</h2>
-      <h3 class="text-2xl font-extrabold text-brand-dark mb-4">Current Legal Framework &amp; Regulatory Mandate</h3>
-      <div class="prose prose-sm text-slate-700 leading-relaxed text-sm">
-        {detailed_framework}
-      </div>
-    </div>
-    
-    <div class="lg:col-span-4 bg-white p-6 rounded-2xl border border-slate-200 shadow-sm space-y-4">
-      <h4 class="text-xs font-bold uppercase tracking-wider text-brand-sky">Statutory Overview</h4>
-      <div class="space-y-3 text-xs">
-        <div>
-          <span class="block text-slate-500 font-semibold">Governing Act:</span>
-          <span class="font-bold text-brand-dark">{service['statutory_framework']}</span>
-        </div>
-        <div>
-          <span class="block text-slate-500 font-semibold">Government Portal:</span>
-          <span class="font-bold text-brand-dark">Ministry of Corporate Affairs (MCA V3) / Official Portals</span>
-        </div>
-        <div>
-          <span class="block text-slate-500 font-semibold">Filing Authority:</span>
-          <span class="font-bold text-brand-dark">Registrar of Companies (ROC) / Central Board</span>
-        </div>
-        <div>
-          <span class="block text-slate-500 font-semibold">Standard Turnaround:</span>
-          <span class="font-bold text-brand-dark">{service['turnaround_time']}</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
+{trust_html}
+  </main>
 
-<!-- ELIGIBILITY -->
-<section class="py-14 bg-white border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Prerequisites</h2>
-    <h3 class="text-2xl font-extrabold text-brand-dark mb-6">Eligibility Criteria &amp; Structural Minimums</h3>
-    
-    <ul class="grid grid-cols-1 md:grid-cols-2 gap-4">
-      {eligibility_items}
-    </ul>
-  </div>
-</section>
-
-<!-- DOCUMENT CHECKLIST -->
-<section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-  <div class="mb-6">
-    <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Verification Checklist</h2>
-    <h3 class="text-2xl font-extrabold text-brand-dark">Mandatory Document Checklist</h3>
-    <p class="text-xs text-slate-500 mt-1">Ensure clear self-attested copies to avoid departmental resubmission requisitions.</p>
-  </div>
-  
-  <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
-    {doc_tabs_html}
-  </div>
-</section>
-
-<!-- 5-STEP EXECUTION FLOW -->
-<section class="py-14 bg-white border-b border-slate-200">
-  <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="mb-8">
-      <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Workflow Architecture</h2>
-      <h3 class="text-2xl font-extrabold text-brand-dark">5-Step Statutory Execution Flow</h3>
-      <p class="text-xs text-slate-500 mt-1">From initial digital signature verification to Certificate of Incorporation issuance.</p>
-    </div>
-    
-    <div class="grid grid-cols-1 md:grid-cols-5 gap-4">
-      {steps_html}
-    </div>
-  </div>
-</section>
-
-<!-- COMPLIANCE SCHEDULE -->
-<section class="py-14 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 border-b border-slate-200">
-  <div class="mb-6">
-    <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Ongoing Governance</h2>
-    <h3 class="text-2xl font-extrabold text-brand-dark">Post-Registration Compliance Schedule</h3>
-    <p class="text-xs text-slate-500 mt-1">Mandatory timelines following receipt of registration certificate.</p>
-  </div>
-  
-  <div class="bg-white rounded-2xl border border-slate-200 overflow-x-auto shadow-sm">
-    <table class="w-full text-left border-collapse">
-      <thead>
-        <tr class="bg-slate-50 border-b border-slate-200 text-slate-600 text-xs uppercase font-bold">
-          <th class="py-3.5 px-4">Statutory Timeline</th>
-          <th class="py-3.5 px-4">Mandatory Compliance Action</th>
-          <th class="py-3.5 px-4">Section / Form</th>
-          <th class="py-3.5 px-4">Non-Compliance Penalty</th>
-        </tr>
-      </thead>
-      <tbody>
-        {deadlines_rows}
-      </tbody>
-    </table>
-  </div>
-</section>
-
-<!-- FEE BREAKDOWN -->
-<section class="py-14 bg-slate-50 border-b border-slate-200">
-  <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="text-center mb-8">
-      <h2 class="text-xs font-bold text-brand-sky uppercase tracking-widest mb-1">Fee Transparency</h2>
-      <h3 class="text-2xl font-extrabold text-brand-dark">Fee Structure &amp; Stamp Duty Breakdown</h3>
-      <p class="text-xs text-slate-500 mt-1">Government stamp duties are computed based on state stamp laws.</p>
-    </div>
-    
-    <div class="bg-white p-6 sm:p-8 rounded-2xl border border-slate-200 shadow-sm" data-calc-ready="true">
-      <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1" for="prod-calc-state">State of Registration</label>
-          <select id="prod-calc-state" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-sky focus:outline-none">
-            <option value="Kerala" selected>Kerala</option>
-            <option value="Maharashtra">Maharashtra</option>
-            <option value="Karnataka">Karnataka</option>
-            <option value="Delhi">Delhi</option>
-            <option value="Tamil Nadu">Tamil Nadu</option>
-            <option value="Telangana">Telangana</option>
-            <option value="Gujarat">Gujarat</option>
-            <option value="Uttar Pradesh">Uttar Pradesh</option>
-            <option value="West Bengal">West Bengal</option>
-            <option value="Rajasthan">Rajasthan</option>
-            <option value="Haryana">Haryana</option>
-            <option value="Punjab">Punjab</option>
-          </select>
-        </div>
-        <div>
-          <label class="block text-xs font-bold uppercase text-slate-700 mb-1" for="prod-calc-capital">Authorized Capital</label>
-          <select id="prod-calc-capital" class="w-full bg-slate-50 border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-slate-800 focus:ring-2 focus:ring-brand-sky focus:outline-none">
-            <option value="100000">₹1 Lakh (Minimum)</option>
-            <option value="500000">₹5 Lakhs</option>
-            <option value="1000000" selected>₹10 Lakhs (Standard)</option>
-            <option value="2500000">₹25 Lakhs</option>
-            <option value="5000000">₹50 Lakhs</option>
-            <option value="10000000">₹1 Crore</option>
-          </select>
-        </div>
-      </div>
-      
-      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-center pt-4 border-t border-slate-200">
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <span class="block text-[10px] uppercase font-bold text-slate-500">Professional Fee</span>
-          <span class="font-black text-sm text-brand-dark mt-1 block">₹{service['pricing']['base_professional_fee']:,}</span>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <span class="block text-[10px] uppercase font-bold text-slate-500">State Stamp Duty</span>
-          <span id="prod-stamp-duty" class="font-black text-sm text-brand-gold mt-1 block">₹5,000</span>
-        </div>
-        <div class="p-3 bg-slate-50 rounded-xl border border-slate-200">
-          <span class="block text-[10px] uppercase font-bold text-slate-500">GST (18%)</span>
-          <span id="prod-gst-amount" class="font-black text-sm text-brand-dark mt-1 block">₹{int(service['pricing']['base_professional_fee'] * 0.18):,}</span>
-        </div>
-        <div class="p-3 bg-brand-skyLight rounded-xl border border-brand-sky/30">
-          <span class="block text-[10px] uppercase font-bold text-brand-sky">Estimated Total</span>
-          <span id="prod-total-fee" class="font-black text-sm text-brand-dark mt-1 block">₹{int(service['pricing']['base_professional_fee'] * 1.18 + 5000):,}</span>
-        </div>
-      </div>
-
-      <!-- Itemized Statutory Formula Breakdown -->
-      <div id="prod-breakdown-note" class="mt-4 p-3.5 bg-slate-50 rounded-xl border border-slate-200 text-xs text-slate-600 leading-relaxed">
-        <span class="font-semibold text-brand-dark">Statutory Breakdown (Kerala · ₹10 Lakhs Capital):</span>
-        <span class="font-mono text-slate-700 ml-1">₹{service['pricing']['base_professional_fee']:,} (Prof) + ₹5,000 (Stamp Duty) + ₹{int(service['pricing']['base_professional_fee'] * 0.18):,} (GST) = <strong>₹{int(service['pricing']['base_professional_fee'] * 1.18 + 5000):,}</strong></span>
-      </div>
-
-      <!-- Direct Quote & WhatsApp Action -->
-      <div class="mt-6 flex flex-wrap items-center gap-3">
-        <a href="#inquiry" class="bg-brand-sky hover:bg-brand-skyHover text-white font-bold text-xs px-5 py-2.5 rounded-lg shadow transition">
-          Get a Free Quote &rarr;
-        </a>
-        <a href="https://wa.me/918606918247?text=Hi%20CraftEgon!%20I%20want%20a%20statutory%20fee%20quote%20for%20{title}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366]/10 border border-[#25D366]/40 text-[#128C7E] hover:bg-[#25D366]/20 font-bold text-xs px-4 py-2.5 rounded-lg transition">
-          <span>💬 Ask on WhatsApp</span>
-        </a>
-      </div>
-
-      <!-- Disclaimer Alert -->
-      <div class="mt-6 p-3 rounded-xl bg-amber-50 border border-amber-200 text-amber-800 text-xs flex items-center gap-2.5">
-        <span class="text-base shrink-0">ℹ️</span>
-        <p class="leading-relaxed">
-          Estimates are indicative. Stamp duty rates are subject to change per state government notifications.
-          Government fees are charged at actuals. Final invoice will reflect current applicable rates.
-        </p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- DIRECT INQUIRY FORM -->
-<section id="inquiry" class="py-16 bg-white">
-  <div class="max-w-2xl mx-auto px-4 sm:px-6 lg:px-8">
-    <div class="bg-slate-50 rounded-2xl p-8 border border-slate-200 shadow-md">
-      <div class="text-center mb-6">
-        <h3 class="text-xl font-bold text-brand-dark">Initiate {title}</h3>
-        <p class="text-xs text-slate-500 mt-1">Connect with our specialized CA/CS team for fast-track processing.</p>
-      </div>
-      
-      <form data-ccs-form="true" data-category="{cat}" data-service-id="{sid}" class="space-y-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Full Legal Name *</label>
-            <input type="text" name="user_name" required placeholder="e.g. Rahul Sharma" class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-brand-dark focus:ring-2 focus:ring-brand-sky focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Work Email ID *</label>
-            <input type="email" name="email" required placeholder="rahul@company.com" class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-brand-dark focus:ring-2 focus:ring-brand-sky focus:outline-none" />
-          </div>
-        </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">Mobile / WhatsApp *</label>
-            <input type="tel" name="phone" required placeholder="+91 98765 43210" class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-brand-dark focus:ring-2 focus:ring-brand-sky focus:outline-none" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-slate-700 mb-1">State *</label>
-            <select name="selected_state" required class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-brand-dark focus:ring-2 focus:ring-brand-sky focus:outline-none">
-              <option value="Kerala">Kerala</option>
-              <option value="Maharashtra">Maharashtra</option>
-              <option value="Karnataka">Karnataka</option>
-              <option value="Delhi">Delhi</option>
-              <option value="Tamil Nadu">Tamil Nadu</option>
-              <option value="Telangana">Telangana</option>
-              <option value="Other">Other States</option>
-            </select>
-          </div>
-        </div>
-        
-        <div>
-          <label class="block text-xs font-bold text-slate-700 mb-1">Specific Requirements / Notes</label>
-          <textarea name="custom_message" rows="3" placeholder="Provide any details regarding proposed company names, existing DINs, or special timeline requirements..." class="w-full bg-white border border-slate-300 rounded-lg px-3.5 py-2.5 text-xs text-brand-dark focus:ring-2 focus:ring-brand-sky focus:outline-none"></textarea>
-        </div>
-        
-        <button type="submit" class="w-full bg-gradient-to-r from-brand-sky to-brand-skyHover text-white font-bold text-xs uppercase tracking-wider py-3.5 rounded-lg shadow-md hover:shadow-lg transition">
-          Submit Service Request &rarr;
-        </button>
-      </form>
-    </div>
-  </div>
-</section>
-
-{FOOTER_HTML}
-
-<script src="/assets/js/config.js"></script>
-<script src="/assets/js/forms.js"></script>
-<script src="/assets/js/calculator.js"></script>
-<script src="/assets/js/main.js"></script>
-<script>
-  if (window.lucide) {{ lucide.createIcons(); }}
-
-  const mBtn = document.getElementById('mobile-menu-toggle') || document.getElementById('mobileMenuBtn');
-  const mMenu = document.getElementById('mobile-menu') || document.getElementById('mobileMenu');
-  if (mBtn && mMenu) {{
-    mBtn.addEventListener('click', () => mMenu.classList.toggle('hidden'));
-  }}
-
-  const pState = document.getElementById('prod-calc-state');
-  const pCap = document.getElementById('prod-calc-capital');
-  const pDuty = document.getElementById('prod-stamp-duty');
-  const pGst = document.getElementById('prod-gst-amount');
-  const pTotal = document.getElementById('prod-total-fee');
-  const pNote = document.getElementById('prod-breakdown-note');
-  const baseFee = {service['pricing']['base_professional_fee']};
-
-  function updateProdCalc() {{
-    if (window.CCSCalculator && window.CCSCalculator.calculateTotalFee && pState && pCap) {{
-      const state = pState.value;
-      const capital = parseInt(pCap.value, 10);
-      const res = window.CCSCalculator.calculateTotalFee(baseFee, state, capital);
-      if (pDuty) pDuty.textContent = '₹' + res.stamp_duty.toLocaleString('en-IN');
-      if (pGst) pGst.textContent = '₹' + res.gst_amount.toLocaleString('en-IN');
-      if (pTotal) pTotal.textContent = '₹' + res.total.toLocaleString('en-IN');
-      if (pNote) {{
-        pNote.innerHTML = '<span class="font-semibold text-brand-dark">Statutory Breakdown (' + state + ' · ₹' + capital.toLocaleString('en-IN') + ' Capital):</span> <span class="font-mono text-slate-700 ml-1">₹' + baseFee.toLocaleString('en-IN') + ' (Prof) + ₹' + res.stamp_duty.toLocaleString('en-IN') + ' (Stamp Duty) + ₹' + res.gst_amount.toLocaleString('en-IN') + ' (GST 18%) = <strong>₹' + res.total.toLocaleString('en-IN') + '</strong></span>';
-      }}
-    }}
-  }}
-
-  if (pState && pCap) {{
-    pState.addEventListener('change', updateProdCalc);
-    pCap.addEventListener('change', updateProdCalc);
-    // Initialize immediately on page load
-    updateProdCalc();
-  }}
-</script>
-</body>
-</html>
+{footer_html}
 """
-    return html
+
 
 def main():
     with open("data/services.json", encoding="utf-8") as f:
@@ -879,6 +772,9 @@ def main():
         with open(target_file, "w", encoding="utf-8") as f:
             f.write(html_content)
         print(f"Generated: {target_file}")
+
+    print(f"TOTAL PRODUCT PAGES: {len(phase_1_services)}")
+
 
 if __name__ == "__main__":
     main()

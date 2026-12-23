@@ -263,7 +263,8 @@ def render_package_card(pkg, cat_title):
         f'              <li class="flex items-start gap-2.5 text-sm text-ink-secondary"><span class="ccs-mono-tag text-live-ink mt-0.5 shrink-0" aria-hidden="true">[+]</span><span>{sanitize_text(feat)}</span></li>'
         for feat in pkg["features"]
     )
-    wa_href = f"{WA_URL}?text={quote(scrub_plain(f'Hi CraftEgon Desk, I would like a written scope for the {pkg['name']} bundle under {cat_title}.'), safe='')}"
+    wa_msg = scrub_plain(f"Hi CraftEgon Desk, I would like a written scope for the {pkg['name']} bundle under {cat_title}.")
+    wa_href = f"{WA_URL}?text={quote(wa_msg, safe='')}"
 
     return f"""        <article class="{frame_cls} rounded-md p-6 flex flex-col justify-between gap-6">
           <div>

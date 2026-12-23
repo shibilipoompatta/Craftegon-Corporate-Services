@@ -322,6 +322,11 @@
     document.addEventListener('keydown', function (ev) {
       var tag = ev.target && ev.target.tagName ? ev.target.tagName.toLowerCase() : '';
       var typing = tag === 'input' || tag === 'textarea' || tag === 'select' || (ev.target && ev.target.isContentEditable);
+      if (ev.key === 'Escape' && !modal.classList.contains('hidden')) {
+        ev.preventDefault();
+        closePalette();
+        return;
+      }
       if ((ev.ctrlKey || ev.metaKey) && ev.key.toLowerCase() === 'k') {
         ev.preventDefault();
         if (modal.classList.contains('hidden')) openPalette(document.activeElement);

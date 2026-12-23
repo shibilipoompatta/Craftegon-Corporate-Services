@@ -66,6 +66,13 @@
       }
     });
 
+    document.addEventListener('keydown', function (ev) {
+      if (ev.key === 'Escape' && !drawer.classList.contains('hidden')) {
+        ev.preventDefault();
+        closeDrawer(true);
+      }
+    });
+
     drawer.addEventListener('keydown', function (ev) {
       if (ev.key === 'Escape') {
         ev.preventDefault();

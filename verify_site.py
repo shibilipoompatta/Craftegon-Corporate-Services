@@ -345,7 +345,7 @@ def main():
         og_size = os.path.getsize(og_path)
         dims = read_jpeg_size(og_path)
         og_ok = dims == (1200, 630) and og_size < 160 * 1024
-        record("Asset: og-image.jpg", og_ok, f"{dims[0]}x{dims[1] if dims else '?'} {og_size} B" if dims else f"BAD JPEG {og_size} B", "" if og_ok else "Require 1200x630 JPEG < 163840 B")
+        record("Asset: og-image.jpg", og_ok, f"{dims[0]}x{dims[1]} {og_size} B" if dims else f"BAD JPEG {og_size} B", "" if og_ok else "Require 1200x630 JPEG < 163840 B")
     else:
         record("Asset: og-image.jpg", False, "MISSING")
 
