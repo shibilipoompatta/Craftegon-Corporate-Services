@@ -20,9 +20,9 @@
      */
     function _getConfig() {
         return window.CCS_CONFIG || {
-            gaMeasurementId: 'G-CRAFTEGON2026',
+            gaMeasurementId: '',
             gtmId: '',
-            enableAnalytics: true,
+            enableAnalytics: false,
             enableDebugLogging: false
         };
     }
@@ -78,8 +78,11 @@
      * Dynamically inject GA4 gtag.js script asynchronously (non-blocking)
      */
     function loadGoogleAnalytics(measurementId) {
-        if (!measurementId || measurementId.includes('XXXXXXXXXX')) {
-            _log('Placeholder Measurement ID detected. Event dispatch running in mock mode.');
+        const isPlaceholder = !measurementId ||
+            measurementId.includes('XXXXXXXXXX') ||
+            measurementId === 'G-CRAFTEGON2026';
+        if (isPlaceholder || !/^G-[A-Z0-9]+$/i.test(measurementId)) {
+            _log('No live GA4 Measurement ID configured. Analytics script skipped.');
             return;
         }
 

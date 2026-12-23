@@ -12,7 +12,7 @@ import json
 import html
 
 CANONICAL_DOMAIN = "https://corporateservices.craftegon.com"
-DEFAULT_OG_IMAGE = f"{CANONICAL_DOMAIN}/assets/images/og-image.png"
+DEFAULT_OG_IMAGE = f"{CANONICAL_DOMAIN}/assets/images/og-image.jpg?v=1"
 
 ORG_SCHEMA = {
     "@context": "https://schema.org",
@@ -20,7 +20,7 @@ ORG_SCHEMA = {
     "name": "CraftEgon Corporate Services",
     "alternateName": "CCS Corporate LegalTech Platform",
     "url": f"{CANONICAL_DOMAIN}/",
-    "logo": f"{CANONICAL_DOMAIN}/assets/images/logo.png",
+    "logo": f"{CANONICAL_DOMAIN}/assets/images/logo.svg",
     "image": DEFAULT_OG_IMAGE,
     "description": "Enterprise Corporate LegalTech, Taxation, Company Incorporation & Secretarial Compliance Management Platform.",
     "telephone": "+91-8606918247",
@@ -84,7 +84,7 @@ def extract_meta(content):
     desc_m = re.search(r'<meta\s+name=["\']description["\']\s+content=["\'](.*?)["\']', content, re.IGNORECASE | re.DOTALL)
     if not desc_m:
         desc_m = re.search(r'<meta\s+content=["\'](.*?)["\']\s+name=["\']description["\']', content, re.IGNORECASE | re.DOTALL)
-    desc = html.unescape(desc_m.group(1)).strip() if desc_m else "Fastest Company Incorporation, GST Registration, Trademark Filing & MCA Compliance handled by expert CAs & CSs."
+    desc = html.unescape(desc_m.group(1)).strip() if desc_m else "Company incorporation, GST registration, trademark filing, and MCA compliance coordination supported by qualified CA, CS, and legal professionals in India."
 
     return title, desc
 
@@ -156,8 +156,8 @@ def build_breadcrumbs(url_path, title):
         "itemListElement": items
     }
 
-def build_service_schema(title, desc, url, price="4999"):
-    return {
+def build_service_schema(title, desc, url, price=None):
+    schema = {
         "@context": "https://schema.org",
         "@type": "Service",
         "name": title.split('|')[0].strip(),
@@ -173,14 +173,15 @@ def build_service_schema(title, desc, url, price="4999"):
         "areaServed": {
             "@type": "Country",
             "name": "India"
-        },
-        "offers": {
-            "@type": "Offer",
-            "price": price,
-            "priceCurrency": "INR",
-            "availability": "https://schema.org/InStock"
         }
     }
+    if price:
+        schema["offers"] = {
+            "@type": "Offer",
+            "price": price,
+            "priceCurrency": "INR"
+        }
+    return schema
 
 def build_faq_schema(faqs):
     if not faqs:
@@ -209,11 +210,11 @@ def process_file(filepath):
     canonical_url = f"{CANONICAL_DOMAIN}{url_path}"
     title, desc = extract_meta(content)
 
-    # Check for price in page content
+    # Only attach Offer.price when a valid indicative rupee fee appears on the page (no fabricated defaults)
     price_m = re.search(r'₹([\d,]+)', content)
-    price_val = price_m.group(1).replace(',', '') if price_m else "4999"
-    if not price_val.isdigit() or int(price_val) < 500:
-        price_val = "2499"
+    price_val = price_m.group(1).replace(',', '') if price_m else None
+    if not price_val or not price_val.isdigit() or int(price_val) < 100:
+        price_val = None
 
     # Construct Schemas
     schemas_to_inject = [ORG_SCHEMA]
@@ -247,17 +248,22 @@ def process_file(filepath):
     <!-- Open Graph / Facebook Meta Tags -->
     <meta property="og:type" content="{og_type}" />
     <meta property="og:site_name" content="CraftEgon Corporate Services" />
+    <meta property="og:locale" content="en_IN" />
     <meta property="og:title" content="{safe_title}" />
     <meta property="og:description" content="{safe_desc}" />
     <meta property="og:url" content="{canonical_url}" />
     <meta property="og:image" content="{DEFAULT_OG_IMAGE}" />
+    <meta property="og:image:type" content="image/jpeg" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="{safe_title}" />
 
     <!-- Twitter Card Meta Tags -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@craftegon" />
     <meta name="twitter:title" content="{safe_title}" />
     <meta name="twitter:description" content="{safe_desc}" />
-    <meta name="twitter:image" content="{DEFAULT_OG_IMAGE}" />"""
+    <meta name="twitter:image" content="{DEFAULT_OG_IMAGE}" />
+    <meta name="twitter:image:alt" content="{safe_title}" />"""
 
     # Format JSON-LD script tags
     jsonld_tags = "\n    <!-- Structured Data (JSON-LD) -->\n"

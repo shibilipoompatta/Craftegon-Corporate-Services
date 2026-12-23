@@ -38,16 +38,18 @@
         emailHref: 'mailto:support@craftegon.com',
 
         // Lead Intake, Webhook & Storage Engine (forms.js)
-        webhookUrl: (typeof window !== 'undefined' && window.CCS_WEBHOOK_URL) || '/api/lead-capture',
-        WEBHOOK_URL: (typeof window !== 'undefined' && window.CCS_WEBHOOK_URL) || '/api/lead-capture',
+        // Leave webhookUrl empty on static hosting until a real same-origin proxy (e.g. /api/inquiry) is deployed.
+        webhookUrl: (typeof window !== 'undefined' && window.CCS_WEBHOOK_URL) || '',
+        WEBHOOK_URL: (typeof window !== 'undefined' && window.CCS_WEBHOOK_URL) || '',
         webhookTimeoutMs: 6000,
         enableLocalStorageBackup: true,
         localStorageKey: 'ccs_lead_intakes',
-        callbackPromiseMinutes: 10,
+        callbackPromiseMinutes: null,
 
         // Analytics & Event Tracking Engine (analytics.js)
-        gaMeasurementId: (typeof window !== 'undefined' && window.CCS_GA_MEASUREMENT_ID) || 'G-CRAFTEGON2026',
-        GA_MEASUREMENT_ID: (typeof window !== 'undefined' && window.CCS_GA_MEASUREMENT_ID) || 'G-CRAFTEGON2026',
+        // Leave blank until a verified GA4 Measurement ID is provided via window.CCS_GA_MEASUREMENT_ID.
+        gaMeasurementId: (typeof window !== 'undefined' && window.CCS_GA_MEASUREMENT_ID) || '',
+        GA_MEASUREMENT_ID: (typeof window !== 'undefined' && window.CCS_GA_MEASUREMENT_ID) || '',
         gtmId: (typeof window !== 'undefined' && window.CCS_GTM_ID) || '',
         enableAnalytics: true,
         enableDebugLogging: false,

@@ -31,11 +31,24 @@ const CCSForms = (function () {
     function _getConfig() {
         return window.CCS_CONFIG || {
             whatsAppNumber: '918606918247',
-            webhookUrl: '/api/lead-capture',
+            email: 'support@craftegon.com',
+            webhookUrl: '',
             webhookTimeoutMs: 6000,
             localStorageKey: 'ccs_lead_intakes',
-            callbackPromiseMinutes: 10
+            callbackPromiseMinutes: null
         };
+    }
+
+    /**
+     * Escapes untrusted strings before inserting into HTML
+     */
+    function escapeHtml(str) {
+        return String(str == null ? '' : str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
     }
 
     /**
@@ -83,16 +96,20 @@ const CCSForms = (function () {
         if (!field) return;
         field.classList.add('border-rose-500', 'focus:ring-rose-500', 'bg-rose-50/50');
         field.classList.remove('border-slate-200', 'border-slate-300');
+        field.setAttribute('aria-invalid', 'true');
 
         // Remove existing error message
         const parent = field.parentElement;
         const prev = parent.querySelector('.ccs-form-error');
         if (prev) prev.remove();
 
+        const errId = `ccs-err-${field.name || field.id || Math.random().toString(36).slice(2, 8)}`;
         const err = document.createElement('p');
+        err.id = errId;
         err.className = 'ccs-form-error text-[11px] font-bold text-rose-600 mt-1 flex items-center gap-1';
         err.setAttribute('role', 'alert');
-        err.innerHTML = `<span aria-hidden="true">⚠️</span> <span>${message}</span>`;
+        err.textContent = message;
+        field.setAttribute('aria-describedby', errId);
         parent.appendChild(err);
     }
 
@@ -104,6 +121,8 @@ const CCSForms = (function () {
         form.querySelectorAll('input, select, textarea').forEach(f => {
             f.classList.remove('border-rose-500', 'focus:ring-rose-500', 'bg-rose-50/50');
             f.classList.add('border-slate-200');
+            f.removeAttribute('aria-invalid');
+            f.removeAttribute('aria-describedby');
         });
     }
 
@@ -202,10 +221,15 @@ const CCSForms = (function () {
     }
 
     /**
-     * Dispatches lead payload via fetch() to the webhook
+     * Dispatches lead payload via same-origin fetch() when a real webhook is configured.
+     * Verifies HTTP 2xx AND JSON { ok: true } (rejects HTML login/error pages returned with 200).
      */
     async function dispatchLeadPayload(payload) {
         const cfg = _getConfig();
+        if (!cfg.webhookUrl) {
+            return { delivered: false, reason: 'no_webhook_configured' };
+        }
+
         const controller = new AbortController();
         const timeoutId = setTimeout(() => controller.abort(), cfg.webhookTimeoutMs || 6000);
 
@@ -214,17 +238,47 @@ const CCSForms = (function () {
                 method: 'POST',
                 headers: {
                     'Content-Type': 'application/json',
+                    'Accept': 'application/json',
                     'X-Craftegon-Source': 'WebClient-LeadEngine'
                 },
                 body: JSON.stringify(payload),
                 signal: controller.signal
             });
             clearTimeout(timeoutId);
-            return response;
+
+            const contentType = (response.headers.get('content-type') || '').toLowerCase();
+            if (!response.ok || !contentType.includes('application/json')) {
+                return { delivered: false, reason: `http_${response.status}` };
+            }
+
+            const body = await response.json();
+            if (!body || body.ok !== true) {
+                return { delivered: false, reason: 'invalid_upstream_response' };
+            }
+
+            return { delivered: true, data: body };
         } catch (err) {
             clearTimeout(timeoutId);
-            throw err;
+            return { delivered: false, reason: 'network_error', error: err };
         }
+    }
+
+    /**
+     * Constructs a plain-text inquiry summary for WhatsApp, email, or clipboard copy
+     */
+    function buildSummaryText(payload, refId) {
+        const lines = [
+            'CraftEgon Corporate Services - Inquiry',
+            `Ref: ${refId}`,
+            `Name: ${payload.name || 'Not provided'}`,
+            `Mobile: +91 ${payload.phone || 'Not provided'}`,
+            `Email: ${payload.email || 'Not provided'}`,
+            `Service: ${payload.service_requested || 'Corporate advisory'}`
+        ];
+        if (payload.selected_state) lines.push(`State: ${payload.selected_state}`);
+        if (payload.custom_message) lines.push(`Notes: ${payload.custom_message}`);
+        lines.push(`Page: ${payload.source_url || window.location.href}`);
+        return lines.join('\n');
     }
 
     /**
@@ -242,39 +296,80 @@ const CCSForms = (function () {
     }
 
     /**
-     * Inline success state with priority 10-minute promise
+     * Renders an honest status panel (confirmed server receipt OR direct dispatch fallback
+     * preserving the user's draft with WhatsApp, email, and copyable summary).
      */
-    function renderSuccessState(form, payload) {
+    function renderSuccessState(form, payload, delivered) {
+        const cfg = _getConfig();
         const refId = 'CCS-' + Date.now().toString(36).toUpperCase();
         const serviceName = payload.service_requested || 'corporate advisory';
-        const waFollowup = `https://wa.me/${_getConfig().whatsAppNumber}?text=${encodeURIComponent(`Hi Craftegon! I just submitted lead #${refId} for ${serviceName}. Connecting here for priority review.`)}`;
+        const summaryText = buildSummaryText(payload, refId);
+        const waFollowup = `https://wa.me/${cfg.whatsAppNumber}?text=${encodeURIComponent(summaryText)}`;
+        const mailAddr = cfg.email || 'support@craftegon.com';
+        const mailUrl = `mailto:${mailAddr}?subject=${encodeURIComponent(`Inquiry ${refId}: ${serviceName}`)}&body=${encodeURIComponent(summaryText)}`;
 
-        const successHtml = `
-            <div class="bg-white rounded-2xl p-6 sm:p-8 border border-emerald-200 shadow-xl text-center space-y-4 animate-fadeIn" role="status" aria-live="polite">
-                <div class="w-14 h-14 bg-emerald-100 text-emerald-600 rounded-2xl flex items-center justify-center mx-auto text-2xl font-black shadow-sm">
-                    ✓
-                </div>
-                <div>
-                    <span class="text-[10px] font-bold uppercase tracking-wider text-emerald-700 bg-emerald-50 px-2.5 py-1 rounded-full">
-                        Priority Callback Scheduled
-                    </span>
-                    <h3 class="text-xl font-extrabold text-brand-dark mt-2 mb-1">Thank You, ${payload.name}!</h3>
-                    <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-sm mx-auto">
-                        Your request for <strong>${serviceName}</strong> has been logged. An empaneled Craftegon CA/CS specialist will call you at <strong class="text-brand-dark">+91 ${payload.phone}</strong> within <strong>10 minutes</strong>.
-                    </p>
-                </div>
-                <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono text-slate-500">
-                    Lead Ref ID: <span class="font-bold text-slate-800">${refId}</span>
-                </div>
-                <div class="pt-2">
-                    <a href="${waFollowup}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2 bg-[#25D366] hover:bg-[#20bd5a] text-white text-xs font-bold px-5 py-3 rounded-xl shadow-md transition">
-                        <span>💬 Need Faster Response? Chat on WhatsApp</span>
-                    </a>
-                </div>
+        const existingPanel = form.parentElement ? form.parentElement.querySelector('.ccs-dispatch-panel') : null;
+        if (existingPanel) existingPanel.remove();
+
+        const panel = document.createElement('div');
+        panel.className = 'ccs-dispatch-panel mt-4 bg-white rounded-2xl p-6 border shadow-lg text-center space-y-4 ' +
+            (delivered ? 'border-emerald-200' : 'border-sky-200');
+        panel.setAttribute('role', 'status');
+        panel.setAttribute('aria-live', 'polite');
+
+        const badgeText = delivered ? 'Inquiry Received' : 'Ready to Send Directly';
+        const badgeClass = delivered
+            ? 'text-emerald-700 bg-emerald-50'
+            : 'text-sky-800 bg-sky-50';
+        const headingText = delivered
+            ? `Thank you, ${escapeHtml(payload.name)}`
+            : `Details validated, ${escapeHtml(payload.name)}`;
+        const bodyText = delivered
+            ? `Your inquiry for <strong>${escapeHtml(serviceName)}</strong> was received by our server. Keep your reference below or follow up on WhatsApp or email.`
+            : `Online form delivery is not active on this static page yet. Your draft is preserved above. Choose WhatsApp, email, or copy details below to send directly to our desk.`;
+
+        panel.innerHTML = `
+            <div>
+                <span class="text-[10px] font-bold uppercase tracking-wider px-2.5 py-1 rounded-full ${badgeClass}">
+                    ${badgeText}
+                </span>
+                <h3 class="text-lg font-extrabold text-brand-dark mt-2 mb-1">${headingText}</h3>
+                <p class="text-xs sm:text-sm text-slate-600 leading-relaxed max-w-md mx-auto">
+                    ${bodyText}
+                </p>
+            </div>
+            <div class="p-3 bg-slate-50 rounded-xl border border-slate-200 text-xs font-mono text-slate-600">
+                Ref ID: <span class="font-bold text-slate-900">${escapeHtml(refId)}</span>
+            </div>
+            <div class="flex flex-col sm:flex-row flex-wrap items-center justify-center gap-2 pt-1">
+                <a href="${waFollowup}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center justify-center min-h-[44px] bg-[#25D366] hover:bg-[#20bd5a] text-slate-950 text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+                    Send via WhatsApp
+                </a>
+                <a href="${mailUrl}" class="inline-flex items-center justify-center min-h-[44px] bg-sky-700 hover:bg-sky-800 text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm transition">
+                    Send via Email
+                </a>
+                <button type="button" data-copy-summary class="inline-flex items-center justify-center min-h-[44px] bg-slate-100 hover:bg-slate-200 text-slate-900 text-xs font-bold px-5 py-2.5 rounded-xl border border-slate-300 transition">
+                    Copy Details
+                </button>
             </div>
         `;
 
-        form.outerHTML = successHtml;
+        const copyBtn = panel.querySelector('[data-copy-summary]');
+        if (copyBtn) {
+            copyBtn.addEventListener('click', async () => {
+                try {
+                    await navigator.clipboard.writeText(summaryText);
+                    copyBtn.textContent = 'Copied';
+                } catch (e) {
+                    copyBtn.textContent = 'Copy unavailable';
+                }
+            });
+        }
+
+        if (delivered) {
+            form.reset();
+        }
+        form.insertAdjacentElement('afterend', panel);
     }
 
     /**
@@ -285,11 +380,16 @@ const CCSForms = (function () {
         const form = event.currentTarget || event.target;
         clearErrors(form);
 
+        // Honeypot check (if a hidden honeypot field is present and filled, abort silently)
+        const honeypot = _q(form, 'input[name="website_url_check"], input[name="company_website"]');
+        if (honeypot && honeypot.value.trim() !== '') {
+            return false;
+        }
+
         const payload = captureFields(form);
         const { valid, errors } = validate(payload, form);
 
         if (!valid) {
-            // Highlight invalid fields
             Object.entries(errors).forEach(([fieldKey, message]) => {
                 let field = null;
                 if (fieldKey === 'name') {
@@ -312,18 +412,18 @@ const CCSForms = (function () {
         const origText = submitBtn ? submitBtn.innerHTML : 'Submit';
         if (submitBtn) {
             submitBtn.disabled = true;
-            submitBtn.innerHTML = `
-                <span class="inline-flex items-center gap-2">
-                    <svg class="animate-spin h-4 w-4 text-white" viewBox="0 0 24 24" fill="none"><circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle><path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v8H4z"></path></svg>
-                    <span>Routing to Legal Desk...</span>
-                </span>
-            `;
+            submitBtn.textContent = 'Checking inquiry...';
         }
 
-        // 1. Fail-safe local backup
-        saveLeadLocally(payload);
+        // 1. Optional local draft backup (only when enabled)
+        if (_getConfig().enableLocalStorageBackup) {
+            saveLeadLocally(payload);
+        }
 
-        // 2. Dispatch Analytics Event (DPDP Compliant)
+        // 2. Dispatch to webhook only if configured & verify JSON { ok: true }
+        const result = await dispatchLeadPayload(payload);
+
+        // 3. Track DPDP-filtered analytics event
         try {
             if (window.CCSAnalytics && typeof window.CCSAnalytics.trackLeadSubmission === 'function') {
                 window.CCSAnalytics.trackLeadSubmission(payload);
@@ -332,20 +432,14 @@ const CCSForms = (function () {
             console.warn('[CCSForms] Analytics dispatch skipped:', analyticsErr);
         }
 
-        // 3. Dispatch to Webhook / API
-        try {
-            await dispatchLeadPayload(payload);
-            console.log('[CCSForms] Webhook received lead payload successfully.');
-        } catch (err) {
-            console.warn('[CCSForms] Webhook dispatch bypassed or offline, lead safely persisted locally.', err);
+        if (submitBtn) {
+            submitBtn.disabled = false;
+            submitBtn.innerHTML = origText;
         }
 
-        // 4. Render clean conversion confirmation state
-        setTimeout(() => {
-            renderSuccessState(form, payload);
-        }, 400);
-
-        return true;
+        // 4. Render honest receipt or direct-dispatch fallback (preserving draft on failure/static)
+        renderSuccessState(form, payload, result.delivered === true);
+        return result.delivered === true;
     }
 
     /**
