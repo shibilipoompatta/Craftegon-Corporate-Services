@@ -9,10 +9,15 @@
   function sanitizeParams(params) {
     var safe = {};
     if (!params || typeof params !== 'object') return safe;
-    var blocked = ['phone', 'mobile', 'tel', 'email', 'name', 'pan', 'aadhaar', 'address', 'password', 'token', 'secret', 'gstin', 'din', 'cin'];
+    var blockedExact = {
+      phone: 1, mobile: 1, tel: 1, telephone: 1, email: 1,
+      name: 1, full_name: 1, first_name: 1, last_name: 1,
+      pan: 1, aadhaar: 1, address: 1, password: 1, token: 1,
+      secret: 1, gstin: 1, din: 1, cin: 1, user_phone: 1, user_email: 1
+    };
     Object.keys(params).forEach(function (k) {
       var lk = k.toLowerCase();
-      if (blocked.some(function (b) { return lk.indexOf(b) !== -1; })) return;
+      if (blockedExact[lk]) return;
       var v = params[k];
       if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean') safe[k] = v;
     });
@@ -21,9 +26,6 @@
 
   function initDataLayer() {
     window.dataLayer = window.dataLayer || [];
-    if (!window.gtag) {
-      window.gtag = function () { window.dataLayer.push(arguments); };
-    }
   }
 
   function trackEvent(eventName, params) {
@@ -33,7 +35,6 @@
       var safe = sanitizeParams(params);
       safe.page_location = window.location.pathname;
       safe.timestamp = new Date().toISOString();
-      window.gtag('event', eventName, safe);
       window.dataLayer.push(Object.assign({ event: eventName }, safe));
       if (cfg().enableDebugLogging) console.log('[CCSAnalytics]', eventName, safe);
     } catch (e) { /* noop */ }

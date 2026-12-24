@@ -86,7 +86,7 @@ def discover_html_files():
     raw = glob.glob("*.html") + glob.glob("**/*.html", recursive=True)
     normalized = [os.path.normpath(p).replace("\\", "/") for p in raw]
     deduped = list(dict.fromkeys(normalized))
-    return sorted(p for p in deduped if not is_excluded(p))
+    return sorted(p for p in deduped if not is_excluded(p) and p != "404.html")
 
 
 def read_jpeg_size(path):
@@ -333,7 +333,9 @@ def main():
             found = any(line.strip().startswith(pat) and line.strip().endswith("404") for line in red.splitlines())
             if not found:
                 bad_blocks.append(pat)
-        record("Infra: _redirects", not bad_blocks, f"{len(req_blocks) - len(bad_blocks)}/{len(req_blocks)} 404 rules", "" if not bad_blocks else "Missing 404 blocks: " + ", ".join(bad_blocks))
+        if "/404.html" in red and not os.path.isfile("404.html"):
+            bad_blocks.append("/404.html target missing")
+        record("Infra: _redirects", not bad_blocks, f"{len(req_blocks) - len(bad_blocks)}/{len(req_blocks)} 404 rules + 404.html", "" if not bad_blocks else "Missing: " + ", ".join(bad_blocks))
     else:
         record("Infra: _redirects", False, "MISSING")
 

@@ -495,7 +495,7 @@ def generate_about():
 
     return render_legal_page(
         slug="about",
-        title="About CraftEgon Corporate Services",
+        title="About CraftEgon LLP",
         meta_desc="About CraftEgon LLP (CraftEgon Corporate Services): dual Kerala offices at Markaz Knowledge City Kozhikode and Technopark Phase 1 Thiruvananthapuram, three-tier custody model, and transparent coordination.",
         kicker="INSTITUTIONAL PROFILE",
         heading="About CraftEgon",

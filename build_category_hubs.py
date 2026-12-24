@@ -341,8 +341,9 @@ def render_category_hub(cat_slug, title, subtitle, badges, hero_disclaimer, intr
     )
     calculator_html = render_calculator_block(
         base_fee=calc_base_fee,
-        title=f"{nav_label}: Indicative Fee & Stamp Duty Estimator",
+        title=f"{nav_label}: Indicative Fee Estimate" if cat_slug != "business-setup" else f"{nav_label}: Indicative Fee & Stamp Duty Estimate",
         section_num="04",
+        stamp_duty=(cat_slug == "business-setup"),
     )
     trust_html = render_guilloche_trust_strip()
     footer_html = render_footer(include_constellation=True, include_calculator=True)
@@ -404,7 +405,7 @@ def render_category_hub(cat_slug, title, subtitle, badges, hero_disclaimer, intr
             <div class="flex flex-wrap gap-2 mb-5">
               {badges_html}
             </div>
-            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-primary tracking-wide leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-primary tracking-tight leading-tight">
               {sanitize_text(clean_title)}
             </h1>
             <p class="text-base sm:text-lg text-ink-secondary mt-4 max-w-3xl leading-relaxed">
@@ -421,8 +422,8 @@ def render_category_hub(cat_slug, title, subtitle, badges, hero_disclaimer, intr
             </div>
           </div>
 
-          <aside class="lg:col-span-4 ccs-strata-plate ccs-frame rounded-md p-6 space-y-4">
-            <p class="ccs-mono-tag text-brass">HUB TELEMETRY // {sanitize_text(cat_slug.upper())}</p>
+          <aside class="lg:col-span-4 ccs-frame rounded-md p-6 space-y-4">
+            <p class="ccs-mono-tag text-brass">HUB SUMMARY: {sanitize_text(cat_slug.upper())}</p>
             <div class="grid grid-cols-2 gap-3 pt-2 border-t border-hairline">
               <div>
                 <p class="ccs-mono-tag text-ink-muted">Catalog Modules</p>

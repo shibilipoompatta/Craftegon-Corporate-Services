@@ -1,8 +1,9 @@
 /**
- * CraftEgon Corporate Services — Interactive Compliance Constellation (v3)
+ * CraftEgon Corporate Services - Interactive Compliance Dependency Map (v3.1)
  * Canvas 2D DPR-capped statutory dependency graph + Scoped Sub-Graph Mode
- * Full WCAG 2.2.2 Pause/Resume toggle + IntersectionObserver auto-pause +
- * prefers-reduced-motion static frame + synchronized keyboard DOM mirror.
+ * Cached theme tokens (zero getComputedStyle polling in rAF), high-contrast
+ * label backdrop pills, non-overlapping scoped core layout, WCAG 2.2.2 pause
+ * toggle, prefers-reduced-motion static frame, and keyboard DOM mirror.
  */
 (function () {
   'use strict';
@@ -36,8 +37,23 @@
     var activeId = null;
     var hoverId = null;
     var width = 800;
+    var lastWidth = 0;
     var height = 420;
     var phase = 0;
+    var colors = {};
+    var resizeTimer = 0;
+
+    function refreshColors() {
+      colors = {
+        ice: readToken('--accent-ice', '#7DD3FC'),
+        brass: readToken('--accent-brass', '#D4AF37'),
+        live: readToken('--status-live-dot', '#34D399'),
+        edgeBase: readToken('--canvas-edge', 'rgba(148,163,184,0.30)'),
+        lblColor: readToken('--canvas-label', '#CBD5E1'),
+        surface: readToken('--bg-surface', '#0D121B'),
+        voidBg: readToken('--bg-void', '#07090D')
+      };
+    }
 
     function syncMotionBtn() {
       if (!motionBtn) return;
@@ -45,7 +61,7 @@
       motionBtn.textContent = paused ? 'Resume Motion' : 'Pause Motion';
     }
 
-    function openDossier(node) {
+    function openDossier(node, silent) {
       if (!dossier || !node) return;
       activeId = node.id;
       if (chipsHost) {
@@ -55,10 +71,16 @@
           b.classList.toggle('is-active', sel);
         });
       }
+      var prevLive = dossier.getAttribute('aria-live');
+      if (silent) dossier.setAttribute('aria-live', 'off');
+
+      var cfg = window.CCS_CONFIG;
+      var waBase = (cfg && cfg.whatsappUrl) || 'https://wa.me/918606918247';
+
       dossier.innerHTML = '';
       var header = el('div', 'flex items-start justify-between gap-3');
       var left = el('div');
-      left.appendChild(el('p', 'ccs-mono-tag text-brass', node.code + ' // TIER 0' + (node.tier || 2)));
+      left.appendChild(el('p', 'ccs-mono-tag text-brass', node.code + ' | TIER ' + (node.tier || 2)));
       left.appendChild(el('h3', 'text-lg font-bold text-ink-primary mt-1', node.label));
       header.appendChild(left);
       header.appendChild(el('span', 'ccs-mono-tag ccs-badge-ice shrink-0', (node.domain || 'core').toUpperCase()));
@@ -66,15 +88,20 @@
       dossier.appendChild(el('p', 'text-sm text-ink-secondary mt-3 leading-relaxed', node.summary || ''));
       if (node.act) dossier.appendChild(el('p', 'ccs-mono-tag text-ink-muted mt-3', 'Authority: ' + node.act));
       var actions = el('div', 'flex flex-wrap gap-2 mt-4');
-      var link = el('a', 'ccs-btn-primary text-xs', 'Open Statutory Module');
+      var link = el('a', 'ccs-btn-primary text-xs', 'View Filing Guide');
       link.href = node.url || '/';
       actions.appendChild(link);
-      var wa = el('a', 'ccs-btn-ghost text-xs', 'Discuss on WhatsApp');
-      wa.href = 'https://wa.me/918606918247?text=' + encodeURIComponent('Hello CraftEgon Desk, I need guidance on ' + node.label + ' (' + node.code + ').');
+      var wa = el('a', 'ccs-btn-ghost text-xs', 'Ask on WhatsApp');
+      wa.href = waBase + '?text=' + encodeURIComponent('Hello CraftEgon Desk, I need guidance on ' + node.label + ' (' + node.code + ').');
       wa.target = '_blank';
       wa.rel = 'noopener noreferrer';
       actions.appendChild(wa);
       dossier.appendChild(actions);
+
+      if (silent) {
+        if (prevLive) dossier.setAttribute('aria-live', prevLive);
+        else dossier.removeAttribute('aria-live');
+      }
       drawFrame();
     }
 
@@ -88,15 +115,18 @@
         b.setAttribute('aria-pressed', n.id === activeId ? 'true' : 'false');
         b.appendChild(el('span', 'ccs-mono-tag text-ice', n.code));
         b.appendChild(el('span', '', n.short || n.label));
-        b.addEventListener('click', function () { openDossier(n); });
+        b.addEventListener('click', function () { openDossier(n, false); });
         chipsHost.appendChild(b);
       });
     }
 
-    function resize() {
+    function resize(force) {
       var rect = canvas.parentElement.getBoundingClientRect();
-      width = Math.max(280, Math.floor(rect.width));
-      height = Math.max(280, Math.min(440, Math.floor(width < 640 ? 320 : 410)));
+      var nextW = Math.max(280, Math.floor(rect.width));
+      if (!force && lastWidth && Math.abs(nextW - lastWidth) < 2) return;
+      lastWidth = nextW;
+      width = nextW;
+      height = Math.max(300, Math.min(440, Math.floor(width < 640 ? 340 : 410)));
       var dpr = Math.min(window.devicePixelRatio || 1, 2);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
@@ -107,7 +137,7 @@
     }
 
     function nodeXY(n) {
-      var padX = 56;
+      var padX = width < 480 ? 44 : 60;
       var padY = 48;
       return {
         x: padX + (n._px != null ? n._px : n.x) * (width - padX * 2),
@@ -116,20 +146,15 @@
     }
 
     function drawFrame() {
-      var ice = readToken('--accent-ice', '#7DD3FC');
-      var brass = readToken('--accent-brass', '#D4AF37');
-      var live = readToken('--status-live-dot', '#34D399');
-      var edgeBase = readToken('--canvas-edge', 'rgba(148,163,184,0.24)');
-      var lblColor = readToken('--canvas-label', '#B3C2D6');
-      var surface = readToken('--bg-surface', '#0D121B');
+      if (!colors.ice) refreshColors();
       var focusId = hoverId || activeId;
 
       ctx.clearRect(0, 0, width, height);
 
       // Subtle concentric drafting rings
       ctx.save();
-      ctx.strokeStyle = edgeBase;
-      ctx.globalAlpha = 0.25;
+      ctx.strokeStyle = colors.edgeBase;
+      ctx.globalAlpha = 0.45;
       ctx.lineWidth = 1;
       [0.24, 0.42].forEach(function (r) {
         ctx.beginPath();
@@ -154,9 +179,9 @@
         ctx.beginPath();
         ctx.moveTo(pa.x, pa.y);
         ctx.lineTo(pb.x, pb.y);
-        ctx.strokeStyle = related && focusId ? ice : edgeBase;
-        ctx.globalAlpha = related ? (focusId ? 0.85 : 0.48) : 0.14;
-        ctx.lineWidth = related && focusId ? 1.8 : 1;
+        ctx.strokeStyle = related && focusId ? colors.ice : colors.edgeBase;
+        ctx.globalAlpha = related ? (focusId ? 0.9 : 0.65) : 0.25;
+        ctx.lineWidth = related && focusId ? 2 : 1.1;
         ctx.stroke();
 
         if (!paused && related) {
@@ -164,15 +189,15 @@
           var px = pa.x + (pb.x - pa.x) * t;
           var py = pa.y + (pb.y - pa.y) * t;
           ctx.beginPath();
-          ctx.arc(px, py, 2.6, 0, Math.PI * 2);
-          ctx.fillStyle = focusId ? ice : brass;
-          ctx.globalAlpha = 0.9;
+          ctx.arc(px, py, 2.8, 0, Math.PI * 2);
+          ctx.fillStyle = focusId ? colors.ice : colors.brass;
+          ctx.globalAlpha = 0.95;
           ctx.fill();
         }
         ctx.restore();
       });
 
-      // Nodes
+      // Nodes & readable pill-backed labels
       nodes.forEach(function (n) {
         var p = nodeXY(n);
         var isFocus = n.id === focusId;
@@ -180,29 +205,38 @@
         var connected = !focusId || isFocus || edges.some(function (e) {
           return (e.from === focusId && e.to === n.id) || (e.to === focusId && e.from === n.id);
         });
-        var accent = n.tier === 1 ? live : (n.core ? brass : ice);
+        var accent = n.tier === 1 ? colors.live : (n.core ? colors.brass : colors.ice);
 
         ctx.save();
-        ctx.globalAlpha = connected ? 1 : 0.28;
+        ctx.globalAlpha = connected ? 1 : 0.8;
         if (isFocus || isActive) {
           ctx.beginPath();
           ctx.arc(p.x, p.y, 17, 0, Math.PI * 2);
           ctx.strokeStyle = accent;
-          ctx.lineWidth = 1.4;
+          ctx.lineWidth = 1.5;
           ctx.stroke();
         }
         ctx.beginPath();
         ctx.arc(p.x, p.y, n.core ? 9.5 : 7, 0, Math.PI * 2);
-        ctx.fillStyle = isFocus ? accent : surface;
+        ctx.fillStyle = isFocus ? accent : colors.surface;
         ctx.fill();
         ctx.strokeStyle = accent;
         ctx.lineWidth = 2;
         ctx.stroke();
 
-        ctx.font = '500 11px "DM Mono", monospace';
+        ctx.font = '500 12px "DM Mono", monospace';
         ctx.textAlign = 'center';
-        ctx.fillStyle = isFocus ? accent : lblColor;
-        ctx.fillText(n.code, p.x, p.y + (n.core ? 24 : 20));
+        ctx.textBaseline = 'middle';
+        var label = n.code || n.short || '';
+        var tw = ctx.measureText(label).width;
+        var ly = p.y + (n.core ? 25 : 21);
+        var pad = 5;
+        ctx.globalAlpha = 0.94;
+        ctx.fillStyle = colors.voidBg;
+        ctx.fillRect(p.x - tw / 2 - pad, ly - 8, tw + pad * 2, 16);
+        ctx.globalAlpha = connected ? 1 : 0.82;
+        ctx.fillStyle = isFocus ? accent : colors.lblColor;
+        ctx.fillText(label, p.x, ly);
         ctx.restore();
       });
     }
@@ -223,7 +257,7 @@
       var mx = ev.clientX - rect.left;
       var my = ev.clientY - rect.top;
       var hit = null;
-      var best = 24;
+      var best = 26;
       nodes.forEach(function (n) {
         var p = nodeXY(n);
         var d = Math.hypot(mx - p.x, my - p.y);
@@ -235,12 +269,16 @@
     canvas.addEventListener('mousemove', function (ev) {
       var hit = findNode(ev);
       var nid = hit ? hit.id : null;
-      if (nid !== hoverId) { hoverId = nid; canvas.style.cursor = hit ? 'pointer' : 'default'; drawFrame(); }
+      if (nid !== hoverId) {
+        hoverId = nid;
+        canvas.style.cursor = hit ? 'pointer' : 'default';
+        drawFrame();
+      }
     });
     canvas.addEventListener('mouseleave', function () { hoverId = null; drawFrame(); });
     canvas.addEventListener('click', function (ev) {
       var hit = findNode(ev);
-      if (hit) openDossier(hit);
+      if (hit) openDossier(hit, false);
     });
 
     if (motionBtn) {
@@ -253,11 +291,14 @@
       });
     }
 
-    window.addEventListener('ccs:polarity-change', drawFrame);
+    window.addEventListener('ccs:polarity-change', function () {
+      refreshColors();
+      drawFrame();
+    });
     window.addEventListener('ccs:blueprint-select', function (ev) {
       if (!ev.detail || !ev.detail.node) return;
       var match = nodes.find(function (n) { return n.id === ev.detail.node; });
-      if (match) openDossier(match);
+      if (match) openDossier(match, true);
     });
 
     if ('IntersectionObserver' in window) {
@@ -268,8 +309,12 @@
       io.observe(host);
     }
 
+    refreshColors();
     fetch('/data/compliance-graph.json')
-      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r.ok) throw new Error('HTTP ' + r.status);
+        return r.json();
+      })
       .then(function (graph) {
         var allNodes = graph.nodes || [];
         var allEdges = graph.edges || [];
@@ -284,24 +329,40 @@
           });
           nodes = allNodes.filter(function (n) { return keep[n.id]; });
           edges = allEdges.filter(function (e) { return keep[e.from] && keep[e.to]; });
-          // Spread focused nodes cleanly across canvas width
-          nodes.forEach(function (n, idx) {
-            var angle = (idx / Math.max(nodes.length, 1)) * Math.PI * 2 - Math.PI / 2;
-            n._px = n.core ? 0.5 : 0.5 + Math.cos(angle) * 0.38;
-            n._py = n.core ? 0.5 : 0.5 + Math.sin(angle) * 0.36;
+
+          // Separate core nodes cleanly (no stacking at 0.5, 0.5) and space outer ring evenly
+          var cores = nodes.filter(function (n) { return n.core; });
+          var outers = nodes.filter(function (n) { return !n.core; });
+          cores.forEach(function (n, idx) {
+            if (cores.length === 1) { n._px = 0.5; n._py = 0.5; }
+            else {
+              var span = 0.32;
+              n._px = 0.5 - span / 2 + (idx / (cores.length - 1)) * span;
+              n._py = idx % 2 === 0 ? 0.44 : 0.56;
+            }
+          });
+          outers.forEach(function (n, idx) {
+            var angle = (idx / Math.max(outers.length, 1)) * Math.PI * 2 - Math.PI / 2;
+            n._px = 0.5 + Math.cos(angle) * 0.41;
+            n._py = 0.5 + Math.sin(angle) * 0.39;
           });
         } else {
           nodes = allNodes;
           edges = allEdges;
         }
         buildChips();
-        resize();
-        if (nodes.length) openDossier(nodes[0]);
-        window.addEventListener('resize', resize, { passive: true });
+        resize(true);
+        var pending = window.CCS_PENDING_NODE;
+        var initial = (pending && nodes.find(function (n) { return n.id === pending; })) || nodes[0];
+        if (initial) openDossier(initial, true);
+        window.addEventListener('resize', function () {
+          clearTimeout(resizeTimer);
+          resizeTimer = setTimeout(function () { resize(false); }, 120);
+        }, { passive: true });
         ensureLoop();
       })
       .catch(function () {
-        if (dossier) dossier.textContent = 'Unable to load compliance dependency graph.';
+        if (dossier) dossier.textContent = 'Unable to load compliance dependency graph. Please use the navigation menu above.';
       });
   }
 

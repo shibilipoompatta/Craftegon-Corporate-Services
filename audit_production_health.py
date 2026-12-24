@@ -69,7 +69,7 @@ def run_health_audit():
 
     html_files = [
         f for f in glob.glob("**/*.html", recursive=True)
-        if 'node_modules' not in f and '.git' not in f and not f.replace('\\', '/').startswith('docs/')
+        if not any(part in ('node_modules', '.git', '.venv', 'docs', 'deepseek-harness', 'extracted_content') for part in f.replace('\\', '/').split('/')) and os.path.basename(f) != '404.html'
     ]
     print(f"\n[1/6] Discovered {len(html_files)} production HTML files for deep link crawl...")
 

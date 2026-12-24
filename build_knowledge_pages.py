@@ -265,7 +265,7 @@ def generate_guide_page(guide, all_guides):
           </ol>
         </nav>
 
-        <div class="ccs-frame ccs-strata-plate rounded-md p-6 sm:p-10">
+        <div class="ccs-frame rounded-md p-6 sm:p-10">
           <div class="flex flex-wrap items-center gap-2.5 mb-5">
             <span class="ccs-mono-tag ccs-badge-ice">{hub_code} | {hub_short}</span>
             <span class="ccs-mono-tag ccs-badge-brass">UPDATED {last_updated}</span>
@@ -534,7 +534,7 @@ def generate_knowledge_index(guides):
         </nav>
 
         <div class="max-w-3xl">
-          <p class="ccs-mono-tag text-brass mb-3">GAZETTE ARCHIVE // {len(guides)} STATUTORY MANUALS</p>
+          <p class="ccs-mono-tag text-brass mb-3">GAZETTE ARCHIVE | {len(guides)} STATUTORY MANUALS</p>
           <h1 class="text-3xl sm:text-4xl font-extrabold text-ink-primary tracking-tight leading-tight">Statutory Manuals &amp; Compliance Guides</h1>
           <div class="ccs-prose mt-4">
             <p class="text-base text-ink-secondary">Structured reference manuals covering eligibility thresholds, MCA V3 / GSTN / IP India filing sequences, document checklists, and post-registration compliance windows across Indian corporate law.</p>

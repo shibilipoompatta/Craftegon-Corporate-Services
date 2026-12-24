@@ -5,16 +5,32 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "command-index.json"
 
+CATEGORY_LABELS = {
+    "business-setup": "Business Setup",
+    "gst-advisory": "GST Advisory",
+    "corporate-governance": "Corporate Governance",
+    "direct-tax": "Direct Tax & TDS",
+    "brand-protection": "Brand Protection & IP",
+    "workforce-digital": "Workforce & Digital",
+}
+
+STATUTORY_TOKENS = [
+    "SPICe+", "FiLLiP", "AOC-4", "MGT-7", "DIR-3 KYC", "INC-20A",
+    "GST REG-01", "GSTR-3B", "GSTR-2B", "GSTR-1", "TDS", "ITR-6",
+    "TM-A", "TM-MISC", "Form 3", "Section 27", "DPDP", "FSSAI", "UDYAM",
+]
+
 
 def build_index():
     items = []
-    seen = set()
+    seen_pairs = set()
 
     def add(title, url, category, code="", keywords=""):
         norm = url if url.startswith("/") else "/" + url
-        if norm in seen and not code:
+        key = (norm, title.strip().lower())
+        if key in seen_pairs:
             return
-        seen.add(norm)
+        seen_pairs.add(key)
         items.append({
             "title": title,
             "url": norm,
@@ -23,15 +39,14 @@ def build_index():
             "keywords": keywords,
         })
 
-    # Core root pages
     roots = [
-        ("CraftEgon Corporate Services Home", "/", "Platform Overview", "CCS", "home dashboard telemetry blueprint"),
+        ("CraftEgon Corporate Services Home", "/", "Platform Overview", "CCS", "home dashboard blueprint"),
         ("Private Limited Company Incorporation", "/pvt-ltd.html", "Business Setup", "SPICe+", "pvt ltd company incorporation mca v3 spice"),
         ("GST Registration & Advisory", "/gst.html", "GST Advisory", "GST REG-01", "gst gstin registration returns gstr-1 gstr-3b"),
-        ("Trademark & Brand Protection", "/trademark.html", "Brand Protection", "TM-A", "trademark ip india logo wordmark objection"),
+        ("Trademark & Brand Protection", "/trademark.html", "Brand Protection & IP", "TM-A", "trademark ip india logo wordmark objection"),
         ("Business Licenses & Registrations", "/licenses.html", "Statutory Licenses", "UDYAM", "fssai msme udyam iec shop establishment"),
-        ("Professional Network & 3-Tier Custody", "/experts.html", "Delivery Framework", "TIER 1-3", "ca cs ip agent advocate referral icai icsi"),
-        ("Contact & Dual-Office Dispatch Desk", "/contact.html", "Direct Desk", "IN-KL", "kozhikode trivandrum technopark whatsapp email"),
+        ("Professional Network & 3-Tier Delivery", "/experts.html", "Delivery Framework", "TIER 1-3", "ca cs ip agent advocate referral icai icsi"),
+        ("Contact & Dual-Office Desk", "/contact.html", "Direct Desk", "IN-KL", "kozhikode trivandrum technopark whatsapp email"),
         ("About CraftEgon LLP", "/about.html", "Institutional", "ABOUT", "craftegon llp mission offices governance"),
         ("Privacy Policy (DPDP Act 2023)", "/privacy.html", "Legal & Privacy", "DPDP", "privacy policy minimal data"),
         ("Terms of Engagement", "/terms.html", "Legal & Privacy", "TERMS", "terms conditions scope disclaimers"),
@@ -40,7 +55,6 @@ def build_index():
     for row in roots:
         add(*row)
 
-    # Category hubs
     hubs = [
         ("Business Setup Hub", "/business-setup/", "Category Hub", "INC", "incorporation pvt ltd llp opc section 8"),
         ("GST Advisory Hub", "/gst-advisory/", "Category Hub", "GSTN", "gst registration filing lut cancellation"),
@@ -53,7 +67,7 @@ def build_index():
     for row in hubs:
         add(*row)
 
-    # Services from authoritative data/services.json
+    # Index all 60 structured services from authoritative data/services.json
     svc_file = ROOT / "data" / "services.json"
     if svc_file.exists():
         data = json.loads(svc_file.read_text(encoding="utf-8"))
@@ -67,19 +81,20 @@ def build_index():
                 url = url + "/"
             code = ""
             fw = " ".join(svc.get("statutory_framework", [])) if isinstance(svc.get("statutory_framework"), list) else str(svc.get("statutory_framework", ""))
-            for token in ["SPICe+", "FiLLiP", "AOC-4", "MGT-7", "DIR-3 KYC", "INC-20A", "GSTR-3B", "GSTR-1", "TDS", "ITR-6", "TM-A", "DPDP", "FSSAI", "UDYAM"]:
-                if token.lower() in (svc.get("title", "") + " " + fw).lower():
+            hay = (svc.get("title", "") + " " + fw).lower()
+            for token in STATUTORY_TOKENS:
+                if token.lower() in hay:
                     code = token
                     break
+            cat_label = CATEGORY_LABELS.get(cat_slug, cat_slug.replace("-", " ").title())
             add(
                 svc.get("title", svc.get("id", "Service")),
                 url,
-                cat_slug.replace("-", " ").title(),
+                cat_label,
                 code,
                 f"{svc.get('short_description', '')} {fw}",
             )
 
-    # Knowledge guides
     kb_file = ROOT / "data" / "craftegon-knowledge-hub.json"
     if kb_file.exists():
         kb = json.loads(kb_file.read_text(encoding="utf-8"))
@@ -95,7 +110,6 @@ def build_index():
                 f"{g.get('category', '')} {g.get('meta_description', '')}",
             )
 
-    # Statutory form aliases & state stamp duty shortcuts
     shortcuts = [
         ("SPICe+ Incorporation Filing", "/business-setup/private-limited-company-incorporation/", "MCA Form Alias", "SPICe+", "spice+ inc-32 inc-33 inc-34 pan tan"),
         ("INC-20A Commencement of Business", "/corporate-governance/", "MCA Form Alias", "INC-20A", "inc-20a 180 days section 10a"),
@@ -109,10 +123,10 @@ def build_index():
         ("Stamp Duty: Karnataka", "/?entity=pvt-ltd&state=Karnataka&cap=1000000#calculator", "State Stamp Shortcut", "IN-KA", "karnataka bengaluru bangalore stamp duty"),
         ("Stamp Duty: Delhi", "/?entity=pvt-ltd&state=Delhi&cap=1000000#calculator", "State Stamp Shortcut", "IN-DL", "delhi ncr stamp duty"),
     ]
-    for title, url, cat, code, kw in shortcuts:
-        items.append({"title": title, "url": url, "category": cat, "code": code, "keywords": kw})
+    for row in shortcuts:
+        add(*row)
 
-    OUT.write_text(json.dumps({"version": "3.0", "count": len(items), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+    OUT.write_text(json.dumps({"version": "3.1", "count": len(items), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes, {len(items)} items)")
 
 

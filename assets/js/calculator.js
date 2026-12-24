@@ -1,12 +1,8 @@
 /**
- * CraftEgon Corporate Services — Stamp Duty & Fee Telemetry Engine (v3)
- * =====================================================================
- * Unified ID contract:
- *   #calc-state-select, #calc-capital-select,
- *   #calc-prof-fee, #calc-govt-fee, #calc-stamp-duty, #calc-gst, #calc-total,
- *   #hub-calc-note
- * Govt filing fees are NEVER fabricated: displayed as "At actuals" (numeric 0).
- * Formula: total = baseFee + Math.round(baseFee * 0.18) + stampDuty
+ * CraftEgon Corporate Services - Indicative Fee Estimator Engine (v3.1)
+ * Calibrated SVG Radial Arc Gauges, explicit stampDutyApplicable flag
+ * (never adds incorporation share-capital stamp duty to GST/Trademark/Tax),
+ * container-scoped lookups, and CCS_CONFIG WhatsApp routing.
  */
 (function () {
   'use strict';
@@ -52,64 +48,64 @@
       if (c <= 2500000) return 8000;
       if (c <= 5000000) return 12000;
       if (c <= 10000000) return 18000;
-      if (c <= 50000000) return 50000;
-      if (c <= 100000000) return 80000;
-      return 150000;
+      if (c <= 50000000) return 55000;
+      if (c <= 100000000) return 90000;
+      return 180000;
     },
     'Tamil Nadu': function (c) {
       if (c <= 100000) return 500;
       if (c <= 500000) return 1500;
       if (c <= 1000000) return 3000;
-      if (c <= 2500000) return 5000;
-      if (c <= 5000000) return 8500;
-      if (c <= 10000000) return 13000;
+      if (c <= 2500000) return 5500;
+      if (c <= 5000000) return 9000;
+      if (c <= 10000000) return 15000;
       if (c <= 50000000) return 45000;
-      if (c <= 100000000) return 75000;
+      if (c <= 100000000) return 80000;
       return 150000;
     },
     'Gujarat': function (c) {
-      if (c <= 100000) return 1000;
-      if (c <= 500000) return 2500;
-      if (c <= 1000000) return 4000;
-      if (c <= 2500000) return 7000;
-      if (c <= 5000000) return 11000;
-      if (c <= 10000000) return 17000;
-      if (c <= 50000000) return 55000;
-      if (c <= 100000000) return 90000;
-      return 175000;
+      if (c <= 100000) return 500;
+      if (c <= 500000) return 1500;
+      if (c <= 1000000) return 2500;
+      if (c <= 2500000) return 4500;
+      if (c <= 5000000) return 7500;
+      if (c <= 10000000) return 12500;
+      if (c <= 50000000) return 40000;
+      if (c <= 100000000) return 70000;
+      return 140000;
     },
     'Rajasthan': function (c) {
       if (c <= 100000) return 500;
       if (c <= 500000) return 2000;
-      if (c <= 1000000) return 3500;
-      if (c <= 2500000) return 6000;
-      if (c <= 5000000) return 10000;
-      if (c <= 10000000) return 15000;
+      if (c <= 1000000) return 4000;
+      if (c <= 2500000) return 7000;
+      if (c <= 5000000) return 11000;
+      if (c <= 10000000) return 16000;
       if (c <= 50000000) return 50000;
-      if (c <= 100000000) return 80000;
+      if (c <= 100000000) return 85000;
       return 160000;
     },
     'Uttar Pradesh': function (c) {
       if (c <= 100000) return 500;
       if (c <= 500000) return 1500;
       if (c <= 1000000) return 2500;
-      if (c <= 2500000) return 4500;
-      if (c <= 5000000) return 7500;
-      if (c <= 10000000) return 12000;
-      if (c <= 50000000) return 40000;
-      if (c <= 100000000) return 70000;
-      return 130000;
+      if (c <= 2500000) return 5000;
+      if (c <= 5000000) return 8000;
+      if (c <= 10000000) return 13000;
+      if (c <= 50000000) return 45000;
+      if (c <= 100000000) return 75000;
+      return 150000;
     },
     'West Bengal': function (c) {
       if (c <= 100000) return 300;
-      if (c <= 500000) return 1000;
-      if (c <= 1000000) return 2000;
-      if (c <= 2500000) return 3500;
-      if (c <= 5000000) return 6000;
-      if (c <= 10000000) return 10000;
-      if (c <= 50000000) return 35000;
-      if (c <= 100000000) return 60000;
-      return 110000;
+      if (c <= 500000) return 1200;
+      if (c <= 1000000) return 2200;
+      if (c <= 2500000) return 4000;
+      if (c <= 5000000) return 6500;
+      if (c <= 10000000) return 11000;
+      if (c <= 50000000) return 38000;
+      if (c <= 100000000) return 65000;
+      return 125000;
     },
     'Telangana': function (c) {
       if (c <= 100000) return 500;
@@ -117,47 +113,36 @@
       if (c <= 1000000) return 3000;
       if (c <= 2500000) return 5500;
       if (c <= 5000000) return 9000;
-      if (c <= 10000000) return 14000;
-      if (c <= 50000000) return 48000;
-      if (c <= 100000000) return 78000;
+      if (c <= 10000000) return 15000;
+      if (c <= 50000000) return 45000;
+      if (c <= 100000000) return 80000;
       return 150000;
     },
     'Punjab': function (c) {
-      if (c <= 100000) return 400;
-      if (c <= 500000) return 1200;
-      if (c <= 1000000) return 2200;
-      if (c <= 2500000) return 4000;
-      if (c <= 5000000) return 7000;
-      if (c <= 10000000) return 11000;
-      if (c <= 50000000) return 38000;
-      if (c <= 100000000) return 65000;
-      return 120000;
+      if (c <= 100000) return 500;
+      if (c <= 500000) return 1500;
+      if (c <= 1000000) return 3000;
+      if (c <= 2500000) return 5500;
+      if (c <= 5000000) return 9500;
+      if (c <= 10000000) return 15000;
+      if (c <= 50000000) return 48000;
+      if (c <= 100000000) return 82000;
+      return 155000;
     },
     'Haryana': function (c) {
-      if (c <= 100000) return 400;
-      if (c <= 500000) return 1200;
-      if (c <= 1000000) return 2200;
+      if (c <= 100000) return 200;
+      if (c <= 500000) return 900;
+      if (c <= 1000000) return 1800;
       if (c <= 2500000) return 4000;
       if (c <= 5000000) return 6500;
       if (c <= 10000000) return 10500;
       if (c <= 50000000) return 36000;
       if (c <= 100000000) return 60000;
       return 115000;
-    },
-    '_default': function (c) {
-      if (c <= 100000) return 500;
-      if (c <= 500000) return 1500;
-      if (c <= 1000000) return 3000;
-      if (c <= 2500000) return 5000;
-      if (c <= 5000000) return 8000;
-      if (c <= 10000000) return 13000;
-      if (c <= 50000000) return 45000;
-      if (c <= 100000000) return 75000;
-      return 150000;
     }
   };
 
-  var STATES = Object.keys(STAMP_DUTY_RULES).filter(function (s) { return s !== '_default'; });
+  var STATES = Object.keys(STAMP_DUTY_RULES);
 
   var CAPITAL_SLABS = [
     { label: 'INR 1 Lakh', value: 100000 },
@@ -182,19 +167,23 @@
   }
 
   function calculateStampDuty(state, authorizedCapital) {
-    var cap = Number(authorizedCapital) || 100000;
-    var fn = STAMP_DUTY_RULES[state] || STAMP_DUTY_RULES['_default'];
-    return fn(cap);
+    var fn = STAMP_DUTY_RULES[state];
+    if (!fn) return null;
+    return fn(Number(authorizedCapital) || 100000);
   }
 
-  function calculateTotalFee(baseFee, state, authorizedCapital) {
+  function calculateTotalFee(baseFee, state, authorizedCapital, stampDutyApplicable) {
+    var applyStamp = stampDutyApplicable !== false;
     var prof = Math.max(0, Math.round(Number(baseFee) || 0));
-    var stamp = calculateStampDuty(state, authorizedCapital);
+    var rawStamp = applyStamp ? calculateStampDuty(state, authorizedCapital) : 0;
+    var stamp = rawStamp == null ? 0 : rawStamp;
     var gst = Math.round(prof * GST_RATE);
     var total = prof + gst + stamp;
     return {
       professional_fee: prof,
       stamp_duty: stamp,
+      stamp_duty_applicable: applyStamp,
+      stamp_duty_label: applyStamp ? (rawStamp == null ? 'Quote required' : formatCurrency(stamp)) : 'Not applicable',
       gst_amount: gst,
       govt_fees: 0,
       govt_fees_label: 'At actuals',
@@ -210,44 +199,17 @@
     var sum = Math.max(res.total, 1);
     var pairs = [
       { sel: '[data-arc="prof"]', ratio: res.professional_fee / sum, r: 78 },
-      { sel: '[data-arc="stamp"]', ratio: res.stamp_duty / sum, r: 62 },
+      { sel: '[data-arc="stamp"]', ratio: res.stamp_duty_applicable ? (res.stamp_duty / sum) : 0, r: 62 },
       { sel: '[data-arc="gst"]', ratio: res.gst_amount / sum, r: 46 }
     ];
     pairs.forEach(function (p) {
       var arc = root.querySelector(p.sel);
       if (!arc) return;
       var circ = 2 * Math.PI * p.r;
-      var dash = Math.max(0.02, Math.min(1, p.ratio)) * circ;
+      var dash = p.ratio <= 0 ? 0 : Math.max(0.02, Math.min(1, p.ratio)) * circ;
       arc.setAttribute('stroke-dasharray', circ.toFixed(1));
       arc.setAttribute('stroke-dashoffset', (circ - dash).toFixed(1));
     });
-  }
-
-  function animateValue(el, target) {
-    if (!el) return;
-    var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reduced) {
-      el.textContent = formatCurrency(target);
-      el.setAttribute('data-value', String(target));
-      return;
-    }
-    var startVal = Number(el.getAttribute('data-value') || target);
-    if (isNaN(startVal) || startVal === target) {
-      el.textContent = formatCurrency(target);
-      el.setAttribute('data-value', String(target));
-      return;
-    }
-    var t0 = performance.now();
-    var dur = 260;
-    function step(now) {
-      var p = Math.min(1, (now - t0) / dur);
-      var eased = 1 - Math.pow(1 - p, 3);
-      var curr = Math.round(startVal + (target - startVal) * eased);
-      el.textContent = formatCurrency(curr);
-      if (p < 1) requestAnimationFrame(step);
-      else el.setAttribute('data-value', String(target));
-    }
-    requestAnimationFrame(step);
   }
 
   function populateSelect(select, items, defaultVal) {
@@ -279,13 +241,14 @@
     return n;
   }
 
-  function buildTelemetryMarkup(container, baseFee, title) {
+  function buildTelemetryMarkup(container, baseFee, title, idx) {
+    var suffix = idx > 0 ? '-' + idx : '';
     container.innerHTML = '';
     var wrap = createEl('div', 'ccs-frame p-5 sm:p-7');
 
     var head = createEl('div', 'flex flex-wrap items-start justify-between gap-3 pb-5 border-b border-hairline');
     var hLeft = createEl('div');
-    hLeft.appendChild(createEl('p', 'ccs-mono-tag text-brass', 'TELEMETRY // STAMP DUTY & COORDINATION'));
+    hLeft.appendChild(createEl('p', 'ccs-mono-tag text-brass', 'FEE & STAMP DUTY ESTIMATE'));
     hLeft.appendChild(createEl('h3', 'text-xl font-bold text-ink-primary mt-1', title || 'Indicative Fee Estimator'));
     head.appendChild(hLeft);
     head.appendChild(createEl('span', 'ccs-mono-tag ccs-badge-ice', 'GOVT PORTAL FEES: AT ACTUALS'));
@@ -295,28 +258,30 @@
 
     var controlsCol = createEl('div', 'lg:col-span-5 space-y-4');
     var stWrap = createEl('div');
-    var stLabel = createEl('label', 'block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5', 'Incorporation State');
-    stLabel.setAttribute('for', 'calc-state-select');
+    var stLabel = createEl('label', 'block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5', 'State / Jurisdiction');
+    stLabel.setAttribute('for', 'calc-state-select' + suffix);
     var stSel = createEl('select', 'ccs-control');
-    stSel.id = 'calc-state-select';
+    stSel.id = 'calc-state-select' + suffix;
+    stSel.setAttribute('data-calc-state', 'true');
     stWrap.appendChild(stLabel);
     stWrap.appendChild(stSel);
 
     var capWrap = createEl('div');
     var capLabel = createEl('label', 'block text-xs font-mono uppercase tracking-wider text-ink-muted mb-1.5', 'Authorized Capital Slab');
-    capLabel.setAttribute('for', 'calc-capital-select');
+    capLabel.setAttribute('for', 'calc-capital-select' + suffix);
     var capSel = createEl('select', 'ccs-control');
-    capSel.id = 'calc-capital-select';
+    capSel.id = 'calc-capital-select' + suffix;
+    capSel.setAttribute('data-calc-capital', 'true');
     capWrap.appendChild(capLabel);
     capWrap.appendChild(capSel);
 
-    var actionRow = createEl('div', 'flex flex-wrap gap-2 pt-2');
+    var actionRow = createEl('div', 'flex flex-wrap gap-2 pt-2 ccs-no-print');
     var printBtn = createEl('button', 'ccs-btn-ghost text-xs', 'Export Brief (Print / PDF)');
     printBtn.type = 'button';
-    printBtn.setAttribute('data-print-brief', 'true');
     printBtn.addEventListener('click', function () { window.print(); });
     var waBtn = createEl('a', 'ccs-btn-primary text-xs', 'Confirm Breakdown');
-    waBtn.href = 'https://wa.me/918606918247';
+    var cfg = window.CCS_CONFIG;
+    waBtn.href = (cfg && cfg.whatsappUrl) || 'https://wa.me/918606918247';
     waBtn.target = '_blank';
     waBtn.rel = 'noopener noreferrer';
     waBtn.setAttribute('data-calc-wa', 'true');
@@ -328,11 +293,10 @@
     controlsCol.appendChild(actionRow);
 
     var gaugeCol = createEl('div', 'lg:col-span-3 flex flex-col items-center justify-center');
-    var svg = svgEl('svg', { viewBox: '0 0 200 200', width: '188', height: '188', role: 'img', 'aria-label': 'Radial fee proportion telemetry gauge' });
+    var svg = svgEl('svg', { viewBox: '0 0 200 200', width: '188', height: '188', role: 'img', 'aria-label': 'Radial fee proportion gauge' });
     [{ r: 78, key: 'prof', color: 'var(--accent-ice)' }, { r: 62, key: 'stamp', color: 'var(--accent-brass)' }, { r: 46, key: 'gst', color: 'var(--status-live-dot)' }].forEach(function (ring) {
       svg.appendChild(svgEl('circle', { cx: 100, cy: 100, r: ring.r, fill: 'none', 'stroke-width': 9, class: 'ccs-arc-track' }));
-      var arc = svgEl('circle', { cx: 100, cy: 100, r: ring.r, fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round', stroke: ring.color, transform: 'rotate(-90 100 100)', class: 'ccs-arc-fill', 'data-arc': ring.key });
-      svg.appendChild(arc);
+      svg.appendChild(svgEl('circle', { cx: 100, cy: 100, r: ring.r, fill: 'none', 'stroke-width': 9, 'stroke-linecap': 'round', stroke: ring.color, transform: 'rotate(-90 100 100)', class: 'ccs-arc-fill', 'data-arc': ring.key }));
     });
     var centerLbl = svgEl('text', { x: 100, y: 94, 'text-anchor': 'middle', fill: 'var(--ink-muted)', 'font-family': 'DM Mono, monospace', 'font-size': 10 });
     centerLbl.textContent = 'INDICATIVE';
@@ -342,7 +306,7 @@
     svg.appendChild(centerVal);
     gaugeCol.appendChild(svg);
 
-    var legend = createEl('div', 'flex flex-wrap justify-center gap-x-3 gap-y-1 mt-2 text-[11px] font-mono text-ink-muted');
+    var legend = createEl('div', 'flex flex-wrap justify-center gap-x-3 gap-y-1 mt-2 text-xs font-mono text-ink-muted');
     [{ c: 'bg-ice', t: 'FEE' }, { c: 'bg-brass', t: 'STAMP' }, { c: 'bg-live-dot', t: 'GST' }].forEach(function (l) {
       var item = createEl('span', 'inline-flex items-center gap-1');
       item.appendChild(createEl('span', 'w-2 h-2 rounded-full ' + l.c));
@@ -353,28 +317,31 @@
 
     var breakdownCol = createEl('div', 'lg:col-span-4 space-y-2.5 font-mono tabular-nums');
     var rows = [
-      { label: 'Coordination Fee', id: 'calc-prof-fee', color: 'text-ink-primary' },
-      { label: 'GST (18% on Fee)', id: 'calc-gst', color: 'text-ink-primary' },
-      { label: 'State Stamp Duty (Est.)', id: 'calc-stamp-duty', color: 'text-brass' },
-      { label: 'Govt Portal Fees', id: 'calc-govt-fee', color: 'text-ink-muted' }
+      { label: 'Coordination Fee', id: 'calc-prof-fee', attr: 'data-calc-prof', color: 'text-ink-primary' },
+      { label: 'GST (18% on Fee)', id: 'calc-gst', attr: 'data-calc-gst', color: 'text-ink-primary' },
+      { label: 'State Stamp Duty (Est.)', id: 'calc-stamp-duty', attr: 'data-calc-stamp', color: 'text-brass' },
+      { label: 'Govt Portal Fees', id: 'calc-govt-fee', attr: 'data-calc-govt', color: 'text-ink-muted' }
     ];
     rows.forEach(function (r) {
       var row = createEl('div', 'flex items-center justify-between gap-3 py-1.5 border-b border-hairline text-xs');
       row.appendChild(createEl('span', 'text-ink-muted font-sans font-medium', r.label));
       var val = createEl('span', r.color + ' font-medium', r.id === 'calc-govt-fee' ? 'At actuals' : '\u20B90');
-      val.id = r.id;
+      val.id = r.id + suffix;
+      val.setAttribute(r.attr, 'true');
       row.appendChild(val);
       breakdownCol.appendChild(row);
     });
     var totRow = createEl('div', 'flex items-baseline justify-between gap-3 pt-2');
     totRow.appendChild(createEl('span', 'text-xs uppercase tracking-wider text-ink-secondary font-sans font-bold', 'Indicative Total'));
     var totVal = createEl('span', 'text-2xl font-medium text-ice', '\u20B90');
-    totVal.id = 'calc-total';
+    totVal.id = 'calc-total' + suffix;
+    totVal.setAttribute('data-calc-total', 'true');
     totRow.appendChild(totVal);
     breakdownCol.appendChild(totRow);
 
     var note = createEl('p', 'text-xs text-ink-muted leading-relaxed pt-1', 'Actual MCA V3 / portal fees apply separately by state and slab.');
-    note.id = 'hub-calc-note';
+    note.id = 'hub-calc-note' + suffix;
+    note.setAttribute('data-calc-note', 'true');
     breakdownCol.appendChild(note);
 
     grid.appendChild(controlsCol);
@@ -385,19 +352,19 @@
   }
 
   function bindInstance(root, baseFee) {
-    var stSel = document.getElementById('calc-state-select');
-    var capSel = document.getElementById('calc-capital-select');
+    var stSel = root.querySelector('[data-calc-state]') || document.getElementById('calc-state-select');
+    var capSel = root.querySelector('[data-calc-capital]') || document.getElementById('calc-capital-select');
     if (!stSel || !capSel) return;
 
     populateSelect(stSel, STATES, 'Kerala');
     populateSelect(capSel, CAPITAL_SLABS, '100000');
 
-    var profEl = document.getElementById('calc-prof-fee');
-    var govtEl = document.getElementById('calc-govt-fee');
-    var stampEl = document.getElementById('calc-stamp-duty');
-    var gstEl = document.getElementById('calc-gst');
-    var totalEl = document.getElementById('calc-total');
-    var noteEl = document.getElementById('hub-calc-note');
+    var profEl = root.querySelector('[data-calc-prof]') || document.getElementById('calc-prof-fee');
+    var govtEl = root.querySelector('[data-calc-govt]') || document.getElementById('calc-govt-fee');
+    var stampEl = root.querySelector('[data-calc-stamp]') || document.getElementById('calc-stamp-duty');
+    var gstEl = root.querySelector('[data-calc-gst]') || document.getElementById('calc-gst');
+    var totalEl = root.querySelector('[data-calc-total]') || document.getElementById('calc-total');
+    var noteEl = root.querySelector('[data-calc-note]') || document.getElementById('hub-calc-note');
     var gaugeCenter = root.querySelector('[data-gauge-center]');
     var waLink = root.querySelector('[data-calc-wa]');
 
@@ -405,56 +372,71 @@
       var st = stSel.value || 'Kerala';
       var cap = Number(capSel.value) || 100000;
       var effectiveBase = Number(root.getAttribute('data-base-fee') || baseFee || 7999);
-      var res = calculateTotalFee(effectiveBase, st, cap);
+      var stampAttr = root.getAttribute('data-stamp-duty');
+      var applyStamp = stampAttr !== 'false';
+      var res = calculateTotalFee(effectiveBase, st, cap, applyStamp);
 
+      capSel.disabled = !applyStamp;
       setText(profEl, formatCurrency(res.professional_fee));
       setText(gstEl, formatCurrency(res.gst_amount));
-      setText(stampEl, formatCurrency(res.stamp_duty));
+      setText(stampEl, res.stamp_duty_label);
       setText(govtEl, res.govt_fees_label);
-      animateValue(totalEl, res.total);
+      setText(totalEl, formatCurrency(res.total));
+      if (totalEl) totalEl.setAttribute('data-value', String(res.total));
       if (gaugeCenter) gaugeCenter.textContent = formatCurrency(res.total);
-      setText(noteEl, 'Formula: Coordination Fee + 18% GST + Indicative ' + st + ' Stamp Duty. Actual MCA V3 / portal fees apply separately by state and slab.');
+
+      var noteText = applyStamp
+        ? 'Formula: Coordination Fee + 18% GST + Indicative ' + st + ' Stamp Duty. Rates are indicative State Stamp Act estimates; actual MCA V3 / portal fees apply separately.'
+        : 'Formula: Coordination Fee + 18% GST. Share-capital incorporation stamp duty does not apply to this filing; govt portal fees apply at actuals.';
+      setText(noteEl, noteText);
       updateArcs(root, res);
 
       if (waLink) {
-        var msg = 'Hello CraftEgon Desk, I checked the indicative fee estimator for ' + st + ' (Capital: INR ' + cap + '). Estimated coordination + stamp duty + GST: ' + formatCurrency(res.total) + ' (govt portal fees at actuals). Please confirm exact challans.';
-        waLink.setAttribute('href', 'https://wa.me/918606918247?text=' + encodeURIComponent(msg));
+        var cfg = window.CCS_CONFIG;
+        var waBase = (cfg && cfg.whatsappUrl) || 'https://wa.me/918606918247';
+        var msg = applyStamp
+          ? 'Hello CraftEgon Desk, I checked the indicative fee estimator for ' + st + ' (Capital: ' + formatCurrency(cap) + '). Estimated total: ' + formatCurrency(res.total) + ' (govt portal fees at actuals). Please confirm exact challans.'
+          : 'Hello CraftEgon Desk, I checked the indicative fee estimator (' + formatCurrency(res.total) + ' incl. 18% GST, govt portal fees at actuals). Please confirm exact filing scope.';
+        waLink.setAttribute('href', waBase + '?text=' + encodeURIComponent(msg));
       }
 
       if (window.CCSAnalytics && typeof window.CCSAnalytics.trackEvent === 'function') {
-        window.CCSAnalytics.trackEvent('calculator_updated', { state: st, capital_slab: cap });
+        window.CCSAnalytics.trackEvent('calculator_updated', { state: st, capital_slab: cap, stamp_applicable: applyStamp });
       }
     }
 
     stSel.addEventListener('change', recompute);
     capSel.addEventListener('change', recompute);
     root.addEventListener('ccs:sync-calculator', function (ev) {
-      if (ev.detail && ev.detail.state && STAMP_DUTY_RULES[ev.detail.state]) stSel.value = ev.detail.state;
-      if (ev.detail && ev.detail.capital) capSel.value = String(ev.detail.capital);
-      if (ev.detail && ev.detail.baseFee != null) root.setAttribute('data-base-fee', String(ev.detail.baseFee));
+      if (!ev.detail) return;
+      if (ev.detail.state && STAMP_DUTY_RULES[ev.detail.state]) stSel.value = ev.detail.state;
+      if (ev.detail.capital) capSel.value = String(ev.detail.capital);
+      if (ev.detail.baseFee != null) root.setAttribute('data-base-fee', String(ev.detail.baseFee));
+      if (typeof ev.detail.stampDuty === 'boolean') root.setAttribute('data-stamp-duty', ev.detail.stampDuty ? 'true' : 'false');
       recompute();
     });
 
     recompute();
   }
 
-  function initCalculator(containerId, opts) {
+  function initCalculator(containerId, opts, idx) {
     var target = typeof containerId === 'string' ? document.getElementById(containerId) : containerId;
     if (!target) return;
     var baseFee = (opts && opts.baseFee != null) ? Number(opts.baseFee) : Number(target.getAttribute('data-base-fee') || 7999);
     var title = (opts && opts.title) || target.getAttribute('data-calc-title') || 'Indicative Fee & Stamp Duty Estimator';
     target.setAttribute('data-base-fee', String(baseFee));
-    buildTelemetryMarkup(target, baseFee, title);
+    buildTelemetryMarkup(target, baseFee, title, idx || 0);
     bindInstance(target, baseFee);
   }
 
   function autoInit() {
     var declared = document.querySelectorAll('[data-ccs-calculator]');
     if (declared.length) {
-      var first = declared[0];
-      initCalculator(first, {
-        baseFee: Number(first.getAttribute('data-base-fee') || 7999),
-        title: first.getAttribute('data-calc-title') || 'Indicative Fee & Stamp Duty Estimator'
+      declared.forEach(function (node, idx) {
+        initCalculator(node, {
+          baseFee: Number(node.getAttribute('data-base-fee') || 7999),
+          title: node.getAttribute('data-calc-title') || 'Indicative Fee & Stamp Duty Estimator'
+        }, idx);
       });
       return;
     }

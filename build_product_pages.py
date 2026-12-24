@@ -389,8 +389,9 @@ def render_product_page(service):
     )
     calculator_html = render_calculator_block(
         base_fee=calc_fee,
-        title=f"{title}: Indicative Fee & Stamp Duty Estimator",
+        title=f"{title}: Indicative Fee Estimate" if service.get("id") not in ("private-limited-company-incorporation", "one-person-company-incorporation") else f"{title}: Indicative Fee & Stamp Duty Estimate",
         section_num="07",
+        stamp_duty=(service.get("id") in ("private-limited-company-incorporation", "one-person-company-incorporation")),
     )
     trust_html = render_guilloche_trust_strip()
     footer_html = render_footer(include_constellation=True, include_calculator=True)
@@ -504,12 +505,12 @@ def render_product_page(service):
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
           <div class="lg:col-span-7">
             <div class="flex flex-wrap items-center gap-2 mb-5">
-              <span class="ccs-mono-tag ccs-badge-ice">TIER-02 // COORDINATION</span>
+              <span class="ccs-mono-tag ccs-badge-ice">Tier 2 | Coordination</span>
               {fee_badge}
               <span class="ccs-mono-tag text-ink-muted">Indicative estimate: {sanitize_text(turnaround)}</span>
             </div>
 
-            <h1 class="font-display text-3xl sm:text-4xl lg:text-5xl font-bold text-ink-primary tracking-wide leading-tight">
+            <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-ink-primary tracking-tight leading-tight">
               {sanitize_text(title)}
             </h1>
 
@@ -534,7 +535,7 @@ def render_product_page(service):
           </div>
 
           <aside class="lg:col-span-5 ccs-frame rounded-md p-6 sm:p-7">
-            <p class="ccs-mono-tag text-brass">PRODUCT DISPATCH CONSOLE</p>
+            <p class="ccs-mono-tag text-brass">SERVICE INQUIRY FORM</p>
             <h2 class="text-xl font-bold text-ink-primary mt-1">Request Scope &amp; Checklist</h2>
             <p class="text-xs text-ink-muted mt-1.5 mb-5">Validated locally in your browser tab. Dispatch via WhatsApp, email, or clipboard.</p>
 

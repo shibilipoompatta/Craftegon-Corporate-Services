@@ -21,12 +21,20 @@
     return String(val || '').replace(/[\r\n]+/g, ' ').trim();
   }
 
+  function formatINR(val) {
+    var n = Math.round(Number(val));
+    if (isNaN(n)) return String(val);
+    var s = String(Math.abs(n));
+    return (n < 0 ? '-' : '') + 'INR ' + (s.length <= 3 ? s : s.slice(0, s.length - 3).replace(/\B(?=(\d{2})+(?!\d))/g, ',') + ',' + s.slice(s.length - 3));
+  }
+
   function getFieldName(input) {
     return input.getAttribute('name') || input.id || 'field';
   }
 
   function ensureErrorNode(input) {
-    var errId = 'error-' + getFieldName(input).replace(/[^a-z0-9_-]/gi, '') + '-' + (input.form ? Array.prototype.indexOf.call(document.forms, input.form) : 0);
+    var formIdx = input.form ? Array.prototype.indexOf.call(document.forms, input.form) : 0;
+    var errId = 'error-' + getFieldName(input).replace(/[^a-z0-9_-]/gi, '') + '-' + formIdx;
     var existing = document.getElementById(errId);
     if (existing) return existing;
     var node = el('p', 'ccs-field-error');
@@ -34,7 +42,10 @@
     node.setAttribute('role', 'alert');
     node.hidden = true;
     input.parentNode.appendChild(node);
-    input.setAttribute('aria-describedby', errId);
+    var prev = input.getAttribute('aria-describedby') || '';
+    if (prev.split(/\s+/).indexOf(errId) === -1) {
+      input.setAttribute('aria-describedby', (prev + ' ' + errId).trim());
+    }
     return node;
   }
 
@@ -97,18 +108,23 @@
 
   function buildMessageText(data) {
     var cfg = window.CCS_CONFIG;
-    var tierLabel = cfg && cfg.getTierLabel ? cfg.getTierLabel(data.tier) : 'Empaneled ICAI / ICSI / IP Agent';
-    var lines = ['CraftEgon Direct Dispatch Brief', 'Tier: ' + tierLabel, 'Requirement: ' + (data.service || 'Corporate Compliance')];
+    var tierLabel = cfg && cfg.getTierLabel ? cfg.getTierLabel(data.tier) : 'Empanelled ICAI / ICSI / IP Agent';
+    var lines = ['CraftEgon Inquiry Brief', 'Tier: ' + tierLabel, 'Requirement: ' + (data.service || 'Corporate Compliance')];
     if (data.name) lines.push('Name: ' + data.name);
     if (data.phone) lines.push('Mobile: ' + data.phone);
     if (data.email) lines.push('Email: ' + data.email);
     if (data.state) lines.push('State: ' + data.state);
     if (data.entity) lines.push('Entity: ' + data.entity);
-    if (data.capital) lines.push('Authorized Capital: INR ' + data.capital);
+    if (data.capital) lines.push('Authorized Capital: ' + formatINR(data.capital));
     if (data.city) lines.push('City: ' + data.city);
     if (data.notes || data.message) lines.push('Notes: ' + String(data.notes || data.message).slice(0, 320));
     lines.push('Source: ' + window.location.pathname);
     return lines.join('\n');
+  }
+
+  function hidePanel(form) {
+    var panel = form && form.querySelector('[data-dispatch-output]');
+    if (panel) panel.hidden = true;
   }
 
   function renderDispatchPanel(form, data) {
@@ -129,8 +145,8 @@
 
     var head = el('div', 'flex items-start justify-between gap-3 mb-2');
     var titleWrap = el('div');
-    titleWrap.appendChild(el('p', 'ccs-mono-tag text-live-ink', 'LOCAL VALIDATION PASSED | DIRECT DISPATCH READY'));
-    titleWrap.appendChild(el('p', 'text-xs text-ink-muted mt-1', 'Draft preserved locally in this tab only. Choose a direct channel below to send your brief.'));
+    titleWrap.appendChild(el('p', 'ccs-mono-tag text-live-ink', 'VALIDATION PASSED | READY TO SEND'));
+    titleWrap.appendChild(el('p', 'text-xs text-ink-muted mt-1', 'Draft stays in this browser tab. Clicking WhatsApp or Email opens your chosen provider with this brief.'));
     var closeBtn = el('button', 'text-xs font-mono text-ink-muted hover:text-ink-primary min-w-[44px] min-h-[44px] flex items-center justify-center', 'CLOSE');
     closeBtn.type = 'button';
     closeBtn.setAttribute('aria-label', 'Dismiss dispatch panel');
@@ -150,11 +166,28 @@
     var copyBtn = el('button', 'ccs-btn-ghost text-xs', 'Copy Brief');
     copyBtn.type = 'button';
     copyBtn.addEventListener('click', function () {
+      function showFallback() {
+        var existing = panel.querySelector('[data-brief-fallback]');
+        if (!existing) {
+          existing = document.createElement('textarea');
+          existing.value = summary;
+          existing.readOnly = true;
+          existing.rows = 5;
+          existing.className = 'ccs-control mt-3 text-xs font-mono';
+          existing.setAttribute('data-brief-fallback', 'true');
+          existing.setAttribute('aria-label', 'Copy brief manually');
+          panel.appendChild(existing);
+        }
+        existing.select();
+        copyBtn.textContent = 'Select & Copy';
+      }
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(summary).then(function () {
           copyBtn.textContent = 'Copied';
           setTimeout(function () { copyBtn.textContent = 'Copy Brief'; }, 2000);
-        });
+        }).catch(showFallback);
+      } else {
+        showFallback();
       }
     });
 
@@ -209,12 +242,21 @@
         validateInput(t);
       }
     }, true);
+    document.addEventListener('input', function (ev) {
+      var t = ev.target;
+      if (t && t.form && t.form.matches('form[data-ccs-form]')) hidePanel(t.form);
+    });
+    window.addEventListener('ccs:blueprint-select', function () {
+      var hero = document.getElementById('hero-dispatch-form');
+      if (hero) hidePanel(hero);
+    });
     document.addEventListener('keydown', function (ev) {
-      if (ev.key === 'Escape') {
-        document.querySelectorAll('[data-dispatch-output]:not([hidden])').forEach(function (p) {
-          p.hidden = true;
-        });
-      }
+      if (ev.key !== 'Escape' || ev.defaultPrevented) return;
+      var openModal = document.querySelector('[role="dialog"][aria-hidden="false"]');
+      if (openModal) return;
+      document.querySelectorAll('[data-dispatch-output]:not([hidden])').forEach(function (p) {
+        p.hidden = true;
+      });
     });
   }
 

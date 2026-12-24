@@ -2,16 +2,24 @@
 node_modules/
 .pnpm-store/
 
-# Build outputs
+# Build / Python / Virtual environments
 dist/
 build/
 .next/
+__pycache__/
+*.pyc
+.venv/
+venv/
 
-# Environment variables & secrets
+# Environment & Secrets
 .env
-.env.local
+.env.*
+!.env.example
+.dev.vars
 *.pem
+*.db
+*.sqlite
 
-# System files
+# OS & Scratch Files
 .DS_Store
 Thumbs.db

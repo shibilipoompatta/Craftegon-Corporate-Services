@@ -22,12 +22,18 @@
     if (!btn || !drawer) return;
 
     var lastFocused = null;
-    var mainEl = document.getElementById('main-content');
-    var footerEl = document.querySelector('footer');
 
     function setBackgroundInert(state) {
+      var hdr = document.querySelector('header');
+      var mainEl = document.getElementById('main-content');
+      var footerEl = document.querySelector('footer');
+      var waDock = document.getElementById('ccs-wa-dock');
+      var sticky = document.getElementById('ccs-mobile-sticky-bar');
+      if (hdr) hdr.inert = state;
       if (mainEl) mainEl.inert = state;
       if (footerEl) footerEl.inert = state;
+      if (waDock) waDock.inert = state;
+      if (sticky) sticky.inert = state;
     }
 
     function openDrawer() {
@@ -81,7 +87,7 @@
       }
       if (ev.key !== 'Tab') return;
       var items = Array.prototype.slice.call(drawer.querySelectorAll(FOCUSABLE)).filter(function (el) {
-        return el.offsetParent !== null;
+        return el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden';
       });
       if (!items.length) return;
       var first = items[0];
@@ -108,12 +114,15 @@
     var waUrl = cfg && cfg.getWhatsAppUrl ? cfg.getWhatsAppUrl(topic, '2') : 'https://wa.me/918606918247';
 
     document.querySelectorAll('[data-contextual-wa]').forEach(function (el) {
-      el.setAttribute('href', waUrl);
+      var curHref = el.getAttribute('href') || '';
+      if (curHref.indexOf('?text=') === -1) {
+        el.setAttribute('href', waUrl);
+      }
     });
 
     var stickyBar = document.getElementById('ccs-mobile-sticky-bar');
     if (stickyBar) {
-      document.body.classList.add('pb-20', 'md:pb-0');
+      document.body.classList.add('pb-24', 'md:pb-0');
     }
 
     var kbdSelector = 'input, textarea, select';
@@ -122,13 +131,11 @@
         document.body.classList.add('ccs-kbd-open');
       }
     });
-    document.addEventListener('focusout', function () {
-      setTimeout(function () {
-        var active = document.activeElement;
-        if (!active || !active.matches || !active.matches(kbdSelector)) {
-          document.body.classList.remove('ccs-kbd-open');
-        }
-      }, 60);
+    document.addEventListener('focusout', function (ev) {
+      var next = ev.relatedTarget;
+      if (!next || !next.matches || !next.matches(kbdSelector)) {
+        document.body.classList.remove('ccs-kbd-open');
+      }
     });
   }
 

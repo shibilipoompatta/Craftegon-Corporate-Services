@@ -90,7 +90,7 @@ def discover_html_files():
     raw = glob.glob("*.html") + glob.glob("**/*.html", recursive=True)
     normalized = [os.path.normpath(p).replace("\\", "/") for p in raw]
     deduped = list(dict.fromkeys(normalized))
-    return sorted(p for p in deduped if not is_excluded(p))
+    return sorted(p for p in deduped if not is_excluded(p) and p != "404.html")
 
 
 def clean_path(filepath):

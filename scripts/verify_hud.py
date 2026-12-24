@@ -30,7 +30,32 @@ if sys.platform.startswith("win"):
         pass
 
 REPO_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-SCREENSHOT_DIR = r"C:\Users\shibi\.gemini\antigravity\brain\7a04e617-81b7-4efa-a4bb-c6461e05df7a\scratch\v3_screenshots"
+SCREENSHOT_DIR = os.environ.get(
+    "CCS_SCREENSHOT_DIR",
+    r"C:\Users\shibi\.gemini\antigravity\brain\7a04e617-81b7-4efa-a4bb-c6461e05df7a\scratch\v31_screenshots",
+)
+
+def load_security_headers():
+    headers = []
+    p = os.path.join(REPO_ROOT, "_headers")
+    if not os.path.isfile(p):
+        return headers
+    in_global = False
+    for raw in open(p, encoding="utf-8"):
+        line = raw.rstrip("\r\n")
+        if line.strip() == "/*":
+            in_global = True
+            continue
+        if in_global:
+            if line and not line.startswith((" ", "\t")):
+                break
+            if ":" in line:
+                k, v = line.strip().split(":", 1)
+                if k.strip().lower() != "strict-transport-security":
+                    headers.append((k.strip(), v.strip()))
+    return headers
+
+SECURITY_HEADERS = load_security_headers()
 
 ROUTES = [
     "/",
@@ -92,6 +117,11 @@ class QuietHandler(http.server.SimpleHTTPRequestHandler):
         ".png": "image/png",
         ".webp": "image/webp",
     }
+
+    def end_headers(self):
+        for k, v in SECURITY_HEADERS:
+            self.send_header(k, v)
+        super().end_headers()
 
     def log_message(self, format, *args):
         pass
@@ -390,6 +420,8 @@ def run_static_token_checks(record):
             ("--ink-muted", 4.5),
             ("--ink-error", 4.5),
             ("--status-live-ink", 4.5),
+            ("--accent-ice", 4.5),
+            ("--accent-brass", 4.5),
         ]
         ui_pairs = [
             ("--border-control", 3.0),
@@ -561,8 +593,21 @@ def main():
                 cdp.navigate(url, wait_after=0.35 if vw != 1440 else 0.55)
 
                 overflow = cdp.eval_js("document.documentElement.scrollWidth - window.innerWidth", await_promise=False)
-                if overflow is None or overflow > 1:
+                if overflow is None or overflow > 0:
                     overflow_failures.append(f"{route}@{vw}x{vh} (+{overflow}px)")
+
+                if vw == 320 and route == "/":
+                    clip_chk = cdp.eval_js(
+                        """(() => {
+                          const hdr = document.querySelector('header');
+                          const btn = document.getElementById('mobile-menu-btn');
+                          if (!hdr || !btn) return 'missing';
+                          const br = btn.getBoundingClientRect();
+                          return { right: Math.round(br.right * 10) / 10, vw: window.innerWidth, ok: br.right <= window.innerWidth - 1 };
+                        })()""",
+                        await_promise=False,
+                    )
+                    record("320px Header Right-Edge No-Clip", isinstance(clip_chk, dict) and clip_chk.get("ok"), json.dumps(clip_chk))
 
                 if vw in (1024, 1440):
                     wraps = cdp.eval_js(
@@ -590,12 +635,13 @@ def main():
                     overlap = cdp.eval_js(
                         """(() => {
                           const dock = document.querySelector('#ccs-wa-dock');
+                          if (!dock) return {checked: true, absent: true, hit: false};
                           const btn = document.querySelector('#hero-dispatch-form button[type="submit"], main form button[type="submit"]');
-                          if (!dock || !btn) return {checked: false, reason: 'missing dock or hero submit'};
+                          if (!btn) return {checked: false, reason: 'missing hero submit'};
                           const d = dock.getBoundingClientRect();
                           const b = btn.getBoundingClientRect();
                           const hit = !(d.right <= b.left || d.left >= b.right || d.bottom <= b.top || d.top >= b.bottom);
-                          return {checked: true, hit, dock: [Math.round(d.left), Math.round(d.top), Math.round(d.right), Math.round(d.bottom)], btn: [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]};
+                          return {checked: true, absent: false, hit, dock: [Math.round(d.left), Math.round(d.top), Math.round(d.right), Math.round(d.bottom)], btn: [Math.round(b.left), Math.round(b.top), Math.round(b.right), Math.round(b.bottom)]};
                         })()""",
                         await_promise=False,
                     )
@@ -737,15 +783,23 @@ def main():
               await new Promise(r => setTimeout(r, 120));
               const gstOpts = document.querySelectorAll('#ccs-palette-results [role="option"]').length;
 
+              inp.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowDown', bubbles: true, cancelable: true}));
+              await new Promise(r => setTimeout(r, 60));
+              const activeDown = inp.getAttribute('aria-activedescendant') || '';
+              inp.dispatchEvent(new KeyboardEvent('keydown', {key: 'ArrowUp', bubbles: true, cancelable: true}));
+              await new Promise(r => setTimeout(r, 60));
+              const activeUp = inp.getAttribute('aria-activedescendant') || '';
+              const arrowCycled = Boolean(activeDown) && activeDown !== activeUp;
+
               document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true}));
               await new Promise(r => setTimeout(r, 100));
               const closed = modal.classList.contains('hidden');
               const restored = !trig || document.activeElement === trig;
 
-              return {ok: slashIgnored && opened && incOpts > 0 && gstOpts > 0 && closed && restored, slashIgnored, opened, incOpts, gstOpts, closed, restored};
+              return {ok: slashIgnored && opened && incOpts > 0 && gstOpts > 0 && arrowCycled && closed && restored, slashIgnored, opened, incOpts, gstOpts, arrowCycled, activeDown, activeUp, closed, restored};
             })()"""
         )
-        record("Command Palette (Ctrl+K, '/', Search, Esc)", bool(pal_check and pal_check.get("ok")), json.dumps(pal_check))
+        record("Command Palette (Ctrl+K, '/', Arrows, Esc)", bool(pal_check and pal_check.get("ok")), json.dumps(pal_check))
 
         # Constellation: chips exist, click updates dossier, motion toggle flips aria-pressed
         const_check = cdp.eval_js(
@@ -811,11 +865,15 @@ def main():
                 const el = document.querySelector(sel);
                 return el ? getComputedStyle(el).display : 'absent';
               };
+              const ts = document.querySelector('.ccs-print-only [data-print-timestamp]');
               return {
                 header: disp('header'),
                 waDock: disp('#ccs-wa-dock'),
                 sticky: disp('#ccs-mobile-sticky-bar'),
                 canvas: disp('.ccs-constellation-canvas'),
+                constWrap: disp('.ccs-constellation-wrap'),
+                dispatch: disp('#dispatch'),
+                printTs: ts ? ts.textContent : '',
                 bodyBg: getComputedStyle(document.body).backgroundColor,
               };
             })()""",
@@ -827,11 +885,47 @@ def main():
             and print_home.get("waDock") in ("none", "absent")
             and print_home.get("sticky") in ("none", "absent")
             and print_home.get("canvas") in ("none", "absent")
+            and print_home.get("constWrap") in ("none", "absent")
+            and print_home.get("dispatch") in ("none", "absent")
+            and "IST" in str(print_home.get("printTs", ""))
             and print_home.get("bodyBg") == "rgb(255, 255, 255)"
         )
         record("Print Media Audit (/)", ph_ok, json.dumps(print_home))
         cdp.screenshot("home_print_1440.png")
         cdp.call("Emulation.setEmulatedMedia", {"media": ""})
+
+        # Verify GST page does NOT add share-capital incorporation stamp duty
+        cdp.navigate(origin + "/gst.html", wait_after=0.35)
+        gst_calc = cdp.eval_js(
+            """(() => ({
+              prof: (document.getElementById('calc-prof-fee') || {}).textContent,
+              stamp: (document.getElementById('calc-stamp-duty') || {}).textContent,
+              gst: (document.getElementById('calc-gst') || {}).textContent,
+              total: (document.getElementById('calc-total') || {}).textContent,
+            }))()""",
+            await_promise=False,
+        )
+        gst_ok = (
+            isinstance(gst_calc, dict)
+            and gst_calc.get("stamp") == "Not applicable"
+            and gst_calc.get("prof") == "₹2,499"
+            and gst_calc.get("gst") == "₹450"
+            and gst_calc.get("total") == "₹2,949"
+        )
+        record("GST Non-Incorporation Stamp Duty Guard", gst_ok, json.dumps(gst_calc))
+
+        # Verify FY Statutory Horizon Q4 TDS shows 31 MAY (never 01 MAY)
+        cdp.navigate(origin + "/", wait_after=0.35)
+        tds_txt = cdp.eval_js(
+            """(() => {
+              const cards = Array.from(document.querySelectorAll('#ccs-fy-horizon a'));
+              const tds = cards.find(a => a.textContent.includes('TDS 24Q/26Q'));
+              return tds ? tds.textContent : '';
+            })()""",
+            await_promise=False,
+        )
+        tds_ok = bool(tds_txt) and ("01 MAY" not in tds_txt) and any(d in tds_txt for d in ("31 JAN", "31 MAY", "31 JUL", "31 OCT"))
+        record("FY Horizon TDS Statutory Date Check", tds_ok, str(tds_txt))
 
         # Knowledge guide in Gazette + Print
         cdp.navigate(origin + "/knowledge/pvt-ltd-incorporation-guide.html", wait_after=0.45)
@@ -883,6 +977,19 @@ def main():
               btn.click();
               await new Promise(r => setTimeout(r, 120));
               const expanded = btn.getAttribute('aria-expanded');
+              const focusables = Array.from(menu.querySelectorAll('a[href], button:not([disabled])')).filter(el => el.getClientRects().length > 0 && getComputedStyle(el).visibility !== 'hidden');
+              let trapped = false;
+              if (focusables.length >= 2) {
+                const last = focusables[focusables.length - 1];
+                const first = focusables[0];
+                last.focus();
+                last.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', bubbles: true, cancelable: true}));
+                const wrappedFwd = document.activeElement === first;
+                first.focus();
+                first.dispatchEvent(new KeyboardEvent('keydown', {key: 'Tab', shiftKey: true, bubbles: true, cancelable: true}));
+                const wrappedBack = document.activeElement === last;
+                trapped = wrappedFwd && wrappedBack;
+              }
               document.dispatchEvent(new KeyboardEvent('keydown', {key: 'Escape', bubbles: true, cancelable: true}));
               await new Promise(r => setTimeout(r, 120));
               const closedExpanded = btn.getAttribute('aria-expanded');
@@ -899,7 +1006,7 @@ def main():
                 stickyHidden = cs.opacity === '0' || cs.pointerEvents === 'none' || cs.display === 'none' || cs.visibility === 'hidden' || bar.getBoundingClientRect().top >= window.innerHeight - 1;
                 inp.blur();
               }
-              return {ok: expanded === 'true' && closedExpanded === 'false' && focusRestored && stickyHidden, expanded, closedExpanded, focusRestored, stickyHidden};
+              return {ok: expanded === 'true' && trapped && closedExpanded === 'false' && focusRestored && stickyHidden, expanded, trapped, closedExpanded, focusRestored, stickyHidden};
             })()"""
         )
         record("Mobile Drawer & Sticky Bar Guard (375x812)", bool(mob_check and mob_check.get("ok")), json.dumps(mob_check))
