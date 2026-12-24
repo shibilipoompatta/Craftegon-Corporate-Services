@@ -4,6 +4,21 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
 OUT = ROOT / "data" / "command-index.json"
+FEES_OUT = ROOT / "data" / "service-fees.json"
+
+# Services where share-capital MOA/AOA state stamp duty applies (authorized capital slab)
+SHARE_CAPITAL_STAMP_IDS = {
+    "private-limited-company-incorporation",
+    "one-person-company-registration",
+    "public-limited-company-incorporation",
+    "nidhi-company-registration",
+    "section-8-ngo-company",
+    "foreign-subsidiary-setup-india",
+    "llp-to-company-conversion",
+    "proprietorship-to-company",
+    "producer-company-registration",
+    "increase-authorized-capital",
+}
 
 CATEGORY_LABELS = {
     "business-setup": "Business Setup",
@@ -128,6 +143,34 @@ def build_index():
 
     OUT.write_text(json.dumps({"version": "3.1", "count": len(items), "items": items}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
     print(f"Wrote {OUT.relative_to(ROOT)} ({OUT.stat().st_size} bytes, {len(items)} items)")
+
+    if svc_file.exists():
+        raw_svcs = json.loads(svc_file.read_text(encoding="utf-8")).get("services", [])
+        fee_rows = []
+        for svc in raw_svcs:
+            sid = svc.get("id", "")
+            phase = svc.get("phase", 2)
+            cat_slug = svc.get("category", "business-setup")
+            url = svc.get("product_path") if phase == 1 else svc.get("hub_path", f"/{cat_slug}/")
+            if not url:
+                url = f"/{cat_slug}/"
+            if not url.startswith("/"):
+                url = "/" + url
+            if phase == 1 and not url.endswith("/"):
+                url = url + "/"
+            pricing = svc.get("pricing") or {}
+            fee_rows.append({
+                "id": sid,
+                "title": svc.get("title", sid),
+                "cat": cat_slug,
+                "catLabel": CATEGORY_LABELS.get(cat_slug, cat_slug.replace("-", " ").title()),
+                "fee": int(pricing.get("base_professional_fee") or 0),
+                "stamp": sid in SHARE_CAPITAL_STAMP_IDS,
+                "govtVar": bool(pricing.get("is_govt_fee_variable", True)),
+                "url": url,
+            })
+        FEES_OUT.write_text(json.dumps({"version": "3.2", "count": len(fee_rows), "services": fee_rows}, ensure_ascii=False, separators=(",", ":")), encoding="utf-8")
+        print(f"Wrote {FEES_OUT.relative_to(ROOT)} ({FEES_OUT.stat().st_size} bytes, {len(fee_rows)} services)")
 
 
 if __name__ == "__main__":

@@ -3,11 +3,11 @@
 
   var FOCUSABLE = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
   var ALLOWED_ENTITIES = {
-    'pvt-ltd': { label: 'Private Limited Company', baseFee: 7999, stampDuty: true, node: 'spice-plus', service: 'Private Limited Company Incorporation' },
-    'llp': { label: 'Limited Liability Partnership', baseFee: 6999, stampDuty: false, node: 'llp-form', service: 'LLP Registration' },
-    'opc': { label: 'One Person Company', baseFee: 6999, stampDuty: true, node: 'spice-plus', service: 'One Person Company Incorporation' },
-    'gst': { label: 'GST Registration', baseFee: 2499, stampDuty: false, node: 'gst-reg', service: 'GST Registration' },
-    'trademark': { label: 'Trademark Filing (TM-A)', baseFee: 6999, stampDuty: false, node: 'tm-a', service: 'Trademark Registration Filing' }
+    'pvt-ltd': { label: 'Private Limited Company', serviceId: 'private-limited-company-incorporation', baseFee: 7999, stampDuty: true, node: 'spice-plus', service: 'Private Limited Company Incorporation' },
+    'llp': { label: 'Limited Liability Partnership', serviceId: 'llp-registration', baseFee: 6999, stampDuty: false, node: 'llp-form', service: 'LLP Registration' },
+    'opc': { label: 'One Person Company', serviceId: 'one-person-company-registration', baseFee: 5999, stampDuty: true, node: 'spice-plus', service: 'One Person Company Registration' },
+    'gst': { label: 'GST Registration', serviceId: 'gst-registration', baseFee: 2499, stampDuty: false, node: 'gst-reg', service: 'GST Registration' },
+    'trademark': { label: 'Trademark Filing (TM-A)', serviceId: 'trademark-registration-filing', baseFee: 6999, stampDuty: false, node: 'tm-a', service: 'Trademark Registration Filing' }
   };
   var ALLOWED_STATES = ['Maharashtra', 'Delhi', 'Karnataka', 'Kerala', 'Tamil Nadu', 'Gujarat', 'Rajasthan', 'Uttar Pradesh', 'West Bengal', 'Telangana', 'Punjab', 'Haryana'];
   var ALLOWED_CAPS = ['100000', '500000', '1000000', '2500000', '5000000', '10000000', '50000000', '100000000', '100000001'];
@@ -235,7 +235,7 @@
 
       document.querySelectorAll('[data-ccs-calculator], [data-calc-host]').forEach(function (host) {
         host.dispatchEvent(new CustomEvent('ccs:sync-calculator', {
-          detail: { state: sVal, capital: cVal, baseFee: meta.baseFee, stampDuty: meta.stampDuty }
+          detail: { state: sVal, capital: cVal, serviceId: meta.serviceId, serviceTitle: meta.service, baseFee: meta.baseFee, stampDuty: meta.stampDuty }
         }));
       });
 

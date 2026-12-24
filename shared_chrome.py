@@ -8,7 +8,7 @@ zero emojis, zero em/en dashes.
 """
 from html import escape
 
-ASSET_VER = "3"
+ASSET_VER = "4"
 BRAND = "CraftEgon Corporate Services"
 LEGAL_ENTITY = "CraftEgon LLP"
 OFFICE_HQ = "Markaz Knowledge City HQ, Kozhikode, Kerala 673580"
@@ -346,9 +346,11 @@ def render_constellation_block(focus="all", section_num="01", title="Compliance 
   </section>"""
 
 
-def render_calculator_block(base_fee=7999, title="Indicative Fee & Stamp Duty Estimate", section_num="02", stamp_duty=True):
-    """Reusable mount point hydrated by /assets/js/calculator.js."""
+def render_calculator_block(base_fee=7999, title="Private Limited Company Incorporation: Indicative Fee Estimate", section_num="02", stamp_duty=True, service_id="", service_title="", scope="all"):
+    """Reusable service-aware mount point hydrated by /assets/js/calculator.js."""
     sd_attr = "true" if stamp_duty else "false"
+    svc_title = service_title or title
+    svc_id_attr = f' data-service-id="{escape(service_id)}"' if service_id else ""
     return f"""  <section id="calculator" aria-labelledby="calculator-heading" class="py-14 border-t border-hairline">
     <div class="ccs-container">
       <div class="flex items-center gap-3 mb-4">
@@ -356,10 +358,10 @@ def render_calculator_block(base_fee=7999, title="Indicative Fee & Stamp Duty Es
         <span class="ccs-mono-tag text-brass">INDICATIVE ESTIMATOR</span>
       </div>
       <h2 id="calculator-heading" class="sr-only">{escape(title)}</h2>
-      <div id="ccs-fee-calculator" data-ccs-calculator="true" data-base-fee="{int(base_fee)}" data-stamp-duty="{sd_attr}" data-calc-title="{escape(title)}">
+      <div id="ccs-fee-calculator" data-ccs-calculator="true"{svc_id_attr} data-service-title="{escape(svc_title)}" data-calc-scope="{escape(scope)}" data-base-fee="{int(base_fee)}" data-stamp-duty="{sd_attr}" data-calc-title="{escape(title)}">
         <noscript>
           <div class="ccs-frame p-6">
-            <p class="text-sm text-ink-secondary">Indicative baseline coordination fee: INR {int(base_fee):,} + 18% GST + government portal fees at actuals. Contact {PHONE_DISPLAY} for a written schedule.</p>
+            <p class="text-sm text-ink-secondary">{escape(svc_title)} indicative baseline coordination fee: INR {int(base_fee):,} + 18% GST + government portal fees at actuals. Contact {PHONE_DISPLAY} for a written schedule.</p>
           </div>
         </noscript>
       </div>

@@ -749,6 +749,58 @@ def main():
         )
         record("Blueprint + Calculator Telemetry (MH / 50L)", calc_ok, json.dumps(bp_sync, ensure_ascii=False))
 
+        # All-60-Service Calculator Selector + Dynamic Stamp Control Visibility
+        svc_calc = cdp.eval_js(
+            """(async () => {
+              const sel = document.querySelector('#calc-service-select');
+              if (!sel) return {ok: false, reason: 'missing #calc-service-select'};
+              const count = sel.options.length;
+              const heading = document.querySelector('[data-calc-heading]');
+              const stampGrp = document.querySelector('[data-calc-stamp-group]');
+              const noStamp = document.querySelector('[data-calc-no-stamp]');
+              const norm = s => (document.querySelector(s)?.textContent || '').trim();
+              const pvtHeading = heading ? heading.textContent.trim() : '';
+              const pvtStampVisible = stampGrp ? !stampGrp.classList.contains('hidden') : false;
+
+              sel.value = 'dpdp-act-data-privacy-readiness';
+              sel.dispatchEvent(new Event('change', {bubbles: true}));
+              await new Promise(r => setTimeout(r, 120));
+              const dpdpHeading = heading ? heading.textContent.trim() : '';
+              const dpdpStampHidden = stampGrp ? stampGrp.classList.contains('hidden') : false;
+              const dpdpNoteVisible = noStamp ? !noStamp.classList.contains('hidden') : false;
+              const dpdpTotal = norm('#calc-total');
+              const dpdpStamp = norm('#calc-stamp-duty');
+              return {
+                ok: count === 60 && pvtHeading.includes('Private Limited') && pvtStampVisible && dpdpHeading.includes('DPDP') && dpdpStampHidden && dpdpNoteVisible && dpdpTotal === '₹17,699' && dpdpStamp === 'Not applicable',
+                count, pvtHeading, pvtStampVisible, dpdpHeading, dpdpStampHidden, dpdpNoteVisible, dpdpTotal, dpdpStamp
+              };
+            })()"""
+        )
+        record("Calculator All-60 Services & Stamp Toggle", bool(svc_calc and svc_calc.get("ok")), json.dumps(svc_calc, ensure_ascii=False))
+
+        # Capture Gazette calculator screenshots (DPDP non-stamp + Pvt Ltd stamp)
+        cdp.eval_js(
+            """(() => {
+              document.documentElement.setAttribute('data-polarity', 'gazette');
+              const sec = document.getElementById('calculator');
+              if (sec) sec.scrollIntoView({behavior: 'instant', block: 'start'});
+            })()""",
+            await_promise=False,
+        )
+        cdp.pump_events(0.25)
+        cdp.screenshot("calc_dpdp_gazette_1440.png")
+        cdp.eval_js(
+            """(async () => {
+              const sel = document.querySelector('#calc-service-select');
+              if (sel) { sel.value = 'private-limited-company-incorporation'; sel.dispatchEvent(new Event('change', {bubbles: true})); }
+              await new Promise(r => setTimeout(r, 150));
+            })()"""
+        )
+        cdp.pump_events(0.2)
+        cdp.screenshot("calc_pvt_gazette_1440.png")
+        cdp.eval_js("document.documentElement.setAttribute('data-polarity', 'deck'); window.scrollTo(0, 0);", await_promise=False)
+        cdp.pump_events(0.15)
+
         # Command Palette: '/' ignored inside input, Ctrl+K opens, INC-20A & GSTR-3B search, Escape restores focus
         pal_check = cdp.eval_js(
             """(async () => {

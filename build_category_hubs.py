@@ -339,11 +339,30 @@ def render_category_hub(cat_slug, title, subtitle, badges, hero_disclaimer, intr
         section_num="03",
         title=f"{nav_label} Dependency Topology",
     )
+    primary_svc = services[0] if services else {}
+    primary_id = primary_svc.get("id", "")
+    primary_title = primary_svc.get("title", nav_label)
+    primary_fee = (primary_svc.get("pricing") or {}).get("base_professional_fee", calc_base_fee)
+    stamp_eligible = primary_id in (
+        "private-limited-company-incorporation",
+        "one-person-company-registration",
+        "public-limited-company-incorporation",
+        "nidhi-company-registration",
+        "section-8-ngo-company",
+        "foreign-subsidiary-setup-india",
+        "llp-to-company-conversion",
+        "proprietorship-to-company",
+        "producer-company-registration",
+        "increase-authorized-capital",
+    )
     calculator_html = render_calculator_block(
-        base_fee=calc_base_fee,
-        title=f"{nav_label}: Indicative Fee Estimate" if cat_slug != "business-setup" else f"{nav_label}: Indicative Fee & Stamp Duty Estimate",
+        base_fee=primary_fee,
+        title=f"{primary_title}: Indicative Fee Estimate",
         section_num="04",
-        stamp_duty=(cat_slug == "business-setup"),
+        stamp_duty=stamp_eligible,
+        service_id=primary_id,
+        service_title=primary_title,
+        scope=cat_slug,
     )
     trust_html = render_guilloche_trust_strip()
     footer_html = render_footer(include_constellation=True, include_calculator=True)

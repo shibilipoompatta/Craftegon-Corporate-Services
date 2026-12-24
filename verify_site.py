@@ -374,6 +374,17 @@ def main():
     else:
         record("Data: services.json", False, "MISSING")
 
+    if os.path.isfile("data/service-fees.json"):
+        try:
+            fdata = json.load(open("data/service-fees.json", encoding="utf-8"))
+            frows = fdata.get("services", []) if isinstance(fdata, dict) else []
+            stamp_cnt = sum(1 for x in frows if x.get("stamp"))
+            record("Data: service-fees.json", len(frows) == 60 and stamp_cnt == 10, f"{len(frows)} services, {stamp_cnt} stamp-eligible")
+        except Exception as ex:
+            record("Data: service-fees.json", False, "INVALID JSON", str(ex))
+    else:
+        record("Data: service-fees.json", False, "MISSING")
+
     # 5. Per-HTML Page Audit
     issues = {
         "dup_head_close": [],

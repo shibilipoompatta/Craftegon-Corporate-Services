@@ -387,11 +387,27 @@ def render_product_page(service):
         section_num="06",
         title=f"{cat_label} Dependency Constellation",
     )
+    sid = service.get("id", "")
+    stamp_eligible = sid in (
+        "private-limited-company-incorporation",
+        "one-person-company-registration",
+        "public-limited-company-incorporation",
+        "nidhi-company-registration",
+        "section-8-ngo-company",
+        "foreign-subsidiary-setup-india",
+        "llp-to-company-conversion",
+        "proprietorship-to-company",
+        "producer-company-registration",
+        "increase-authorized-capital",
+    )
     calculator_html = render_calculator_block(
         base_fee=calc_fee,
-        title=f"{title}: Indicative Fee Estimate" if service.get("id") not in ("private-limited-company-incorporation", "one-person-company-incorporation") else f"{title}: Indicative Fee & Stamp Duty Estimate",
+        title=f"{title}: Indicative Fee Estimate",
         section_num="07",
-        stamp_duty=(service.get("id") in ("private-limited-company-incorporation", "one-person-company-incorporation")),
+        stamp_duty=stamp_eligible,
+        service_id=sid,
+        service_title=title,
+        scope=cat,
     )
     trust_html = render_guilloche_trust_strip()
     footer_html = render_footer(include_constellation=True, include_calculator=True)
