@@ -23,7 +23,7 @@ if sys.platform.startswith("win"):
 
 EXCLUDE_PARTS = ("node_modules", ".git", ".venv", "docs", "deepseek-harness", "extracted_content")
 
-EXPECTED_HTML_COUNT = 45
+EXPECTED_HTML_COUNT = 93
 
 CSS_BUDGETS = {
     "assets/css/fonts.css": 4096,
@@ -274,7 +274,7 @@ def main():
         "HTML File Count",
         len(html_files) == EXPECTED_HTML_COUNT,
         f"{len(html_files)} / {EXPECTED_HTML_COUNT}",
-        "" if len(html_files) == EXPECTED_HTML_COUNT else "Expected exact 45 deduplicated HTML files",
+        "" if len(html_files) == EXPECTED_HTML_COUNT else f"Expected exact {EXPECTED_HTML_COUNT} deduplicated HTML files",
     )
 
     # 2. CSS Byte Budgets
@@ -366,13 +366,24 @@ def main():
         try:
             sdata = json.load(open("data/services.json", encoding="utf-8"))
             entries = sdata.get("services", []) if isinstance(sdata, dict) else sdata
-            p1 = sum(1 for x in entries if isinstance(x, dict) and x.get("phase") == 1)
-            ok_s = len(entries) == 60 and p1 == 12
-            record("Data: services.json", ok_s, f"{len(entries)} entries, {p1} phase=1", "" if ok_s else "Expected 60 entries, 12 phase==1")
+            with_tier = sum(1 for x in entries if isinstance(x, dict) and x.get("tier") in (1, 2, 3))
+            with_faqs = sum(1 for x in entries if isinstance(x, dict) and len(x.get("faqs") or []) >= 3)
+            with_dl = sum(1 for x in entries if isinstance(x, dict) and len(x.get("post_registration_deadlines") or []) >= 3)
+            ok_s = len(entries) == 60 and with_tier == 60 and with_faqs == 60 and with_dl == 60
+            record("Data: services.json", ok_s, f"{len(entries)} entries, tier={with_tier}, faqs={with_faqs}, dl={with_dl}", "" if ok_s else "Expected 60 fully enriched services")
         except Exception as ex:
             record("Data: services.json", False, "INVALID JSON", str(ex))
     else:
         record("Data: services.json", False, "MISSING")
+
+    if os.path.isfile("data/service-content.json"):
+        try:
+            cdata = json.load(open("data/service-content.json", encoding="utf-8")).get("content", {})
+            record("Data: service-content.json", len(cdata) == 60, f"{len(cdata)} narratives")
+        except Exception as ex:
+            record("Data: service-content.json", False, "INVALID JSON", str(ex))
+    else:
+        record("Data: service-content.json", False, "MISSING")
 
     if os.path.isfile("data/service-fees.json"):
         try:
@@ -461,8 +472,8 @@ def main():
         for req_og in ("og:title", "og:description", "og:url", "og:image"):
             if not insp.meta_og.get(req_og):
                 seo_miss.append(req_og)
-        if "?v=2" not in insp.meta_og.get("og:image", ""):
-            seo_miss.append("og:image?v=2")
+        if "?v=3" not in insp.meta_og.get("og:image", ""):
+            seo_miss.append("og:image?v=3")
         for req_tw in ("twitter:card", "twitter:title", "twitter:image"):
             if not insp.meta_twitter.get(req_tw):
                 seo_miss.append(req_tw)
@@ -493,7 +504,7 @@ def main():
         "emojis": "Copy: Zero Emojis",
         "banned_copy": "Copy: Zero Banned Hype",
         "dead_links": "Links: Zero Dead Legal URLs",
-        "missing_seo": "SEO: OG/Twitter/Canonical ?v=2",
+        "missing_seo": "SEO: OG/Twitter/Canonical ?v=3",
         "bad_jsonld": f"SEO: Valid JSON-LD ({total_jsonld} blocks)",
     }
     for key, label in gate_labels.items():

@@ -63,6 +63,8 @@ ROUTES = [
     "/experts.html",
     "/business-setup/",
     "/business-setup/private-limited-company-incorporation/",
+    "/business-setup/one-person-company-registration/",
+    "/workforce-digital/posh-policy-icc-setup/",
     "/knowledge/pvt-ltd-incorporation-guide.html",
     "/about.html",
 ]
@@ -685,6 +687,10 @@ def main():
                         cdp.screenshot("home_deck_1440.png")
                 elif route == "/business-setup/private-limited-company-incorporation/" and vw == 1440:
                     cdp.screenshot("product_deck_1440.png")
+                elif route == "/business-setup/one-person-company-registration/" and vw == 1440:
+                    cdp.screenshot("opc_deck_1440.png")
+                elif route == "/workforce-digital/posh-policy-icc-setup/" and vw == 1440:
+                    cdp.screenshot("posh_deck_1440.png")
                 elif route == "/contact.html" and vw == 1440:
                     cdp.screenshot("contact_deck_1440.png")
 

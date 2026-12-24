@@ -14,7 +14,7 @@ import os
 import re
 
 CANONICAL_DOMAIN = "https://corporateservices.craftegon.com"
-DEFAULT_OG_IMAGE = f"{CANONICAL_DOMAIN}/assets/images/og-image.jpg?v=2"
+DEFAULT_OG_IMAGE = f"{CANONICAL_DOMAIN}/assets/images/og-image.jpg?v=3"
 EXCLUDE_PARTS = ("node_modules", ".git", ".venv", "docs", "deepseek-harness", "extracted_content")
 
 MIRROR_CANONICAL_MAP = {
@@ -30,9 +30,9 @@ SEO_END = "<!-- CCS_SEO_END -->"
 ORG_SCHEMA = {
     "@context": "https://schema.org",
     "@type": "ProfessionalService",
-    "name": "CraftEgon Corporate Services",
+    "name": "CraftEgon Corporate Services (CCS)",
     "legalName": "CraftEgon LLP",
-    "alternateName": "CCS Corporate Compliance Coordination Platform",
+    "alternateName": "CCS",
     "url": f"{CANONICAL_DOMAIN}/",
     "logo": f"{CANONICAL_DOMAIN}/assets/images/logo.svg",
     "image": DEFAULT_OG_IMAGE,
@@ -255,7 +255,7 @@ def build_service_schema(title, desc, url, price=None):
         "url": url,
         "provider": {
             "@type": "ProfessionalService",
-            "name": "CraftEgon Corporate Services",
+            "name": "CraftEgon Corporate Services (CCS)",
             "legalName": "CraftEgon LLP",
             "url": f"{CANONICAL_DOMAIN}/",
             "logo": f"{CANONICAL_DOMAIN}/assets/images/logo.svg",

@@ -73,6 +73,36 @@
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/copyright-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/design-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/geographical-indication-advisory/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/patent-filing-advisory/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/trademark-assignment-licensing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/brand-protection/trademark-examination-reply-objection/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -85,7 +115,49 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/brand-protection/trademark-renewal/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/branch-office-liaison-office/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/company-to-llp-conversion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/foreign-subsidiary-setup-india/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/business-setup/llp-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/llp-to-company-conversion/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/nidhi-company-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/one-person-company-registration/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -97,7 +169,61 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/producer-company-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/proprietorship-to-company/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/public-limited-company-incorporation/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/section-8-ngo-company/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/business-setup/startup-india-dpiit-recognition/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/corporate-governance/annual-mca-roc-filings/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/board-resolution-drafting/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/company-name-change/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/company-winding-up-strike-off/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/director-din-allotment/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -109,7 +235,79 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/increase-authorized-capital/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/merger-amalgamation-advisory/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/moa-aoa-amendment/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/registered-office-change/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/corporate-governance/share-transfer-transmission/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/advance-tax-planning-computation/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/belated-revised-itr-filing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/capital-gains-computation/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/direct-tax/corporate-income-tax-return-filing/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/form-15ca-15cb-foreign-remittance/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/international-tax-treaty-advisory/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/tax-audit-report-3cd/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/tax-notice-reply-scrutiny/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -121,13 +319,61 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/direct-tax/transfer-pricing-documentation/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/experts.html</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/e-invoicing-setup-compliance/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/gst-annual-return-gstr9/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/gst-audit-form-gstr9c/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/gst-litigation-appeal/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/gst-notice-reply-assessment/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/gst-refund-export-inverted-duty/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/gst-advisory/gst-registration/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/gst-advisory/input-tax-credit-reconciliation/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -205,6 +451,18 @@
     <priority>0.8</priority>
   </url>
   <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/ai-governance-policy-framework/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/co-founder-agreement-sha/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
     <loc>https://corporateservices.craftegon.com/workforce-digital/dpdp-act-data-privacy-readiness/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
@@ -212,6 +470,36 @@
   </url>
   <url>
     <loc>https://corporateservices.craftegon.com/workforce-digital/employment-agreements-ndas-noncompete/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/esg-sustainability-framework/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/esic-epfo-registration-compliance/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/hr-policy-employee-handbook/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/posh-policy-icc-setup/</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://corporateservices.craftegon.com/workforce-digital/shop-establishment-trade-license/</loc>
     <lastmod>2026-12-24</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>

@@ -1,0 +1,2526 @@
+{
+  "version": "3.2",
+  "count": 60,
+  "content": {
+    "private-limited-company-incorporation": {
+      "tier": 2,
+      "overview": "Private Limited Company incorporation establishes a separate legal entity with limited shareholder liability under the Companies Act, 2013. Applications are filed through the integrated SPICe+ (INC-32) web form on MCA V3, with electronic attestations executed by independent empanelled CS, CA, or CMA professionals.",
+      "points": [
+        {
+          "title": "SPICe+ Part A Name Check",
+          "detail": "Preliminary MCA V3 and trademark conflict screening before submitting up to two proposed names with NIC object codes."
+        },
+        {
+          "title": "DSC and DIN Issuance",
+          "detail": "Class 3 Digital Signature Certificates via video e-KYC for subscribers and directors; up to three new DINs allotted inside SPICe+."
+        },
+        {
+          "title": "Drafting e-MOA and e-AOA",
+          "detail": "Preparation of INC-33, INC-34, AGILE-PRO-S, and INC-9 declarations mapped to state stamp duty rules."
+        },
+        {
+          "title": "Post-COI Readiness",
+          "detail": "Tracking PAN, TAN, corporate bank account setup, and Section 10A share capital deposit evidence for INC-20A."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Appointment of first Statutory Auditor (Form ADT-1 / Board Meeting)",
+          "rule": "Sec 139(6)",
+          "risk": "Procedural non-compliance and delayed annual audit readiness"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Declaration of Commencement of Business (Form INC-20A)",
+          "rule": "Sec 10A",
+          "risk": "Penalty on company and directors; restriction on starting business"
+        },
+        {
+          "timeline": "Annually by 30 Sep / 30 Oct / 29 Nov",
+          "action": "DIR-3 KYC, Form AOC-4, and Form MGT-7A annual filings",
+          "rule": "Sec 92 / 137",
+          "risk": "Per-day MCA additional fees and DIN deactivation"
+        }
+      ]
+    },
+    "llp-registration": {
+      "tier": 2,
+      "overview": "A Limited Liability Partnership (LLP) combines partnership operational flexibility with limited partner liability under the Limited Liability Partnership Act, 2008. Incorporation runs through MCA V3 Form FiLLiP, followed by mandatory Form 3 submission of the signed LLP Agreement.",
+      "points": [
+        {
+          "title": "RUN-LLP or Integrated Name",
+          "detail": "Proposed names checked against existing LLP/company registries and IP India public trademark records."
+        },
+        {
+          "title": "DPIN Allotment via FiLLiP",
+          "detail": "Designated Partner Identification Numbers are allotted inside FiLLiP for up to two partners not already holding a DIN."
+        },
+        {
+          "title": "LLP Agreement Drafting",
+          "detail": "Defines capital contribution, profit-sharing ratio, partner admission/exit, and management clauses prior to stamp duty execution."
+        },
+        {
+          "title": "Statutory Calendar Setup",
+          "detail": "Post-COI reminders covering Form 3 (30 days), Form 11 (30 May), Form 8 (30 Oct), and ITR-5."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Filing of executed LLP Agreement in Form 3",
+          "rule": "Sec 23 LLP Act",
+          "risk": "Per-day additional MCA filing fee with no statutory ceiling"
+        },
+        {
+          "timeline": "By 30 May annually",
+          "action": "Annual Return filing in Form 11",
+          "rule": "Sec 35 LLP Act",
+          "risk": "INR 100 per day statutory additional fee until filed"
+        },
+        {
+          "timeline": "By 30 Oct annually",
+          "action": "Statement of Account and Solvency in Form 8",
+          "rule": "Sec 34 LLP Act",
+          "risk": "INR 100 per day statutory additional fee and partner penalties"
+        }
+      ]
+    },
+    "gst-registration": {
+      "tier": 2,
+      "overview": "GST Registration obtains a 15-digit Goods and Services Tax Identification Number (GSTIN) under the CGST/SGST Acts, 2017 via Form GST REG-01 on the GST Common Portal. Applicants complete Aadhaar authentication or biometric verification as assigned by risk parameters.",
+      "points": [
+        {
+          "title": "Registration Basis Check",
+          "detail": "Determining mandatory Section 22/24, voluntary, composition, or QRMP eligibility prior to filing."
+        },
+        {
+          "title": "HSN/SAC Classification",
+          "detail": "Mapping principal goods and service codes accurately to prevent future rate or notice mismatches."
+        },
+        {
+          "title": "REG-01 & Verification",
+          "detail": "Part-A TRN generation, Part-B document upload, and Aadhaar authentication or officer clarification handling."
+        },
+        {
+          "title": "Rule 10A Bank Update",
+          "detail": "Post-GSTIN tracking to update active bank account details within statutory timelines."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 45 days of GSTIN or before 1st return",
+          "action": "Furnish corporate/business bank account details (Rule 10A)",
+          "rule": "CGST Rule 10A",
+          "risk": "Automatic suspension of GSTIN"
+        },
+        {
+          "timeline": "Monthly 11th / 20th (or QRMP)",
+          "action": "File Form GSTR-1 and Form GSTR-3B returns",
+          "rule": "Sec 37 / 39 CGST",
+          "risk": "Late fees per day and 18% p.a. interest on delayed tax"
+        },
+        {
+          "timeline": "Annually by 31 Dec",
+          "action": "GSTR-9 annual return (above prescribed turnover threshold)",
+          "rule": "Sec 44 CGST",
+          "risk": "Annual return late fees"
+        }
+      ]
+    },
+    "monthly-quarterly-gst-return-filing": {
+      "tier": 2,
+      "overview": "Periodic GST return coordination covers invoice preparation, GSTR-1 outward supply reporting, GSTR-2B purchase register reconciliation under Rule 36(4), and GSTR-3B summary tax payment. Nil returns remain mandatory even in zero-activity periods.",
+      "points": [
+        {
+          "title": "Sales & HSN Summary Check",
+          "detail": "Validating B2B/B2C invoice series, place of supply, reverse charge tags, and HSN summaries."
+        },
+        {
+          "title": "GSTR-2B ITC Reconciliation",
+          "detail": "Matching vendor invoices to auto-drafted GSTR-2B to protect eligible ITC and flag non-filing suppliers."
+        },
+        {
+          "title": "Cash/Credit Ledger Offset",
+          "detail": "Computing CGST/SGST/IGST set-off order before generating PMT-06 challan and filing GSTR-3B."
+        },
+        {
+          "title": "Return Hygiene",
+          "detail": "Consistent timely filing prevents DRC-01B/DRC-01C mismatch intimations and GSTIN suspension."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Monthly 11th (QRMP: 13th post-quarter)",
+          "action": "Outward supplies statement in Form GSTR-1",
+          "rule": "Sec 37 CGST",
+          "risk": "Delayed buyer ITC visibility and late fee"
+        },
+        {
+          "timeline": "Monthly 20th (QRMP: 22nd/24th)",
+          "action": "Summary tax return and liability settlement in Form GSTR-3B",
+          "rule": "Sec 39 CGST",
+          "risk": "Late fees and 18% p.a. interest on net cash tax"
+        },
+        {
+          "timeline": "Monthly 25th (QRMP months 1 & 2)",
+          "action": "Tax payment deposit via PMT-06 challan",
+          "rule": "QRMP Scheme",
+          "risk": "Interest on shortfall"
+        }
+      ]
+    },
+    "annual-mca-roc-filings": {
+      "tier": 2,
+      "overview": "Annual MCA ROC compliance keeps a company's master status active under the Companies Act, 2013. Independent empanelled Chartered Accountants audit financial statements and Company Secretaries verify Board Reports, Form AOC-4, and Form MGT-7/7A on MCA V3.",
+      "points": [
+        {
+          "title": "AGM & Board Pack",
+          "detail": "Drafting Board Report, AGM notice, attendance sheet, and minutes aligned with Secretarial Standards (SS-1/SS-2)."
+        },
+        {
+          "title": "Form AOC-4 Financials",
+          "detail": "Preparing Balance Sheet, P&L, Auditor Report, and XBRL attachments where applicable for MCA V3 upload."
+        },
+        {
+          "title": "Form MGT-7 / MGT-7A",
+          "detail": "Compiling shareholding pattern, director disclosures, meeting counts, and certification checks."
+        },
+        {
+          "title": "Nil-Activity Requirement",
+          "detail": "Dormant or zero-turnover entities remain obligated to file annual returns unless formally struck off."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 30 September",
+          "action": "Hold AGM (6 months from FY end) and complete DIR-3 KYC",
+          "rule": "Sec 96 / Rule 12A",
+          "risk": "DIN deactivation and INR 5,000 reactivation fee"
+        },
+        {
+          "timeline": "Within 30 days of AGM (30 Oct)",
+          "action": "File Financial Statements in Form AOC-4",
+          "rule": "Sec 137 Companies Act",
+          "risk": "INR 100 per day statutory additional fee"
+        },
+        {
+          "timeline": "Within 60 days of AGM (29 Nov)",
+          "action": "File Annual Return in Form MGT-7 / MGT-7A",
+          "rule": "Sec 92 Companies Act",
+          "risk": "INR 100 per day statutory additional fee"
+        }
+      ]
+    },
+    "director-kyc-appointment-resignation": {
+      "tier": 2,
+      "overview": "Director lifecycle compliance spans annual DIN credential verification (DIR-3 KYC / Web) and event-based board changes (DIR-2 consent, DIR-8 disqualification declaration, DIR-11, and DIR-12) filed on MCA V3 under the Companies Act, 2013.",
+      "points": [
+        {
+          "title": "Annual DIR-3 KYC vs Web",
+          "detail": "First-time filers or those updating mobile/email/address use e-Form DIR-3 KYC with professional certification; unchanged DINs use Web KYC."
+        },
+        {
+          "title": "Director Onboarding",
+          "detail": "Collecting DIR-2 consent, DIR-8 declaration, MBP-1 interest disclosure, and passing board/EGM resolutions."
+        },
+        {
+          "title": "Resignation Filings",
+          "detail": "Drafting resignation acceptance minutes and filing DIR-12 (plus optional DIR-11 for independent record protection)."
+        },
+        {
+          "title": "Deactivation Recovery",
+          "detail": "Reactivating deactivated DINs by paying the prescribed INR 5,000 statutory fee and completing KYC."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 30 September annually",
+          "action": "Submit DIR-3 KYC (e-Form or Web KYC) for every DIN holder",
+          "rule": "Rule 12A",
+          "risk": "DIN deactivated; INR 5,000 fee to reactivate"
+        },
+        {
+          "timeline": "Within 30 days of board/shareholder event",
+          "action": "File Form DIR-12 for director appointment or resignation",
+          "rule": "Sec 152 / 168",
+          "risk": "Per-day additional MCA fees"
+        },
+        {
+          "timeline": "Within 30 days of resignation",
+          "action": "Optional/individual notice by resigning director in Form DIR-11",
+          "rule": "Sec 168 proviso",
+          "risk": "Delayed public record update if company defaults"
+        }
+      ]
+    },
+    "corporate-income-tax-return-filing": {
+      "tier": 2,
+      "overview": "Domestic corporate entities file annual income tax returns in Form ITR-6 under Section 139(1) of the Income Tax Act, 1961. Empanelled Chartered Accountants prepare tax computations, evaluate Section 115BAA concessional rates, reconcile AIS/26AS, and validate MAT provisions.",
+      "points": [
+        {
+          "title": "Regime Evaluation",
+          "detail": "Comparing regular corporate rate + MAT against optional Section 115BAA (22% base; effective 25.17%) via Form 10-IC."
+        },
+        {
+          "title": "26AS, AIS & TIS Tie-Out",
+          "detail": "Matching TDS credits, bank interest, and high-value transactions before computing net tax payable."
+        },
+        {
+          "title": "Book-to-Tax Adjustments",
+          "detail": "Computing depreciation differences (Companies Act vs IT Act), Section 43B/40(a)(ia) disallowances, and carried-forward losses."
+        },
+        {
+          "title": "DSC Filing & E-Verification",
+          "detail": "Uploading ITR-6 JSON and verifying via Class 3 DSC to secure CPC processing."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "30 Sep (audit cases)",
+          "action": "Statutory Tax Audit Report filing (Form 3CA/3CB-3CD)",
+          "rule": "Sec 44AB",
+          "risk": "Penalty up to lower of 0.5% of turnover or INR 1.5 Lakh"
+        },
+        {
+          "timeline": "31 Oct (non-TP) / 30 Nov (TP)",
+          "action": "Corporate return filing in Form ITR-6",
+          "rule": "Sec 139(1)",
+          "risk": "Late fee (Sec 234F), interest (234A), loss carry-forward barred"
+        },
+        {
+          "timeline": "31 Dec (belated/revised)",
+          "action": "Standard window for belated or revised ITR (if missed)",
+          "rule": "Sec 139(4)/(5)",
+          "risk": "Only Updated Return (ITR-U) available thereafter with extra tax"
+        }
+      ]
+    },
+    "tds-registration-quarterly-returns": {
+      "tier": 2,
+      "overview": "Tax Deducted at Source (TDS) compliance spans TAN setup, monthly challan computation (ITNS 281), quarterly Form 24Q/26Q/27Q filings, TRACES certificate generation, and rectification of short-deduction or PAN mismatch defaults.",
+      "points": [
+        {
+          "title": "Section & Rate Mapping",
+          "detail": "Classifying vendor invoices (194C, 194J, 194I, 194H, 194Q) and checking lower-deduction certificates (Sec 197)."
+        },
+        {
+          "title": "Monthly Challan Tracking",
+          "detail": "Computing monthly deposit amounts ahead of the 7th to prevent 1.5% p.m. interest."
+        },
+        {
+          "title": "Quarterly FVU Validation",
+          "detail": "Validating deductee PANs, challan CINs, and return files via NSDL/Protean FVU utility before upload."
+        },
+        {
+          "title": "Form 16/16A & Corrections",
+          "detail": "Issuing TRACES certificates and coordinating C1-C5 correction statements if defaults arise."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Monthly 7th (30 Apr for March)",
+          "action": "Deposit deducted TDS via ITNS 281 challan",
+          "rule": "Sec 200 / Rule 30",
+          "risk": "1.5% per month interest and 30% expense disallowance"
+        },
+        {
+          "timeline": "31 Jul / 31 Oct / 31 Jan / 31 May",
+          "action": "File quarterly Form 24Q (salary) and Form 26Q (non-salary)",
+          "rule": "Rule 31A",
+          "risk": "INR 200/day late fee (Sec 234E) plus Sec 271H penalty"
+        },
+        {
+          "timeline": "15 days post-filing (15 Jun for 16)",
+          "action": "Download and issue Form 16 / Form 16A certificates via TRACES",
+          "rule": "Sec 203",
+          "risk": "INR 100/day delay penalty per certificate"
+        }
+      ]
+    },
+    "trademark-registration-filing": {
+      "tier": 2,
+      "overview": "Trademark filing under the Trade Marks Act, 1999 secures statutory priority over brand names, logos, and slogans across 45 Nice Classes. Filings are submitted electronically via Form TM-A by independent empanelled registered Trade Marks Agents.",
+      "points": [
+        {
+          "title": "Conflict Search & Class Strategy",
+          "detail": "Phonetic and visual search across IP India public records plus Nice Class goods/services drafting."
+        },
+        {
+          "title": "TM-48 & User Affidavit",
+          "detail": "Confirming 'proposed to be used' vs prior-use date backed by invoices and publicity proofs."
+        },
+        {
+          "title": "Challan Category Check",
+          "detail": "Confirming Individual/Startup/MSME (INR 4,500 e-filing) vs Body Corporate (INR 9,000 e-filing) government fee at actuals."
+        },
+        {
+          "title": "Status Lifecycle Tracking",
+          "detail": "Monitoring formality check, examination, Journal 4-month opposition window, and registration certificate."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "At filing (TM-A)",
+          "action": "Execute Form TM-48 POA and submit Form TM-A via registered IP Agent",
+          "rule": "Trade Marks Act 1999",
+          "risk": "Delayed priority date"
+        },
+        {
+          "timeline": "Within 30 days of Exam Report",
+          "action": "Respond to any Section 9/11 objection report issued by Examiner",
+          "rule": "Rule 33 TM Rules",
+          "risk": "Application marked Abandoned"
+        },
+        {
+          "timeline": "Every 10 years (Form TM-R)",
+          "action": "Renew registered trademark before expiry",
+          "rule": "Sec 25 TM Act",
+          "risk": "Removal from Register after grace period"
+        }
+      ]
+    },
+    "trademark-examination-reply-objection": {
+      "tier": 2,
+      "overview": "An Examination Report objection is a procedural query, not a final refusal. Independent registered Trade Marks Agents draft legal replies under Sections 9 and 11 of the Trade Marks Act, 1999 citing distinctiveness, prior commercial use, and visual/phonetic distinctions.",
+      "points": [
+        {
+          "title": "Report & Cited-Mark Audit",
+          "detail": "Comparing goods/services descriptions, trade channels, visual logos, and prior filing dates of cited marks."
+        },
+        {
+          "title": "Section 9/11 Legal Drafting",
+          "detail": "Preparing structured statutory arguments backed by relevant precedents and Registry guidelines."
+        },
+        {
+          "title": "Usage Evidence Annexures",
+          "detail": "Compiling invoices, advertisements, domain records, and turnover proof demonstrating acquired distinctiveness."
+        },
+        {
+          "title": "Hearing & Tier-3 Option",
+          "detail": "Tracking show-cause hearing listing; referring contested opposition/litigation to enrolled advocates (INR 0 referral fee)."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of dispatch",
+          "action": "Upload formal written Examination Reply on IP India portal",
+          "rule": "Rule 33 TM Rules",
+          "risk": "Application marked Abandoned"
+        },
+        {
+          "timeline": "Prior to Show Cause Hearing",
+          "action": "Prepare hearing submission or request adjournment (Form TM-M)",
+          "rule": "TM Rules 2017",
+          "risk": "Ex-parte refusal order"
+        },
+        {
+          "timeline": "4 months post-Journal",
+          "action": "Monitor third-party opposition window once accepted",
+          "rule": "Sec 21 TM Act",
+          "risk": "Separate TM-O counter-statement deadlines apply"
+        }
+      ]
+    },
+    "employment-agreements-ndas-noncompete": {
+      "tier": 3,
+      "overview": "Robust employment contracts, NDAs, and IP assignment agreements protect corporate intellectual property and define lawful termination terms under the Indian Contract Act, 1872 and applicable state labour laws. Post-employment non-compete clauses face strict enforceability limits under Section 27.",
+      "points": [
+        {
+          "title": "Section 27 Non-Compete Reality",
+          "detail": "Flagging that blanket post-employment non-compete restraints are generally void in India; relying on confidentiality, IP assignment, and tailored non-solicitation."
+        },
+        {
+          "title": "PIIA & Code Ownership",
+          "detail": "Explicitly assigning software source code, inventions, designs, and client deliverables to the entity."
+        },
+        {
+          "title": "Confidentiality & Garden Leave",
+          "detail": "Drafting clear definitions of proprietary data, return-of-property duties, and reasonable notice clauses."
+        },
+        {
+          "title": "DPDP Employee Notice",
+          "detail": "Incorporating lawful workplace data processing notices aligned with the DPDP Act, 2023."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to joining date",
+          "action": "Execute Employment Agreement, PIIA, and Confidentiality/NDA",
+          "rule": "Indian Contract Act",
+          "risk": "Ambiguous IP ownership over code/designs"
+        },
+        {
+          "timeline": "At statutory threshold",
+          "action": "Align gratuity, PF/ESIC, leave, and notice terms with state Shops Act",
+          "rule": "State S&E / Labour Laws",
+          "risk": "Labour inspection non-compliance"
+        },
+        {
+          "timeline": "At employee exit",
+          "action": "Sign Exit Affirmation, IP handover, and asset return acknowledgment",
+          "rule": "Contractual Covenant",
+          "risk": "Post-exit trade secret leakage"
+        }
+      ]
+    },
+    "dpdp-act-data-privacy-readiness": {
+      "tier": 3,
+      "overview": "DPDP Act, 2023 readiness maps digital personal data flows, consent architecture, vendor Data Processing Agreements (DPAs), security safeguards, and Data Principal rights workflows. Exact enforcement timelines depend on notified DPDP Rules issued by the Central Government.",
+      "points": [
+        {
+          "title": "Data Inventory & Mapping",
+          "detail": "Cataloguing collection touchpoints (forms, apps, HR, analytics), storage locations, processors, and retention periods."
+        },
+        {
+          "title": "Notices & Consent Flows",
+          "detail": "Drafting itemized purpose notices supporting English and Eighth Schedule languages where applicable."
+        },
+        {
+          "title": "Vendor DPA & Security Check",
+          "detail": "Updating sub-processor contracts and technical/organizational safeguard documentation (Section 8)."
+        },
+        {
+          "title": "Breach & Grievance Playbook",
+          "detail": "Defining grievance redressal officer workflows, DSAR SLA tracking, and SDF readiness checks."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Phased per DPDP Rules",
+          "action": "Publish plain-language Section 5 privacy notices and verifiable consent logs",
+          "rule": "DPDP Act 2023",
+          "risk": "Statutory penalty exposure (see Act Schedule)"
+        },
+        {
+          "timeline": "Ongoing operations",
+          "action": "Maintain Data Principal rights workflows (access, correction, erasure, grievance)",
+          "rule": "Sec 11-14 DPDP",
+          "risk": "Non-compliance complaints before DPBI"
+        },
+        {
+          "timeline": "Upon personal data breach",
+          "action": "Trigger breach notification escalation per notified DPDP Rules",
+          "rule": "Sec 8(6) DPDP",
+          "risk": "Penalties up to INR 250 Cr for safeguard failures"
+        }
+      ]
+    },
+    "one-person-company-registration": {
+      "tier": 2,
+      "overview": "An One Person Company (OPC) lets a solo founder operate with separate legal personality and limited liability under Section 2(62) and Section 3 of the Companies Act, 2013. A nominee is appointed in Form INC-3 to ensure continuity in the event of the member's incapacity or death.",
+      "points": [
+        {
+          "title": "Sole Member and Nominee Rules",
+          "detail": "Verification of Indian citizenship, residency status, and nominee written consent before SPICe+ submission."
+        },
+        {
+          "title": "SPICe+ Filing Sequence",
+          "detail": "Name reservation, DSC issuance, e-MOA/e-AOA drafting, and PAN/TAN allocation via MCA V3."
+        },
+        {
+          "title": "Reduced Board Burden",
+          "detail": "OPCs with one director benefit from simplified board meeting norms, while annual ROC filings remain mandatory."
+        },
+        {
+          "title": "Conversion Path",
+          "detail": "Voluntary conversion into a Private Limited Company or Public Company is permitted via Form INC-6 when raising external equity."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "First auditor appointment and statutory register setup",
+          "rule": "Sec 139(6)",
+          "risk": "Delayed annual audit and compliance gap"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Commencement of Business filing in Form INC-20A",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty and trading restriction"
+        },
+        {
+          "timeline": "Annually by 30 Sep / 30 Oct / 29 Nov",
+          "action": "DIR-3 KYC, Form AOC-4, and Form MGT-7A annual filings",
+          "rule": "Sec 92 / 137",
+          "risk": "Per-day MCA additional fees"
+        }
+      ]
+    },
+    "public-limited-company-incorporation": {
+      "tier": 2,
+      "overview": "Public Limited Company incorporation supports enterprises planning broad shareholding, public debt/equity issuance, or regulated sector scale under the Companies Act, 2013. Public entities carry stricter board governance, meeting, and disclosure obligations than private companies.",
+      "points": [
+        {
+          "title": "Promoter and Board Structuring",
+          "detail": "Mapping minimum seven subscribers, three directors, and initial authorized share capital slabs."
+        },
+        {
+          "title": "SPICe+ and Charter Drafting",
+          "detail": "Preparation of public-company e-MOA/e-AOA clauses including share transferability and quorum provisions."
+        },
+        {
+          "title": "Governance Setup",
+          "detail": "Tracking statutory registers, share certificates, committee triggers, and board meeting minutes post-COI."
+        },
+        {
+          "title": "Listing Readiness Distinction",
+          "detail": "Incorporation creates an unlisted public company; SEBI listing requires separate merchant banking and regulatory approvals."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "First board meeting and appointment of Statutory Auditor (ADT-1)",
+          "rule": "Sec 173 / 139",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Declaration of Commencement of Business (Form INC-20A)",
+          "rule": "Sec 10A",
+          "risk": "Penalty and bar on commencing operations or borrowing"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "Form AOC-4, Form MGT-7, and Secretarial/DIR-3 KYC compliance",
+          "rule": "Sec 92 / 137",
+          "risk": "Additional statutory fees per delayed day"
+        }
+      ]
+    },
+    "nidhi-company-registration": {
+      "tier": 2,
+      "overview": "A Nidhi Company is a public limited company notified under Section 406 of the Companies Act, 2013 to cultivate thrift and savings among its members. Amended Nidhi Rules enforce strict paid-up capital, NDH-4 declaration, and membership milestones before accepting deposits.",
+      "points": [
+        {
+          "title": "Amended Rule Compliance",
+          "detail": "Reviewing current minimum paid-up capital and NDH-4 Central Government declaration mandates before filing."
+        },
+        {
+          "title": "Restricted Object Clause",
+          "detail": "Drafting e-MOA restricted strictly to Nidhi member-only deposits and secured lending."
+        },
+        {
+          "title": "Deposit Guardrails",
+          "detail": "Ensuring no public advertisements or non-member lending occur prior to statutory approval."
+        },
+        {
+          "title": "Periodic NDH Filings",
+          "detail": "Calendar setup for NDH-1, NDH-3, AOC-4, and MGT-7 filings signed by empanelled professionals."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 120 days of COI",
+          "action": "Filing Form NDH-4 for Central Government Nidhi status declaration (as applicable under amended rules)",
+          "rule": "Nidhi Rules 2014",
+          "risk": "Bar on raising member deposits or opening branches"
+        },
+        {
+          "timeline": "Within 1 year of COI",
+          "action": "Reach minimum 200 members and prescribed Net Owned Funds ratio",
+          "rule": "Rule 5 Nidhi Rules",
+          "risk": "Mandatory NDH-2 extension application or regulatory action"
+        },
+        {
+          "timeline": "Half-yearly (NDH-3) & Annual (NDH-1)",
+          "action": "Statutory member, deposit, and loan ratio returns on MCA V3",
+          "rule": "Nidhi Rules 2014",
+          "risk": "Additional filing fees and deposit restrictions"
+        }
+      ]
+    },
+    "section-8-ngo-company": {
+      "tier": 2,
+      "overview": "Section 8 Companies are non-profit entities registered under the Companies Act, 2013 for charitable, educational, scientific, or social welfare objects. Coordination covers the Section 8 license (INC-12 integrated with SPICe+), restrictive charter drafting, and post-COI readiness.",
+      "points": [
+        {
+          "title": "Non-Profit Charter Drafting",
+          "detail": "Drafting INC-13 MOA and AOA clauses prohibiting dividends and member profit distribution."
+        },
+        {
+          "title": "License and Projections",
+          "detail": "Preparing three-year projected income/expenditure statements and INC-14/INC-15 declarations for ROC review."
+        },
+        {
+          "title": "Name Suffix Flexibility",
+          "detail": "Section 8 entities may omit 'Limited' or 'Private Limited' and use terms such as Foundation, Forum, or Council."
+        },
+        {
+          "title": "Tax Exemption Separation",
+          "detail": "Section 12AB, 80G, and FCRA approvals are separate filings coordinated after incorporation."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 / 180 days of COI",
+          "action": "First auditor appointment (ADT-1) and commencement declaration (INC-20A)",
+          "rule": "Companies Act 2013",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Post-COI (optional tax track)",
+          "action": "Income Tax Section 12AB and 80G provisional applications (Form 10A)",
+          "rule": "Income Tax Act",
+          "risk": "Loss of tax exemption or donor deduction benefits"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "AOC-4, MGT-7, DIR-3 KYC, and ITR-7 filing",
+          "rule": "Sec 92 / 137 / 139",
+          "risk": "MCA late fees and risk of Section 8 license revocation"
+        }
+      ]
+    },
+    "startup-india-dpiit-recognition": {
+      "tier": 1,
+      "overview": "DPIIT Startup India recognition certifies eligible Indian entities on the National Single Window System (NSWS) portal for IP fee rebates, self-certification labor/environment tracks, and public procurement relaxations. Note that tax exemptions (Section 80-IAC) require a separate IMB review.",
+      "points": [
+        {
+          "title": "Entity & Turnover Check",
+          "detail": "Verification that incorporation structure, age (< 10 years), and turnover (< INR 100 Cr) meet DPIIT notification criteria."
+        },
+        {
+          "title": "Innovation Brief Review",
+          "detail": "Structuring clear factual documentation describing the problem solved, innovation, and scalability model."
+        },
+        {
+          "title": "NSWS Portal Coordination",
+          "detail": "Submitting application, supporting pitch/website evidence, and COI/LLP deed on the DPIIT/NSWS portal."
+        },
+        {
+          "title": "Post-Recognition Separation",
+          "detail": "Guidance on optional IP rebate claims and separate Section 80-IAC eligibility documentation."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Before 10 years from COI",
+          "action": "Maintain eligibility criteria and updated NSWS/DPIIT profile",
+          "rule": "DPIIT Notification",
+          "risk": "Recognition expiry after 10-year or INR 100 Cr threshold"
+        },
+        {
+          "timeline": "Post-Recognition (optional)",
+          "action": "Separate Inter-Ministerial Board (IMB) application for Section 80-IAC tax holiday",
+          "rule": "Sec 80-IAC",
+          "risk": "Tax exemption not available merely from DPIIT certificate"
+        },
+        {
+          "timeline": "At IP Filing Stage",
+          "action": "Submit DPIIT certificate for fee rebate eligibility under Trade Marks / Patents Rules",
+          "rule": "TM / Patent Rules",
+          "risk": "Standard non-startup government challan rates apply"
+        }
+      ]
+    },
+    "foreign-subsidiary-setup-india": {
+      "tier": 2,
+      "overview": "Setting up an Indian subsidiary of a foreign company requires coordinated Companies Act, 2013 incorporation and FEMA, 1999 foreign direct investment reporting. Empanelled CA/CS professionals coordinate apostille verification, SPICe+ filing, valuation, and RBI FIRMS FC-GPR filings.",
+      "points": [
+        {
+          "title": "FDI Route & Sector Cap Review",
+          "detail": "Checking automatic vs government approval route and sectoral cap rules before committing capital."
+        },
+        {
+          "title": "Apostille & Consularization",
+          "detail": "Document checklist for foreign parent COI, board resolution, and director passports attested per MCA V3 rules."
+        },
+        {
+          "title": "SPICe+ and Bank Account",
+          "detail": "Incorporation filing, resident director appointment, and Authorized Dealer (AD) Category-I bank account opening."
+        },
+        {
+          "title": "FIRMS FC-GPR Reporting",
+          "detail": "Coordinating FIRC/KYC from the AD bank, CA/merchant banker valuation report, and FC-GPR filing within 30 days of allotment."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of share allotment",
+          "action": "RBI Single Master Form FC-GPR filing on FIRMS portal",
+          "rule": "FEMA 1999",
+          "risk": "Late Submission Fee (LSF) and compounding exposure"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Form INC-20A commencement filing post-inward remittance",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty and business restriction"
+        },
+        {
+          "timeline": "By 15 July annually",
+          "action": "RBI FLA (Foreign Liabilities and Assets) annual return",
+          "rule": "FEMA 1999",
+          "risk": "FEMA contravention and penalty proceedings"
+        }
+      ]
+    },
+    "gst-annual-return-gstr9": {
+      "tier": 2,
+      "overview": "Form GSTR-9 consolidates monthly or quarterly GST filings for an entire financial year under Section 44 of the CGST Act, 2017. Accurate reconciliation against financial statements prevents downstream scrutiny notices on outward supplies, ITC reversals, or HSN gaps.",
+      "points": [
+        {
+          "title": "Books vs Returns Tie-Out",
+          "detail": "Reconciling audited revenue, credit notes, advances, and exempt supplies against cumulative GSTR-1 and GSTR-3B."
+        },
+        {
+          "title": "ITC Table 6/7/8 Validation",
+          "detail": "Verifying availed, reversed (Rules 37/42/43), and lapsed Input Tax Credit against GSTR-2B."
+        },
+        {
+          "title": "Short-Paid Tax Settlement",
+          "detail": "Computing any additional liability identified during annual review for voluntary Form DRC-03 settlement."
+        },
+        {
+          "title": "HSN & RCM Summary",
+          "detail": "Validating mandatory HSN tables and reverse-charge disclosures before digital filing."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Annually by 31 December",
+          "action": "Filing Form GSTR-9 for the preceding financial year",
+          "rule": "Sec 44 CGST",
+          "risk": "Statutory late fee per day capped by turnover slab"
+        },
+        {
+          "timeline": "Prior to 30 Nov following FY",
+          "action": "Last standard window for prior-FY ITC claims/invoice amendments",
+          "rule": "Sec 16(4) / 37",
+          "risk": "Permanent lapse of unclaimed ITC"
+        },
+        {
+          "timeline": "Concurrent (if turnover > INR 5 Cr)",
+          "action": "Prepare Form GSTR-9C reconciliation statement",
+          "rule": "Rule 80 CGST",
+          "risk": "Scrutiny notices for unreconciled turnover or tax"
+        }
+      ]
+    },
+    "gst-notice-reply-assessment": {
+      "tier": 3,
+      "overview": "Structured response coordination for GST portal notices including ASMT-10 return scrutiny, DRC-01B/DRC-01C automated mismatches, and Section 73/74 show cause notices. Independent empanelled CAs and enrolled GST advocates prepare statutory replies and appear where representation is required.",
+      "points": [
+        {
+          "title": "Notice Classification",
+          "detail": "Identifying issuing officer jurisdiction, limitation period, section invoked (Sec 73/74/74A), and exact response deadline."
+        },
+        {
+          "title": "Reconciliation Pack",
+          "detail": "Preparing invoice-level schedules, GSTR-2B matches, bank payment proofs, and vendor confirmations."
+        },
+        {
+          "title": "Written Reply Drafting",
+          "detail": "Drafting factual rebuttals aligned with CGST provisions, circulars, and applicable rulings."
+        },
+        {
+          "title": "Tier-3 Escalation Path",
+          "detail": "Direct referral (INR 0 referral fee) to enrolled advocates where formal hearings or writ petitions arise."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "7 days (DRC-01B/01C / REG-17)",
+          "action": "Submit difference explanation or show-cause suspension reply",
+          "rule": "CGST Rules",
+          "risk": "Return filing block or GSTIN cancellation"
+        },
+        {
+          "timeline": "30 days (typical ASMT-10 / DRC-01)",
+          "action": "File written factual and legal response with supporting reconciliations",
+          "rule": "Sec 61 / 73 / 74",
+          "risk": "Ex-parte demand order confirming tax, interest, and penalty"
+        },
+        {
+          "timeline": "Within 3 months of Order",
+          "action": "Evaluate appeal filing window before Appellate Authority (APL-01)",
+          "rule": "Sec 107 CGST",
+          "risk": "Order becomes final and enforceable"
+        }
+      ]
+    },
+    "e-invoicing-setup-compliance": {
+      "tier": 2,
+      "overview": "E-invoicing under Rule 48(4) requires eligible B2B taxpayers to report invoice data electronically to the Invoice Registration Portal (IRP) for cryptographic IRN generation and QR code authentication before issuing invoices. Auto-population flows directly into GSTR-1.",
+      "points": [
+        {
+          "title": "Applicability Audit",
+          "detail": "Checking PAN-level aggregate turnover across all GSTINs since 2017-18 to verify Rule 48(4) obligation."
+        },
+        {
+          "title": "IRP Portal Onboarding",
+          "detail": "Enabling API credentials/GSP link or offline JSON bulk upload configuration for accounting tools."
+        },
+        {
+          "title": "Schema & HSN Validation",
+          "detail": "Testing mandatory fields (buyer GSTIN, HSN length, tax breakdown, export port codes) to prevent rejections."
+        },
+        {
+          "title": "GSTR-1 Sync Verification",
+          "detail": "Ensuring auto-populated IRP invoices reconcile with B2C/unreported entries before return filing."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Before issuing B2B invoice",
+          "action": "Report invoice JSON to IRP to obtain IRN and signed QR code",
+          "rule": "Rule 48(4) CGST",
+          "risk": "Invoice treated as invalid; buyer ITC disallowed"
+        },
+        {
+          "timeline": "Within 24 hours of IRN",
+          "action": "Window for cancelling an IRN on IRP (amendment requires credit note)",
+          "rule": "IRP Advisory",
+          "risk": "Must issue formal credit note after 24 hours"
+        },
+        {
+          "timeline": "Within 30 days (notified slab)",
+          "action": "IRP reporting window limit where applicable by turnover notification",
+          "rule": "GSTN Notification",
+          "risk": "IRP rejects late backdated B2B invoices"
+        }
+      ]
+    },
+    "director-din-allotment": {
+      "tier": 2,
+      "overview": "Form DIR-3 obtains a unique 8-digit Director Identification Number from MCA V3 for individuals joining the board of an existing company. New companies instead allot DINs directly within SPICe+ (up to three new DINs) or FiLLiP (up to two DPINs).",
+      "points": [
+        {
+          "title": "Existing DIN Duplicate Check",
+          "detail": "Verifying the applicant holds no prior DIN (duplicate DIN allotment attracts strict penalties under Section 155)."
+        },
+        {
+          "title": "KYC & Board Resolution",
+          "detail": "Compiling PAN/Passport, address proof, photograph, and certified board resolution proposing the individual."
+        },
+        {
+          "title": "Professional Certification",
+          "detail": "Verification and digital signing of DIR-3 by an empanelled CS/CA/CMA in practice."
+        },
+        {
+          "title": "DIR-12 Follow-Through",
+          "detail": "Following DIN approval with Form DIR-12 onboarding within 30 days of board resolution."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to appointment",
+          "action": "Obtain approved DIN before executing Form DIR-12 appointment",
+          "rule": "Sec 152(3)",
+          "risk": "Appointment cannot legally take effect without DIN"
+        },
+        {
+          "timeline": "Within 30 days of change",
+          "action": "Report permanent address/name updates via Form DIR-6",
+          "rule": "Rule 12",
+          "risk": "Mismatch between DIN and company KYC records"
+        },
+        {
+          "timeline": "Annually by 30 September",
+          "action": "Complete annual DIR-3 KYC verification",
+          "rule": "Rule 12A",
+          "risk": "DIN deactivation and INR 5,000 fee"
+        }
+      ]
+    },
+    "company-name-change": {
+      "tier": 2,
+      "overview": "Changing a company's legal name requires RUN reservation, shareholder Special Resolution (Form MGT-14), and ROC approval (Form INC-24) under Section 13(2) of the Companies Act, 2013. Once approved, a fresh Certificate of Incorporation is issued.",
+      "points": [
+        {
+          "title": "Name & Trademark Screening",
+          "detail": "Checking MCA V3 directory and IP India records before reserving the new name in RUN."
+        },
+        {
+          "title": "Board & EGM Resolutions",
+          "detail": "Drafting EGM notice, explanatory statement, amended MOA/AOA, and shareholder Special Resolution."
+        },
+        {
+          "title": "MGT-14 & INC-24 Filings",
+          "detail": "Submitting altered charter documents and statutory declarations for ROC verification."
+        },
+        {
+          "title": "Dual-Name Transition Rule",
+          "detail": "Displaying both the new and former name on letterheads/boards/invoices for 2 years where required under Section 12."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 20 days of RUN approval",
+          "action": "Hold EGM and pass Special Resolution before reserved name expires",
+          "rule": "Companies Rules",
+          "risk": "Reserved name lapses and RUN must be refiled"
+        },
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form MGT-14 and Form INC-24 for Central Government/ROC approval",
+          "rule": "Sec 13 / 117",
+          "risk": "Additional late filing fees"
+        },
+        {
+          "timeline": "Post Fresh COI",
+          "action": "Update PAN, TAN, GST, banks, invoices, stationery, and IP records",
+          "rule": "Sec 12",
+          "risk": "Name display penalties under Section 12(8)"
+        }
+      ]
+    },
+    "registered-office-change": {
+      "tier": 2,
+      "overview": "Shifting a company's registered office follows three procedural tracks under Section 12 and Section 13(4) depending on jurisdiction: same city (Board Resolution + INC-22), same state across ROCs (Special Resolution + RD approval if applicable), or inter-state (Regional Director order via Form INC-23).",
+      "points": [
+        {
+          "title": "Track Identification",
+          "detail": "Confirming whether the move stays inside local limits, switches ROC jurisdiction, or crosses state lines."
+        },
+        {
+          "title": "Documentation & Geo-Proof",
+          "detail": "Verifying recent utility bill, owner NOC, lease deed, and required office exterior/interior photographs."
+        },
+        {
+          "title": "Inter-State RD Process",
+          "detail": "Newspaper notice (INC-26), creditor notices, list verification, and Regional Director petition (INC-23) where shifting states."
+        },
+        {
+          "title": "Cross-Portal Sync",
+          "detail": "Coordinating subsequent GST REG-14, PT, Shop & Establishment, and bank address updates."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of shift",
+          "action": "File Form INC-22 with office proofs and geo-tagged premises photo where required",
+          "rule": "Sec 12(4)",
+          "risk": "Penalty per day on company and officers"
+        },
+        {
+          "timeline": "Within 30 days of Special Resolution",
+          "action": "File Form MGT-14 (outside city/state shifts)",
+          "rule": "Sec 117",
+          "risk": "Additional MCA late fees"
+        },
+        {
+          "timeline": "Post-ROC update",
+          "action": "Update GST Principal Place of Business (REG-14 within 15 days), banks, and stationery",
+          "rule": "CGST Rule 19",
+          "risk": "GST field verification adverse report"
+        }
+      ]
+    },
+    "share-transfer-transmission": {
+      "tier": 2,
+      "overview": "Recording share transfers (voluntary) or transmissions (by operation of law) ensures the Register of Members accurately reflects corporate ownership under Section 56 of the Companies Act, 2013. Stamp duty under the Indian Stamp Act applies on share transfer instruments.",
+      "points": [
+        {
+          "title": "AOA & Stamp Duty Review",
+          "detail": "Checking transfer restrictions and calculating statutory stamp duty (0.015% rate on demat/transfer value as notified)."
+        },
+        {
+          "title": "Form SH-4 & Valuation",
+          "detail": "Preparing Share Transfer Deed (SH-4) and checking fair-market valuation rules under Income Tax/FEMA where applicable."
+        },
+        {
+          "title": "Board Resolution & Register",
+          "detail": "Recording transfer approval, updating Register of Members (MGT-1), and endorsing share certificates."
+        },
+        {
+          "title": "Dematerialization Note",
+          "detail": "Verifying whether Rule 9B mandatory demat requirements apply to private company transfers (excluding small companies as notified)."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 60 days of SH-4 execution",
+          "action": "Deliver stamped SH-4 and share certificate to the company",
+          "rule": "Sec 56(1)",
+          "risk": "Stale transfer deed requires extension/fresh execution"
+        },
+        {
+          "timeline": "Within 1 month of receipt",
+          "action": "Company approves transfer and endorses share certificate/demat entry",
+          "rule": "Sec 56(4)",
+          "risk": "Statutory penalty on company and officers"
+        },
+        {
+          "timeline": "Within 60 days (if NR involved)",
+          "action": "RBI FIRMS Form FC-TRS reporting for resident/non-resident transfers",
+          "rule": "FEMA 1999",
+          "risk": "Late Submission Fee and compounding"
+        }
+      ]
+    },
+    "tax-audit-report-3cd": {
+      "tier": 2,
+      "overview": "Statutory Tax Audit under Section 44AB requires an independent Chartered Accountant to verify books of account and report prescribed particulars across the 44 clauses of Form 3CD (paired with Form 3CA for statutory-audit entities or 3CB for others). CraftEgon coordinates schedules and connects clients directly with empanelled practicing CAs.",
+      "points": [
+        {
+          "title": "Threshold & Cash Test",
+          "detail": "Checking turnover and the 5% cash receipt/payment condition to confirm whether audit is triggered."
+        },
+        {
+          "title": "44-Clause Schedule Pack",
+          "detail": "Compiling TDS reconciliations, Sec 43B(h) MSME payables, related-party payments (40A(2)(b)), loans (269SS/269T), and GST tie-outs."
+        },
+        {
+          "title": "Independent CA Attestation",
+          "detail": "Audit examination, report issuance, UDIN generation, and client digital acceptance on the portal."
+        },
+        {
+          "title": "ITR Synchronization",
+          "detail": "Ensuring disclosures in Form 3CD align strictly with the subsequent income tax return."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 30 September",
+          "action": "Furnish Form 3CA/3CB and Form 3CD on Income Tax portal (accept by taxpayer)",
+          "rule": "Sec 44AB",
+          "risk": "Penalty under Sec 271B (0.5% of turnover or INR 1.5 Lakh, whichever is lower)"
+        },
+        {
+          "timeline": "By 31 October",
+          "action": "File corresponding ITR-6 / ITR-3 / ITR-5 following tax audit",
+          "rule": "Sec 139(1)",
+          "risk": "Late fees, interest, and loss carry-forward bar"
+        },
+        {
+          "timeline": "30 Nov (TP cases)",
+          "action": "Extended audit/ITR schedule where Section 92E Transfer Pricing applies",
+          "rule": "Sec 92E",
+          "risk": "Transfer pricing penalties"
+        }
+      ]
+    },
+    "advance-tax-planning-computation": {
+      "tier": 2,
+      "overview": "Structured quarterly advance tax computation helps companies and founders project taxable income, subtract TDS/TCS credits, and remit accurate cumulative installments under Section 211 of the Income Tax Act, 1961 to minimize Section 234B and 234C interest.",
+      "points": [
+        {
+          "title": "YTD P&L Projection",
+          "detail": "Annualizing current-quarter revenue, expenses, depreciation, and one-off capital gains."
+        },
+        {
+          "title": "TDS/TCS Credit Netting",
+          "detail": "Subtracting verified Form 26AS/AIS withholdings before computing net installment cash flow."
+        },
+        {
+          "title": "Regime & Deductions Review",
+          "detail": "Factoring applicable Section 115BAA, 80JJAA, or depreciation provisions accurately."
+        },
+        {
+          "title": "Challan Tracking",
+          "detail": "Generating Minor Head 100 ITNS 280 challans and logging receipts for ITR-6."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 15 June (Q1)",
+          "action": "Pay at least 15% of estimated annual tax liability",
+          "rule": "Sec 211",
+          "risk": "Sec 234C deferment interest (1% p.m. for 3 months)"
+        },
+        {
+          "timeline": "By 15 Sep (Q2) / 15 Dec (Q3)",
+          "action": "Cumulative 45% (Q2) and 75% (Q3) installment payments",
+          "rule": "Sec 211",
+          "risk": "Sec 234C quarterly interest"
+        },
+        {
+          "timeline": "By 15 March (Q4)",
+          "action": "Cumulative 100% of estimated tax liability",
+          "rule": "Sec 211",
+          "risk": "Sec 234C and Sec 234B (if < 90% paid by 31 Mar)"
+        }
+      ]
+    },
+    "tax-notice-reply-scrutiny": {
+      "tier": 3,
+      "overview": "Coordinated responses for Income Tax e-Proceeding notices ranging from routine CPC mismatches (Sec 143(1), 139(9)) to faceless scrutiny (142(1), 143(2)) and reassessment (148A). Complex appellate litigation is referred solely to independent enrolled advocates (Tier 3, INR 0 referral fee).",
+      "points": [
+        {
+          "title": "DIN & Limitation Verification",
+          "detail": "Confirming Document Identification Number (DIN) authenticity and statutory time limits on the notice."
+        },
+        {
+          "title": "Issue-by-Issue Rebuttal",
+          "detail": "Mapping portal queries to bank statements, ledger extracts, invoices, confirmations, and TDS schedules."
+        },
+        {
+          "title": "Faceless Submission Pack",
+          "detail": "Structuring clean PDF annexures within e-Proceedings portal size rules."
+        },
+        {
+          "title": "Tier-3 Appeal Escalation",
+          "detail": "Direct referral to enrolled tax counsel where Form 35 CIT(A), ITAT, or writ remedies arise."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "15 days (Sec 139(9) defective)",
+          "action": "File corrected return or explanation on e-filing portal",
+          "rule": "Sec 139(9)",
+          "risk": "Return treated as invalid / never filed"
+        },
+        {
+          "timeline": "As stated on notice (often 15-30 days)",
+          "action": "Submit faceless written response with documentary evidence",
+          "rule": "Sec 142(1) / 148A",
+          "risk": "Best-judgment ex-parte order under Sec 144 and penalties"
+        },
+        {
+          "timeline": "30 days from Order",
+          "action": "File appeal before CIT(A) / NFAC in Form 35 if contesting demand",
+          "rule": "Sec 246A / 249",
+          "risk": "Demand becomes enforceable"
+        }
+      ]
+    },
+    "trademark-renewal": {
+      "tier": 2,
+      "overview": "Trademark registrations remain valid for 10 years from application date and must be renewed every 10 years under Section 25 of the Trade Marks Act, 1999 using Form TM-R. Timely renewal preserves uninterrupted priority and enforcement rights.",
+      "points": [
+        {
+          "title": "Status & Proprietor Audit",
+          "detail": "Checking live Register validity, pending rectifications, and current ownership/address consistency."
+        },
+        {
+          "title": "Single/Multi-Class TM-R",
+          "detail": "Calculating exact IP India per-class government renewal challans (standard vs surcharge/restoration)."
+        },
+        {
+          "title": "Electronic Filing & Receipt",
+          "detail": "Filing Form TM-R through registered Trade Marks Agent and securing renewal acknowledgment."
+        },
+        {
+          "title": "Next-Decade Docket",
+          "detail": "Updating internal compliance calendar with next 10-year renewal window."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Up to 1 year prior to expiry",
+          "action": "File renewal application in Form TM-R at standard statutory fee",
+          "rule": "Sec 25(3)",
+          "risk": "Late surcharge applies post-expiry"
+        },
+        {
+          "timeline": "Within 6 months post-expiry",
+          "action": "Late renewal with prescribed statutory surcharge",
+          "rule": "Sec 25(3) proviso",
+          "risk": "Mark liable to removal from Register"
+        },
+        {
+          "timeline": "6 to 12 months post-expiry",
+          "action": "Apply for restoration + renewal before permanent removal",
+          "rule": "Sec 25(4)",
+          "risk": "Loss of exclusive statutory rights and priority"
+        }
+      ]
+    },
+    "copyright-registration": {
+      "tier": 2,
+      "overview": "Copyright exists automatically upon creation in India, while formal registration with the Copyright Office under the Copyright Act, 1957 (Form XIV) creates prima facie evidentiary proof useful for licensing, platform takedowns, and infringement enforcement.",
+      "points": [
+        {
+          "title": "Work Category Classification",
+          "detail": "Selecting correct statutory category (Literary/Software, Artistic, Musical, Sound Recording, Cinematograph)."
+        },
+        {
+          "title": "Ownership & NOC Chain",
+          "detail": "Collecting employer/contractor assignment deeds or author NOCs so rights vest cleanly in the entity."
+        },
+        {
+          "title": "Artistic TM-C Check",
+          "detail": "Coordinating Trade Marks Registry NOC (Form TM-C) when registering commercial product logos/labels as artistic works."
+        },
+        {
+          "title": "Source Code / Sample Prep",
+          "detail": "Preparing prescribed excerpts (e.g., first and last 10 pages for software) and filing Form XIV."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "30 days post-filing",
+          "action": "Mandatory waiting period for third-party objections before examination",
+          "rule": "Copyright Rules 2013",
+          "risk": "Procedural delay if notice of dispatch incomplete"
+        },
+        {
+          "timeline": "Upon Discrepancy Letter",
+          "action": "Respond promptly to Registrar scrutiny queries",
+          "rule": "Copyright Rules 2013",
+          "risk": "Application treated as abandoned/rejected"
+        },
+        {
+          "timeline": "Post-Registration",
+          "action": "Retain ROC/Certificate copy (valid life + 60 years for most works; 60 years corporate/films)",
+          "rule": "Copyright Act 1957",
+          "risk": "Evidentiary record maintenance"
+        }
+      ]
+    },
+    "llp-to-company-conversion": {
+      "tier": 2,
+      "overview": "Converting an LLP into a Private Limited Company under Section 366 of the Companies Act, 2013 allows growing businesses to issue equity shares, create ESOP pools, and raise venture funding while transitioning existing assets and liabilities.",
+      "points": [
+        {
+          "title": "LLP Compliance Check",
+          "detail": "Confirming Form 8, Form 11, and tax filings are current before initiating conversion."
+        },
+        {
+          "title": "URC-2 Public Notice",
+          "detail": "Publishing statutory conversion notices in English and regional newspapers and observing the 21-day objection period."
+        },
+        {
+          "title": "URC-1 and SPICe+ Filing",
+          "detail": "Submitting partner consents, statement of assets/liabilities, creditor NOCs, and e-MOA/e-AOA via MCA V3."
+        },
+        {
+          "title": "Capital Gains & Tax Check",
+          "detail": "Tax neutrality conditions under Section 47(xiii)/(xiiib) should be reviewed by a CA prior to execution."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "21 days prior to filing",
+          "action": "Newspaper advertisement in English and vernacular press (Form URC-2)",
+          "rule": "URC Rules 2014",
+          "risk": "Rejection or resubmission of URC-1 application"
+        },
+        {
+          "timeline": "Within 15 days of COI",
+          "action": "Intimation of dissolution/conversion to ROC for prior LLP record",
+          "rule": "Companies Act 2013",
+          "risk": "Dual active compliance obligations"
+        },
+        {
+          "timeline": "Post-COI",
+          "action": "Update GST, PAN/TAN, bank accounts, contracts, and IP ownership",
+          "rule": "Statutory Sync",
+          "risk": "Tax credit and contract continuity issues"
+        }
+      ]
+    },
+    "company-to-llp-conversion": {
+      "tier": 2,
+      "overview": "Conversion from a Private Limited Company to an LLP follows the Third Schedule to the LLP Act, 2008 via Form FiLLiP and Form 18. Businesses evaluate this path to simplify statutory compliance when external equity fundraising is no longer planned.",
+      "points": [
+        {
+          "title": "Charge and Filing Clearance",
+          "detail": "Checking MCA index of charges, pending ROC returns, and creditor consents prior to conversion."
+        },
+        {
+          "title": "Section 47(xiiib) Tax Review",
+          "detail": "CA review of prior 3-year turnover (INR 60L limit) and asset thresholds (INR 5 Cr) to assess capital gains impact."
+        },
+        {
+          "title": "Form 18 and FiLLiP Filing",
+          "detail": "Submitting shareholder consents, latest statement of assets/liabilities certified by auditor, and IT return acknowledgments."
+        },
+        {
+          "title": "Post-Conversion Transition",
+          "detail": "Executing the LLP Agreement (Form 3), filing Form 14, and updating tax/banking records."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 15 days of COI",
+          "action": "Intimation of conversion to the Registrar of Companies in Form 14",
+          "rule": "Third Schedule LLP Act",
+          "risk": "Delay in updating company master status"
+        },
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Filing executed LLP Agreement in Form 3",
+          "rule": "Sec 23 LLP Act",
+          "risk": "Per-day additional MCA filing fees"
+        },
+        {
+          "timeline": "Annual cycle",
+          "action": "LLP Form 11 (30 May), Form 8 (30 Oct), and ITR-5",
+          "rule": "LLP Act 2008",
+          "risk": "Statutory late fees"
+        }
+      ]
+    },
+    "proprietorship-to-company": {
+      "tier": 2,
+      "overview": "Transitioning a sole proprietorship into a Private Limited Company gives promoters limited liability, brand continuity, and equity fundraising capability. The process pairs new SPICe+ incorporation with a structured business takeover agreement and indirect tax transition.",
+      "points": [
+        {
+          "title": "Entity Incorporation",
+          "detail": "Name approval and SPICe+ incorporation including appropriate takeover clauses in the main object/charter."
+        },
+        {
+          "title": "Takeover / Succession Deed",
+          "detail": "Documenting valuation of net assets, transfer of goodwill/contracts, and issuance of shares as consideration."
+        },
+        {
+          "title": "GST ITC-02 Transfer",
+          "detail": "Coordinating transfer of unutilized Input Tax Credit on going-concern basis under Section 18(3) of the CGST Act."
+        },
+        {
+          "title": "Tax Exemption Check",
+          "detail": "Reviewing Section 47(xiv) holding period (5 years, >= 50% shareholding) to assess capital gains impact."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Board approval of takeover agreement and auditor appointment (ADT-1)",
+          "rule": "Companies Act 2013",
+          "risk": "Misaligned asset ownership and tax cutoff"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Form INC-20A commencement filing",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty"
+        },
+        {
+          "timeline": "Post-Takeover",
+          "action": "Close or surrender redundant proprietorship GSTIN after ITC-02 transfer",
+          "rule": "CGST Rules",
+          "risk": "Duplicate return obligations"
+        }
+      ]
+    },
+    "branch-office-liaison-office": {
+      "tier": 2,
+      "overview": "Foreign corporations can establish a presence in India without forming a separate subsidiary through a Liaison Office (representation/market study), Branch Office (specified commercial activities), or Project Office via RBI AD Category-I Bank submission (Form FNC) and MCA FC-1 registration.",
+      "points": [
+        {
+          "title": "Structure Fit Assessment",
+          "detail": "Comparing Liaison Office (non-revenue), Branch Office (limited commercial), Project Office, and Wholly Owned Subsidiary."
+        },
+        {
+          "title": "Form FNC via AD Bank",
+          "detail": "Preparing parent financials, apostilled charter records, and activity scope for AD Category-I bank / RBI review."
+        },
+        {
+          "title": "MCA Form FC-1 Setup",
+          "detail": "Registering foreign company place of business in India with authorized representative and Indian office address."
+        },
+        {
+          "title": "Annual AAC & Tax Returns",
+          "detail": "Coordinating Annual Activity Certificate (AAC), PAN/TAN, TDS, and FC-3/FC-4 compliance."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of establishment",
+          "action": "MCA Form FC-1 filing for foreign company place of business",
+          "rule": "Sec 380 Companies Act",
+          "risk": "Daily penalties on foreign company and officers"
+        },
+        {
+          "timeline": "Within 5 working days of setup",
+          "action": "Report registered office and setup details to local Police/DGP as required",
+          "rule": "RBI Master Direction",
+          "risk": "Regulatory non-compliance"
+        },
+        {
+          "timeline": "Annually by 30 Sep / 30 days of FY close",
+          "action": "Annual Activity Certificate (AAC) via AD Bank and MCA Form FC-3/FC-4",
+          "rule": "FEMA / Companies Act",
+          "risk": "RBI approval withdrawal or compounding"
+        }
+      ]
+    },
+    "producer-company-registration": {
+      "tier": 2,
+      "overview": "A Producer Company (commonly Farmer Producer Company / FPO) operates under Chapter XXIA of the Companies Act, 2013, combining cooperative mutual-benefit ownership with corporate governance standards. Only verified primary producers or producer institutions may hold equity.",
+      "points": [
+        {
+          "title": "Producer Verification",
+          "detail": "Collecting revenue records, patta, or agricultural/artisan certificates verifying each promoter is a primary producer."
+        },
+        {
+          "title": "Name Suffix Requirement",
+          "detail": "Proposed name must include the suffix 'Producer Company Limited'."
+        },
+        {
+          "title": "Governance and Shareholding",
+          "detail": "Drafting e-MOA/e-AOA incorporating one-member-one-vote principles and patronage bonus provisions."
+        },
+        {
+          "title": "Post-COI Readiness",
+          "detail": "Coordinating INC-20A, Chief Executive appointment, statutory audit readiness, and bank setup."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 90 days of COI",
+          "action": "First General Meeting of members to adopt articles/plans",
+          "rule": "Sec 378ZA",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Commencement of Business filing in Form INC-20A",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "Appointment of Chief Executive, statutory audit, AOC-4, and MGT-7",
+          "rule": "Chapter XXIA",
+          "risk": "Late fees and grant eligibility issues"
+        }
+      ]
+    },
+    "gst-refund-export-inverted-duty": {
+      "tier": 2,
+      "overview": "Form GST RFD-01 refund claims allow exporters and inverted-duty businesses to recover accumulated Input Tax Credit or excess cash ledger balances under Section 54 of the CGST Act, 2017. Claims undergo electronic scrutiny and officer verification of FIRCs/BRCs and GSTR-2B credits.",
+      "points": [
+        {
+          "title": "Refund Formula Calculation",
+          "detail": "Computing maximum eligible claim using Net ITC, adjusted total turnover, and Rule 89(4)/89(5) formulas."
+        },
+        {
+          "title": "Export Proof Alignment",
+          "detail": "Matching shipping bills/ICEGATE records (goods) or FIRC/BRC realization proofs (services) with GSTR-1."
+        },
+        {
+          "title": "RFD-01 & Annexures",
+          "detail": "Uploading Statement 3/3A/1A, GSTR-2B eligible invoice annexures, and declarations."
+        },
+        {
+          "title": "Deficiency Memo Tracking",
+          "detail": "Addressing RFD-03 deficiency memos or RFD-08 show-cause notices with officer reconciliations."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 2 years of relevant date",
+          "action": "Filing Form GST RFD-01 application",
+          "rule": "Sec 54(1) CGST",
+          "risk": "Claim becomes time-barred"
+        },
+        {
+          "timeline": "Annually before 1 Apr",
+          "action": "Renew Letter of Undertaking (LUT Form RFD-11) for zero-rated exports",
+          "rule": "Rule 96A CGST",
+          "risk": "Exports must pay IGST instead of exporting under LUT"
+        },
+        {
+          "timeline": "Within 15 days of RFD-03",
+          "action": "Respond to deficiency memo by refiling corrected claim",
+          "rule": "CGST Rule 90",
+          "risk": "Refund processing remains halted"
+        }
+      ]
+    },
+    "gst-audit-form-gstr9c": {
+      "tier": 2,
+      "overview": "Form GSTR-9C is a mandatory annual reconciliation statement for taxpayers exceeding INR 5 Crore turnover, mapping audited financial statement figures to cumulative GSTIN annual returns (GSTR-9). Accurate reason coding for every variance lowers downstream departmental audit queries.",
+      "points": [
+        {
+          "title": "Turnover Bridge (Tables 5-8)",
+          "detail": "Reconciling unbilled revenue, advances, credit notes, deemed supplies, and multi-state transfers."
+        },
+        {
+          "title": "Rate-Wise Tax Mapping",
+          "detail": "Verifying tax payable per audited books against tax actually paid across 5%, 12%, 18%, and 28% slabs."
+        },
+        {
+          "title": "ITC Reconciliation (Tables 12-16)",
+          "detail": "Bridging expense-ledger GST credits with GSTR-9 availed ITC and documenting reversals."
+        },
+        {
+          "title": "DRC-03 Working Papers",
+          "detail": "Preparing defensible variance schedules for any voluntary tax payment or future departmental audit."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Annually by 31 December",
+          "action": "Filing Form GSTR-9C alongside Form GSTR-9",
+          "rule": "Sec 44 / Rule 80",
+          "risk": "Late fee and audit scrutiny risk"
+        },
+        {
+          "timeline": "Prior to filing GSTR-9C",
+          "action": "Complete statutory financial statement audit for the entity",
+          "rule": "Companies Act / IT Act",
+          "risk": "Unreconciled provisional figures"
+        },
+        {
+          "timeline": "Concurrent",
+          "action": "Discharge any confirmed differential liability via Form DRC-03",
+          "rule": "CGST Rules",
+          "risk": "Accruing interest under Section 50"
+        }
+      ]
+    },
+    "input-tax-credit-reconciliation": {
+      "tier": 2,
+      "overview": "Input Tax Credit reconciliation aligns purchase registers with portal-generated Form GSTR-2B to maximize lawful credits while eliminating excess claims barred under Section 16(2)(aa) and Section 17(5). Structured tracking also identifies non-compliant vendors before payment release.",
+      "points": [
+        {
+          "title": "Invoice-Level Matching",
+          "detail": "Comparing GSTIN, invoice number, date, taxable value, and tax split across ERP and GSTR-2B."
+        },
+        {
+          "title": "Blocked Credit Filtering",
+          "detail": "Flagging Section 17(5) ineligible credits (motor vehicles, personal consumption, specified works contracts)."
+        },
+        {
+          "title": "180-Day Payment Check",
+          "detail": "Tracking Rule 37 vendor payment ageing to reverse and later reclaim ITC accurately."
+        },
+        {
+          "title": "Vendor Follow-Up Matrix",
+          "detail": "Categorizing unmatched invoices, amount differences, and wrong-POS errors for supplier rectification."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "14th of following month",
+          "action": "Auto-drafted Form GSTR-2B generated on GST portal",
+          "rule": "Rule 60 CGST",
+          "risk": "Delayed review risks over-claiming ITC"
+        },
+        {
+          "timeline": "Monthly 20th",
+          "action": "Align GSTR-3B Table 4 claim strictly with reconciled GSTR-2B",
+          "rule": "Rule 36(4)",
+          "risk": "Automated DRC-01C intimation and interest"
+        },
+        {
+          "timeline": "30 Nov post-FY",
+          "action": "Cutoff for missing prior-FY invoice ITC claims",
+          "rule": "Sec 16(4)",
+          "risk": "Permanent loss of eligible credit"
+        }
+      ]
+    },
+    "gst-litigation-appeal": {
+      "tier": 3,
+      "overview": "First-stage GST appeals (Form GST APL-01) and higher tribunal/writ challenges contest disputed tax demands, ITC denials, or penalties passed by adjudicating officers. CraftEgon coordinates documentation packets and refers formal representation solely to independent enrolled advocates (INR 0 referral fee).",
+      "points": [
+        {
+          "title": "Order & Limitation Audit",
+          "detail": "Verifying exact date of order communication, appeal deadline, and mandatory pre-deposit calculation."
+        },
+        {
+          "title": "Grounds of Appeal Compilation",
+          "detail": "Organizing show-cause notices, original replies, reconciliations, and supporting case law indexes."
+        },
+        {
+          "title": "Enrolled Advocate Referral",
+          "detail": "Formal legal representation and appearances handled directly between client and independent counsel (Tier 3)."
+        },
+        {
+          "title": "Recovery Stay Coordination",
+          "detail": "Tracking automatic recovery stay triggered upon compliant pre-deposit and APL-01 admission."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 3 months (+1 month condonable)",
+          "action": "File first appeal in Form GST APL-01 before Appellate Authority",
+          "rule": "Sec 107 CGST",
+          "risk": "Right of appeal permanently barred beyond condonation window"
+        },
+        {
+          "timeline": "At appeal filing",
+          "action": "Mandatory pre-deposit (10% of disputed tax subject to statutory cap)",
+          "rule": "Sec 107(6)",
+          "risk": "Appeal not admitted; recovery proceedings continue"
+        },
+        {
+          "timeline": "Post-order (tribunal/court)",
+          "action": "Evaluate GSTAT or High Court writ timeline with enrolled counsel",
+          "rule": "Sec 112 CGST",
+          "risk": "Finality of confirmed demand"
+        }
+      ]
+    },
+    "board-resolution-drafting": {
+      "tier": 2,
+      "overview": "Structured drafting of Board and Shareholder resolutions protects directors and satisfies bank, investor, and ROC scrutiny under Sections 118 and 173 of the Companies Act, 2013. Drafts follow ICSI Secretarial Standards (SS-1 and SS-2).",
+      "points": [
+        {
+          "title": "Authority Check",
+          "detail": "Determining whether the transaction requires Board approval, Ordinary Resolution, or Special Resolution."
+        },
+        {
+          "title": "SS-1 / SS-2 Formatting",
+          "detail": "Preparing agenda items, quorum notes, recusal disclosures, and Certified True Copy (CTC) extracts."
+        },
+        {
+          "title": "MGT-14 Trigger Screen",
+          "detail": "Flagging resolutions that must be registered on MCA V3 within 30 days under Section 117."
+        },
+        {
+          "title": "Minutes Book Archival",
+          "detail": "Guidance on consecutive numbering, signing dates, and permanent statutory record custody."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Minimum 7 days prior",
+          "action": "Circulate board meeting notice and agenda (shorter notice where permitted)",
+          "rule": "Sec 173(3) / SS-1",
+          "risk": "Procedural invalidity of meeting"
+        },
+        {
+          "timeline": "Within 15 days / 30 days",
+          "action": "Circulate draft minutes and record final signed minutes in Minutes Book",
+          "rule": "Sec 118 / SS-1",
+          "risk": "Secretarial audit findings and statutory fines"
+        },
+        {
+          "timeline": "Within 30 days (Sec 117 items)",
+          "action": "File Form MGT-14 on MCA V3 where statutorily required",
+          "rule": "Sec 117",
+          "risk": "Per-day additional filing fees"
+        }
+      ]
+    },
+    "moa-aoa-amendment": {
+      "tier": 2,
+      "overview": "Amending a company's Memorandum of Association (MOA) or Articles of Association (AOA) updates its statutory charter under Sections 13 and 14 of the Companies Act, 2013. Typical triggers include pivoting business lines, adding investor rights from a SHA, or entrenching governance provisions.",
+      "points": [
+        {
+          "title": "Charter Clause Review",
+          "detail": "Mapping proposed commercial changes (objects, SHA rights, voting, ROFR, drag/tag) to Companies Act limits."
+        },
+        {
+          "title": "Special Resolution Pack",
+          "detail": "Drafting EGM notice, Section 102 explanatory statement, and clean/tracked altered charter copies."
+        },
+        {
+          "title": "MGT-14 & ROC Approval",
+          "detail": "Electronic filing of certified resolutions and altered MOA/AOA (fresh COI issued where main objects change)."
+        },
+        {
+          "title": "Section 15 Copy Sync",
+          "detail": "Ensuring updated charters are archived across banks, investors, and statutory binders."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "21 clear days prior (EGM)",
+          "action": "Issue General Meeting notice with explanatory statement",
+          "rule": "Sec 101 / 102",
+          "risk": "Invalid meeting resolution"
+        },
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form MGT-14 with altered MOA/AOA copies",
+          "rule": "Sec 117 / 13 / 14",
+          "risk": "Additional MCA late fees"
+        },
+        {
+          "timeline": "Immediate post-registration",
+          "action": "Append alteration to every issued copy of MOA/AOA",
+          "rule": "Sec 15",
+          "risk": "Statutory penalty per copy issued without updates"
+        }
+      ]
+    },
+    "increase-authorized-capital": {
+      "tier": 2,
+      "overview": "Authorized share capital sets the maximum nominal value of shares a company may issue. Increasing it under Sections 61 and 64 of the Companies Act, 2013 requires member approval, altered MOA, state stamp duty differential, and Form SH-7 on MCA V3.",
+      "points": [
+        {
+          "title": "AOA Power Check",
+          "detail": "Confirming existing Articles permit capital expansion; drafting concurrent MGT-14 AOA amendment if absent."
+        },
+        {
+          "title": "Stamp Duty & MCA Fee Estimate",
+          "detail": "Calculating differential MCA V3 fee and state Stamp Act duty across proposed slab increase."
+        },
+        {
+          "title": "EGM & Form SH-7 Filing",
+          "detail": "Executing EGM notice, Ordinary Resolution, altered MOA Clause V, and SH-7 submission."
+        },
+        {
+          "title": "Allotment Readiness",
+          "detail": "Confirming updated Master Data reflects increased ceiling before Rights Issue/Private Placement allotment."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form SH-7 with altered MOA, notice, and resolution",
+          "rule": "Sec 64(1)",
+          "risk": "INR 500 per day statutory penalty up to caps"
+        },
+        {
+          "timeline": "At SH-7 filing",
+          "action": "Pay incremental MCA filing fee and state MOA stamp duty differential at actuals",
+          "rule": "MCA / Stamp Act",
+          "risk": "Filing rejected until challans clear"
+        },
+        {
+          "timeline": "Post-SH-7 approval",
+          "action": "Proceed with share allotment filings (PAS-3) under updated ceiling",
+          "rule": "Sec 39 / 42 / 62",
+          "risk": "Allotment exceeds authorized capital and is invalid"
+        }
+      ]
+    },
+    "company-winding-up-strike-off": {
+      "tier": 3,
+      "overview": "Closing an inactive company cleanly via Section 248(2) Fast-Track Exit (Form STK-2) stops recurring ROC late fees and compliance obligations. Contested liquidations or NCLT/IBC winding-up petitions require licensed Insolvency Professionals and enrolled advocates (Tier 3).",
+      "points": [
+        {
+          "title": "Exit Track Screening",
+          "detail": "Confirming clean zero-liability eligibility for STK-2 vs formal voluntary liquidation (IBC Sec 59) or NCLT route."
+        },
+        {
+          "title": "Indemnities & Statements",
+          "detail": "Preparing STK-3 indemnity bonds, STK-4 affidavits, CA-certified Statement of Accounts (< 30 days old), and bank closure proofs."
+        },
+        {
+          "title": "STK-2 & C-PACE Filing",
+          "detail": "Submitting strike-off packet with 75% shareholder consent or Special Resolution through C-PACE."
+        },
+        {
+          "title": "Tier-3 Escalation",
+          "detail": "If creditors, taxes, or disputes exist, referring directly to enrolled advocates/IPs (INR 0 CraftEgon referral fee)."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Before STK-2 submission",
+          "action": "Settle all liabilities, close bank accounts, and collect final NIL-liability balance sheet",
+          "rule": "Sec 248(2)",
+          "risk": "ROC rejects strike-off or creditors object"
+        },
+        {
+          "timeline": "Within 30 days of STK-2 notice",
+          "action": "Track public Gazette notice (STK-6) and creditor/tax objection window",
+          "rule": "Rule 7 Strike-Off Rules",
+          "risk": "Application kept pending until objections resolve"
+        },
+        {
+          "timeline": "Post STK-7 Dissolution",
+          "action": "Archive statutory books and final tax return records",
+          "rule": "Sec 248(5)",
+          "risk": "Liability of officers persists for prior defaults"
+        }
+      ]
+    },
+    "merger-amalgamation-advisory": {
+      "tier": 3,
+      "overview": "Corporate restructuring via merger, amalgamation, or demerger operates under Sections 230 to 233 of the Companies Act, 2013. CraftEgon coordinates financial/secretarial preparation packs while NCLT petitions and formal legal representation are conducted solely by independent enrolled advocates (Tier 3).",
+      "points": [
+        {
+          "title": "Sec 233 vs NCLT Track",
+          "detail": "Evaluating whether entities qualify for fast-track RD approval (small companies / WOS) or require NCLT filing."
+        },
+        {
+          "title": "Scheme & Valuation Pack",
+          "detail": "Coordinating draft Scheme of Arrangement, share-exchange valuation report (Registered Valuer), and fairness review."
+        },
+        {
+          "title": "Statutory Notice Cycle",
+          "detail": "Managing notices to ROC, OL, Income Tax, creditors, and shareholders per prescribed CAA forms."
+        },
+        {
+          "title": "Post-Order Execution",
+          "detail": "Filing INC-28, authorized capital clubbing, share allotment, stamp duty adjudication, and GST/PAN migration."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "30 days (Sec 233 objections)",
+          "action": "Send notice of proposed scheme to ROC and Official Liquidator (CAA-9)",
+          "rule": "Sec 233(1)(a)",
+          "risk": "Scheme referred to NCLT on objections"
+        },
+        {
+          "timeline": "Within 7 days of meeting (Sec 233)",
+          "action": "File approved scheme (CAA-11) with Regional Director, ROC, and OL",
+          "rule": "Sec 233(2)",
+          "risk": "Procedural delay or rejection"
+        },
+        {
+          "timeline": "Within 30 days of RD/NCLT order",
+          "action": "File certified order in Form INC-28 on MCA V3",
+          "rule": "Sec 232(5)",
+          "risk": "Scheme does not take legal effect"
+        }
+      ]
+    },
+    "transfer-pricing-documentation": {
+      "tier": 2,
+      "overview": "Cross-border transactions between related entities must satisfy the Arm's Length Principle under Sections 92 to 92F of the Income Tax Act, 1961. Empanelled CAs prepare contemporaneous Transfer Pricing Study documentation (Rule 10D), benchmarking searches, and Form 3CEB certification.",
+      "points": [
+        {
+          "title": "AE & Transaction Mapping",
+          "detail": "Identifying all cross-border goods, services, IP royalties, loans, and guarantees with related parties."
+        },
+        {
+          "title": "FAR & Method Selection",
+          "detail": "Functions, Assets, and Risks analysis selecting TNMM, CUP, RPM, CPM, or PSM."
+        },
+        {
+          "title": "Rule 10D Benchmarking",
+          "detail": "Maintaining contemporaneous database comparability studies supporting arm's length margins."
+        },
+        {
+          "title": "Form 3CEB & Master File",
+          "detail": "Independent CA certification, UDIN, and CbCR/Master File threshold checks."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 31 October",
+          "action": "File Form 3CEB Accountant's Report on e-Filing portal",
+          "rule": "Sec 92E",
+          "risk": "INR 1 Lakh fixed penalty (Sec 271BA)"
+        },
+        {
+          "timeline": "By 30 November",
+          "action": "File Form ITR-6 for transfer-pricing covered taxpayers",
+          "rule": "Sec 139(1)",
+          "risk": "Late fees and loss disallowance"
+        },
+        {
+          "timeline": "By 30 Nov (Master File 3CEAA)",
+          "action": "Master File / CbCR filings where MNE group thresholds trigger",
+          "rule": "Sec 286 / 92D",
+          "risk": "Severe non-filing penalties (INR 5 Lakh+)"
+        }
+      ]
+    },
+    "international-tax-treaty-advisory": {
+      "tier": 2,
+      "overview": "Double Taxation Avoidance Agreement (DTAA) analysis determines lawful withholding rates, Permanent Establishment exposure, and Foreign Tax Credit eligibility for cross-border Indian enterprises and foreign vendors under Section 90 of the Income Tax Act, 1961.",
+      "points": [
+        {
+          "title": "Income Characterization",
+          "detail": "Classifying payments as business profits, royalties, FTS, or SaaS subscription access under treaty articles."
+        },
+        {
+          "title": "TRC, Form 10F & No-PE",
+          "detail": "Collecting vendor documentation needed under Section 90(4)/(5) before applying beneficial treaty rates."
+        },
+        {
+          "title": "PE & POEM Screening",
+          "detail": "Assessing dependent-agent, service-PE, or digital presence exposure for foreign groups operating in India."
+        },
+        {
+          "title": "FTC & Form 67 Review",
+          "detail": "Coordinating supporting tax-paid documentation for Indian entities earning overseas income."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to outbound payment",
+          "action": "Determine TDS rate under Act vs DTAA (Sec 90) and verify TRC/Form 10F",
+          "rule": "Sec 195",
+          "risk": "Higher domestic withholding or Sec 40(a)(i) disallowance"
+        },
+        {
+          "timeline": "Quarterly (31 Jul/Oct/Jan, 31 May)",
+          "action": "File Form 27Q withholding return for non-resident payments",
+          "rule": "Rule 31A",
+          "risk": "Late fees and TRACES defaults"
+        },
+        {
+          "timeline": "Annual ITR window",
+          "action": "Verify Foreign Tax Credit (Form 67) claims before return filing",
+          "rule": "Rule 128",
+          "risk": "Denied FTC double-tax relief"
+        }
+      ]
+    },
+    "belated-revised-itr-filing": {
+      "tier": 2,
+      "overview": "Correcting prior tax filings via Revised Return (Sec 139(5)), catching up on missed returns via Belated Return (Sec 139(4)), or disclosing omitted income via Updated Return (ITR-U) reduces notice risk and keeps compliance records clean.",
+      "points": [
+        {
+          "title": "AIS/26AS Gap Audit",
+          "detail": "Identifying unreported interest, dividends, securities trades, or TDS mismatches driving correction."
+        },
+        {
+          "title": "Option Selection",
+          "detail": "Confirming eligibility for Revised vs Belated vs ITR-U (note ITR-U cannot reduce tax or increase refund)."
+        },
+        {
+          "title": "Fee & Interest Computation",
+          "detail": "Calculating Sec 234F late fees, 234A/B/C interest, and applicable ITR-U additional tax."
+        },
+        {
+          "title": "Verification & Processing",
+          "detail": "Completing e-verification within 30 days and tracking CPC intimation."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "By 31 December of AY",
+          "action": "Standard deadline for Belated (139(4)) or Revised (139(5)) ITR",
+          "rule": "Sec 139(4)/(5)",
+          "risk": "Window closes; only ITR-U allowed afterwards"
+        },
+        {
+          "timeline": "Within 24 months (or notified window) from end of AY",
+          "action": "Updated Return (ITR-U) for reporting omitted positive income",
+          "rule": "Sec 139(8A)",
+          "risk": "Additional 25%/50% tax (higher in extended slabs); cannot claim refunds/losses"
+        },
+        {
+          "timeline": "Within 30 days of upload",
+          "action": "E-verify the filed return via Aadhaar OTP / EVC / DSC",
+          "rule": "CBDT Rule",
+          "risk": "Unverified return is treated as invalid"
+        }
+      ]
+    },
+    "form-15ca-15cb-foreign-remittance": {
+      "tier": 2,
+      "overview": "Rule 37BB requires reporting specified foreign outbound payments via Form 15CA on the Income Tax portal, backed by an independent CA's taxability certificate (Form 15CB) where aggregate taxable payments exceed INR 5 Lakhs in a financial year.",
+      "points": [
+        {
+          "title": "Part A / B / C / D Screening",
+          "detail": "Confirming exempt Rule 37BB(3)(ii) items vs taxable remittances triggering Form 15CB."
+        },
+        {
+          "title": "Invoice & DTAA Verification",
+          "detail": "Reviewing foreign invoice, nature of service, TRC, Form 10F, and No-PE declaration."
+        },
+        {
+          "title": "Independent CA Form 15CB",
+          "detail": "CA examines withholding under Sec 195/DTAA, issues Form 15CB with UDIN."
+        },
+        {
+          "title": "Form 15CA Bank Pack",
+          "detail": "Filing Form 15CA, verifying via DSC/EVC, and generating PDF acknowledgment for the AD bank."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to bank wire dispatch",
+          "action": "Submit signed Form 15CA (+ Form 15CB where applicable) to AD bank",
+          "rule": "Rule 37BB",
+          "risk": "Bank halts remittance or Sec 271-I INR 1 Lakh penalty applies"
+        },
+        {
+          "timeline": "Monthly 7th post-deduction",
+          "action": "Deposit applicable Section 195 TDS before remittance/by due date",
+          "rule": "Sec 200",
+          "risk": "Interest and disallowance under Sec 40(a)(i)"
+        },
+        {
+          "timeline": "Quarterly (31 Jul/Oct/Jan, 31 May)",
+          "action": "Report non-resident payment and TDS in Form 27Q",
+          "rule": "Rule 31A",
+          "risk": "Late fees and TRACES default"
+        }
+      ]
+    },
+    "capital-gains-computation": {
+      "tier": 2,
+      "overview": "Capital gains computation covers asset holding-period classification (STCG vs LTCG), statutory rate transitions, fair market value rules (Sec 50CA / 50C / 55), and exemption planning under Sections 54, 54EC, and 54F of the Income Tax Act, 1961.",
+      "points": [
+        {
+          "title": "Asset & Holding Period Audit",
+          "detail": "Separating listed equity, unlisted shares, debt/MF, real estate, and VDA transactions under applicable Finance Act slabs."
+        },
+        {
+          "title": "Cost & FMV Reconciliation",
+          "detail": "Validating acquisition cost, brokerage/transfer expenses, grandfathering (Sec 112A), and stamp-duty valuation (Sec 50C)."
+        },
+        {
+          "title": "Exemption Mapping",
+          "detail": "Modeling statutory reinvestment options (Sec 54, 54EC, 54F) and Capital Gains Account Scheme (CGAS) deadlines."
+        },
+        {
+          "title": "AIS/Broker Statement Match",
+          "detail": "Reconciling broker tax-P&L reports with Income Tax AIS feeds prior to ITR filing."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "At next Advance Tax date",
+          "action": "Remit applicable advance tax on realized gains (post-gain quarters)",
+          "rule": "Sec 211 / 234C",
+          "risk": "Interest shortfall on underpaid taxes"
+        },
+        {
+          "timeline": "Within 6 months (Sec 54EC)",
+          "action": "Invest long-term property gains in notified bonds (up to INR 50L cap)",
+          "rule": "Sec 54EC",
+          "risk": "Exemption disallowed"
+        },
+        {
+          "timeline": "31 Jul / 31 Oct ITR due date",
+          "action": "Deposit unutilized Sec 54/54F proceeds into CGAS and report in ITR",
+          "rule": "Sec 54 / 54F",
+          "risk": "Taxable gain crystalizes in year of sale"
+        }
+      ]
+    },
+    "patent-filing-advisory": {
+      "tier": 2,
+      "overview": "Protecting technical inventions under the Patents Act, 1970 involves prior-art novelty screening, provisional or complete specification drafting, Form 1/2/3/5/18 filings, and examination prosecution coordinated with independent registered Patent Agents.",
+      "points": [
+        {
+          "title": "Section 3 Patentability Check",
+          "detail": "Early screening against excluded subject matter (especially software/AI per se under Sec 3(k))."
+        },
+        {
+          "title": "Prior-Art & Novelty Review",
+          "detail": "Preliminary patentability search across Indian/global databases before public disclosure."
+        },
+        {
+          "title": "Provisional vs Complete Draft",
+          "detail": "Securing an early priority date via provisional filing before publishing papers, demos, or sales."
+        },
+        {
+          "title": "Entity Discount Check",
+          "detail": "Checking Natural Person/Startup/Small Entity/Educational Institution eligibility for reduced government challans."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 12 months of Provisional",
+          "action": "File Complete Specification (Form 2) to preserve priority date",
+          "rule": "Sec 9 Patents Act",
+          "risk": "Provisional application deemed abandoned"
+        },
+        {
+          "timeline": "31 months (PCT) / 12 months (Conv.)",
+          "action": "File foreign priority / PCT national phase entry where expanding globally",
+          "rule": "PCT / Paris Conv.",
+          "risk": "Loss of international priority"
+        },
+        {
+          "timeline": "Within 31 months (RFE) / 6 mo (FER)",
+          "action": "Request for Examination (Form 18) and First Examination Report reply",
+          "rule": "Rule 24B Patents Rules",
+          "risk": "Application deemed withdrawn or refused"
+        }
+      ]
+    },
+    "trademark-assignment-licensing": {
+      "tier": 2,
+      "overview": "Recording trademark assignments (Form TM-P) and licenses (Form TM-U) under Sections 37 to 49 of the Trade Marks Act, 1999 ensures public ownership records match corporate acquisitions, founder-to-company transfers, or franchise agreements.",
+      "points": [
+        {
+          "title": "Title & Encumbrance Check",
+          "detail": "Confirming clean applicant/proprietor name, pending objections, and live status before drafting deeds."
+        },
+        {
+          "title": "With vs Without Goodwill",
+          "detail": "Determining goodwill transfer clauses and statutory newspaper notice triggers where assigned without goodwill."
+        },
+        {
+          "title": "Stamp Duty & Valuation",
+          "detail": "Drafting consideration terms, reviewing GST supply classification, and executing stamped deeds."
+        },
+        {
+          "title": "TM-P / TM-U Recordal",
+          "detail": "Filing certified deeds, affidavits, and Form TM-48 via registered Trade Marks Agent."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 6 months of assignment",
+          "action": "File Form TM-P with Registry to record ownership change",
+          "rule": "Sec 45 TM Act",
+          "risk": "Extension fees/scrutiny delays on ownership title"
+        },
+        {
+          "timeline": "Within 6 months of license deed",
+          "action": "File Form TM-U for Registered User recordal (where opted)",
+          "rule": "Sec 49 TM Act",
+          "risk": "Unrecorded licensee lacks statutory enforcement standing"
+        },
+        {
+          "timeline": "At deed execution",
+          "action": "Pay state stamp duty on Assignment Deed and review GST treatment",
+          "rule": "Stamp Act / CGST",
+          "risk": "Unstamped deed inadmissible as evidence"
+        }
+      ]
+    },
+    "design-registration": {
+      "tier": 2,
+      "overview": "Industrial design registration protects the ornamental aesthetic appearance of physical products, packaging, bottles, furniture, or electronics under the Designs Act, 2000 (Locarno Classification). Initial protection lasts 10 years, extendable once by 5 years.",
+      "points": [
+        {
+          "title": "Pre-Disclosure Check",
+          "detail": "Confirming the product look has not been published on websites, catalogues, or marketplaces prior to filing."
+        },
+        {
+          "title": "Locarno Class & Views",
+          "detail": "Preparing orthographic/perspective representations (front, back, top, bottom, sides, isometric) with novelty disclaimer."
+        },
+        {
+          "title": "Entity Fee Category",
+          "detail": "Checking Natural Person / Startup / Small Entity eligibility for reduced government challans."
+        },
+        {
+          "title": "Examination Prosecution",
+          "detail": "Responding to Registry objections through registered Patent/Design Agents."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to product launch",
+          "action": "File Design Application (Form 1) with Locarno class and view drawings",
+          "rule": "Designs Act 2000",
+          "risk": "Prior public launch destroys novelty"
+        },
+        {
+          "timeline": "Within 6 months of filing",
+          "action": "Respond to Design Office formality/examination objections",
+          "rule": "Rule 18 Designs Rules",
+          "risk": "Application deemed abandoned"
+        },
+        {
+          "timeline": "Before Year 10 expiry",
+          "action": "Apply to extend initial 10-year term for 5 additional years (Form 3)",
+          "rule": "Sec 11(2)",
+          "risk": "Design falls into public domain after 10 years"
+        }
+      ]
+    },
+    "geographical-indication-advisory": {
+      "tier": 2,
+      "overview": "Geographical Indication (GI) registration under the GI of Goods (Registration and Protection) Act, 1999 safeguards regional heritage products (spices, textiles, handicrafts, agri-goods) against unauthorized geographic misuse. Individual producers separately seek Authorized User certification.",
+      "points": [
+        {
+          "title": "Association & Origin Dossier",
+          "detail": "Documenting historical proof, geographic boundary map, climatic/craft linkage, and quality parameters."
+        },
+        {
+          "title": "Inspection Body Structure",
+          "detail": "Defining independent quality control mechanisms required in Form GI-1 applications."
+        },
+        {
+          "title": "Consultative Committee Stage",
+          "detail": "Preparing technical clarifications for the GI Registry Consultative Group review."
+        },
+        {
+          "title": "Authorized User Onboarding",
+          "detail": "Coordinating Form GI-3 filings so eligible individual producers gain lawful usage rights."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "3 to 4 months post-Journal",
+          "action": "Monitor GI Journal publication opposition window",
+          "rule": "Sec 14 GI Act",
+          "risk": "Contested opposition proceedings"
+        },
+        {
+          "timeline": "Every 10 years",
+          "action": "Renew registered GI tag / Authorized User certificate",
+          "rule": "Sec 18 GI Act",
+          "risk": "Lapse of registered GI/user standing"
+        },
+        {
+          "timeline": "Post-GI Grant",
+          "action": "Onboard eligible regional producers as Authorized Users (Form GI-3)",
+          "rule": "Sec 17 GI Act",
+          "risk": "Producers cannot legally affix GI logo"
+        }
+      ]
+    },
+    "posh-policy-icc-setup": {
+      "tier": 2,
+      "overview": "Compliance under the Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013 requires every workplace with 10+ personnel to adopt a POSH policy, constitute an Internal Committee (IC) with a qualified external member, conduct staff awareness sessions, and file annual disclosures.",
+      "points": [
+        {
+          "title": "Policy & Charter Drafting",
+          "detail": "Drafting clear workplace definitions, complaint timelines (90-day inquiry window), confidentiality rules, and non-retaliation protections."
+        },
+        {
+          "title": "IC Constitution Order",
+          "detail": "Structuring compliant quorum: woman Presiding Officer, minimum two internal members, and one independent external NGO/legal member."
+        },
+        {
+          "title": "Notices & Awareness Deck",
+          "detail": "Mandatory workplace signage templates and orientation materials explaining filing channels."
+        },
+        {
+          "title": "Annual Reporting Pack",
+          "detail": "Board Report disclosure wording and District Officer annual summary filing checklist."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Immediately at 10+ headcount",
+          "action": "Adopt POSH Policy and issue formal IC Constitution Order",
+          "rule": "Sec 4 POSH Act 2013",
+          "risk": "Up to INR 50,000 fine; license cancellation on repeat breach"
+        },
+        {
+          "timeline": "Annually (31 Jan / notified date)",
+          "action": "Submit IC Annual Report to District Officer",
+          "rule": "Sec 21 POSH Act",
+          "risk": "Statutory penalty and adverse compliance rating"
+        },
+        {
+          "timeline": "Annually in Board Report",
+          "action": "Disclose POSH Act compliance status inside Director's Report",
+          "rule": "Companies Rules 2014",
+          "risk": "MCAROC disclosure defect under Sec 134"
+        }
+      ]
+    },
+    "hr-policy-employee-handbook": {
+      "tier": 2,
+      "overview": "A tailored Employee Handbook consolidates HR policies covering leave, working hours, reimbursement, IT/AI acceptable use, anti-harassment, grievance escalation, and separation norms calibrated to Indian employment and state Shops & Establishments statutes.",
+      "points": [
+        {
+          "title": "Statutory Leave & Benefits",
+          "detail": "Aligning earned/casual/sick leave, Maternity Benefit Act (26 weeks), and public holiday lists to the operating state."
+        },
+        {
+          "title": "Code of Conduct & IT Use",
+          "detail": "Defining confidentiality, BYOD security, social media conduct, and conflict-of-interest disclosures."
+        },
+        {
+          "title": "Grievance & Disciplinary SOP",
+          "detail": "Documenting fair inquiry steps compliant with natural-justice principles prior to termination."
+        },
+        {
+          "title": "Remote / Hybrid Addendum",
+          "detail": "Covering work-from-home expenses, hardware custody, and DPDP data-handling rules."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "At onboarding",
+          "action": "Collect signed employee acknowledgment of handbook policies",
+          "rule": "Internal Governance",
+          "risk": "Weak evidentiary basis during disputes"
+        },
+        {
+          "timeline": "Annually / on law change",
+          "action": "Review leave, holiday, maternity, gratuity, and POSH clauses",
+          "rule": "State S&E / Central Acts",
+          "risk": "Outdated clauses conflicting with amended statutes"
+        },
+        {
+          "timeline": "At 10/20/100 headcount gates",
+          "action": "Trigger POSH, PF/ESIC, bonus, and Standing Orders applicability reviews",
+          "rule": "Labour Laws",
+          "risk": "Missed statutory registration thresholds"
+        }
+      ]
+    },
+    "esic-epfo-registration-compliance": {
+      "tier": 1,
+      "overview": "Social security onboarding via EPFO (Employees' Provident Fund) and ESIC (Employees' State Insurance) registers eligible workplaces on the Shram Suvidha Portal and sets up monthly Electronic Challan-cum-Return (ECR) payroll workflows.",
+      "points": [
+        {
+          "title": "Headcount & Wage Audit",
+          "detail": "Checking eligible monthly basic+DA/gross wage slabs across permanent, contract, and consultant rosters."
+        },
+        {
+          "title": "Shram Suvidha Registration",
+          "detail": "Submitting COI/PAN, bank details, director KYC, and digital signature verification on unified portal."
+        },
+        {
+          "title": "Dormancy Note for New Cos",
+          "detail": "Companies receiving PF/ESI numbers via AGILE-PRO-S without reaching threshold headcount must observe statutory dormant/nil guidelines."
+        },
+        {
+          "title": "Monthly ECR Setup",
+          "detail": "Structuring payroll sheets for UAN generation, IP enrollment, and 15th-of-month payment deadlines."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Monthly 15th",
+          "action": "Deposit EPF ECR contribution and ESI monthly contribution",
+          "rule": "EPF / ESI Acts",
+          "risk": "Statutory interest (12% p.a.) and damages up to 25%+"
+        },
+        {
+          "timeline": "Within 1 month of crossing 20/10",
+          "action": "Complete registration and allot UAN / IP numbers to eligible staff",
+          "rule": "EPF / ESI Acts",
+          "risk": "Backdated contribution demand and penalty"
+        },
+        {
+          "timeline": "Half-yearly / Annual",
+          "action": "Maintain statutory registers, inspection books, and KYC updates",
+          "rule": "Labour Rules",
+          "risk": "Inspection deficiency notices"
+        }
+      ]
+    },
+    "shop-establishment-trade-license": {
+      "tier": 1,
+      "overview": "Local business licensing covers State Shops & Commercial Establishments registration (governing working hours, leaves, holidays) and Municipal Trade Licenses (confirming commercial zoning safety). Exact fees, renewals, and validity periods vary by state and city corporation.",
+      "points": [
+        {
+          "title": "State & Municipal Mapping",
+          "detail": "Identifying the exact municipal ward, state labour portal, and validity duration (annual vs lifetime)."
+        },
+        {
+          "title": "Premises & Document Check",
+          "detail": "Compiling rental/lease agreement, NOC, electricity bill, COI/GST, and authorized signatory IDs."
+        },
+        {
+          "title": "Online Filing Coordination",
+          "detail": "Submitting applications, tracking inspection queries, and paying municipal/state challans at actuals."
+        },
+        {
+          "title": "Renewal Calendar Entry",
+          "detail": "Logging state-specific renewal windows or one-time certificate validity records."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Within 30 days of opening",
+          "action": "Apply for state Shops & Establishments Registration",
+          "rule": "State S&E Act",
+          "risk": "Municipal/labour fine and inspection notice"
+        },
+        {
+          "timeline": "Annually / Multi-year (by state)",
+          "action": "Renew Municipal Trade License prior to FY expiry",
+          "rule": "Municipal Act",
+          "risk": "Late penalty or sealing notice"
+        },
+        {
+          "timeline": "Within 15-30 days of change",
+          "action": "Report address, headcount, or closure amendments",
+          "rule": "State S&E Act",
+          "risk": "Ongoing renewal demand on defunct premises"
+        }
+      ]
+    },
+    "ai-governance-policy-framework": {
+      "tier": 2,
+      "overview": "An enterprise AI Governance Policy establishes guardrails for employee AI tool usage, data classification, third-party LLM vendor vetting, IP ownership disclosure, human-in-the-loop review, and alignment with the DPDP Act, 2023 and MeitY advisories.",
+      "points": [
+        {
+          "title": "Acceptable Use Policy (AUP)",
+          "detail": "Defining permitted vs prohibited data inputs (no client PII, credentials, source secrets, or privileged legal records in public models)."
+        },
+        {
+          "title": "Model & Vendor Risk Checklist",
+          "detail": "Evaluating API zero-retention commitments, hosting geography, copyright indemnity, and security SOC reports."
+        },
+        {
+          "title": "DPDP & Transparency Mapping",
+          "detail": "Reviewing automated decision disclosures, consent coverage, and data minimization triggers."
+        },
+        {
+          "title": "IP & Client Contract Clauses",
+          "detail": "Drafting AI disclosure, verification, and deliverable ownership wording for client MSAs and handbooks."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Prior to enterprise rollout",
+          "action": "Publish Acceptable Use Policy and vendor/model data-training review",
+          "rule": "Internal / Contract",
+          "risk": "Confidential data leakage and client NDA breach"
+        },
+        {
+          "timeline": "Quarterly / Semi-annual",
+          "action": "Update approved tool register, prompt hygiene, and bias testing logs",
+          "rule": "DPDP / ISO 42001 ref",
+          "risk": "Shadow AI exposure"
+        },
+        {
+          "timeline": "Contract renewal",
+          "action": "Verify AI indemnity, IP ownership, and zero-training clauses in vendor MSAs",
+          "rule": "Contract Law",
+          "risk": "Unclear ownership of AI-assisted deliverables"
+        }
+      ]
+    },
+    "esg-sustainability-framework": {
+      "tier": 2,
+      "overview": "ESG readiness structures measurable environmental, workforce, and governance policies mapped to Indian BRSR (Business Responsibility and Sustainability Reporting) indicators and global buyer questionnaires (CSRD/GRI reference alignment).",
+      "points": [
+        {
+          "title": "Materiality & Gap Assessment",
+          "detail": "Identifying priority E, S, and G metrics relevant to the company's industry, headcount, and buyer RFPs."
+        },
+        {
+          "title": "Policy Suite Drafting",
+          "detail": "Preparing Anti-Bribery/Anti-Corruption, Whistleblower, Sustainable Procurement, Diversity, and HSE policies."
+        },
+        {
+          "title": "BRSR Data Template Setup",
+          "detail": "Structuring spreadsheet trackers for energy, emissions, water, waste, training hours, and safety incidents."
+        },
+        {
+          "title": "Assurance Boundary Clarity",
+          "detail": "Documenting verifiable source evidence without greenwashing claims; external audits remain independent."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Annual FY Cycle",
+          "action": "Compile Scope 1/2 energy, waste, water, diversity, and governance KPIs",
+          "rule": "SEBI BRSR / Customer",
+          "risk": "Missed enterprise tender or supply-chain scoring"
+        },
+        {
+          "timeline": "Board Review Cycle",
+          "action": "Approve Code of Conduct, Whistleblower, Anti-Bribery, and DEI policies",
+          "rule": "Corporate Governance",
+          "risk": "Institutional investor governance gaps"
+        },
+        {
+          "timeline": "Annual filing (listed entities)",
+          "action": "Align BRSR disclosures with Annual Report timelines",
+          "rule": "SEBI LODR",
+          "risk": "Listed entity regulatory non-compliance"
+        }
+      ]
+    },
+    "co-founder-agreement-sha": {
+      "tier": 3,
+      "overview": "Co-Founder Agreements and Shareholders' Agreements (SHA) codify equity splits, vesting schedules, IP assignment, board voting, reserved matters, drag/tag rights, and good/bad leaver buybacks. Key governance terms must be mirrored inside the company's AOA to be fully effective under Indian company law.",
+      "points": [
+        {
+          "title": "Vesting & Leaver Mechanics",
+          "detail": "Structuring 4-year vesting with 1-year cliff, reverse vesting for issued founder shares, and lawful buyback/transfer mechanics."
+        },
+        {
+          "title": "Reserved Matters & Deadlocks",
+          "detail": "Defining unanimous/supermajority board approvals, casting votes, mediation steps, and shoot-out options."
+        },
+        {
+          "title": "IP & Non-Solicit Protection",
+          "detail": "Ensuring every founder assigns pre-incorporation code, domains, designs, and brand assets irrevocably to the entity."
+        },
+        {
+          "title": "AOA Alignment & MGT-14",
+          "detail": "Coordinating post-execution amendment of Articles of Association so SHA rights bind corporate actions."
+        }
+      ],
+      "deadlines": [
+        {
+          "timeline": "Before equity issuance / launch",
+          "action": "Execute Co-Founder Agreement with IP assignment and vesting schedule",
+          "rule": "Indian Contract Act",
+          "risk": "Deadlocks or departing founder retaining unvested equity"
+        },
+        {
+          "timeline": "Within 30 days of SHA signing",
+          "action": "Incorporate critical SHA rights into company AOA (Form MGT-14)",
+          "rule": "Sec 14 / 117",
+          "risk": "Shareholder clauses may be unenforceable against the company"
+        },
+        {
+          "timeline": "At each funding round",
+          "action": "Amend SHA / AOA and update Register of Members & Cap Table",
+          "rule": "Companies Act 2013",
+          "risk": "Conflicting investor rights"
+        }
+      ]
+    }
+  }
+}

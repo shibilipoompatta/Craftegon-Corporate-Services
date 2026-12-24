@@ -87,12 +87,9 @@ def build_index():
     if svc_file.exists():
         data = json.loads(svc_file.read_text(encoding="utf-8"))
         for svc in data.get("services", []):
-            phase = svc.get("phase", 2)
             cat_slug = svc.get("category", "business-setup")
-            url = svc.get("product_path") if phase == 1 else svc.get("hub_path", f"/{cat_slug}/")
-            if not url:
-                url = f"/{cat_slug}/"
-            if phase == 1 and not url.endswith("/"):
+            url = svc.get("product_path") or f"/{cat_slug}/{svc.get('id', '')}/"
+            if not url.endswith("/"):
                 url = url + "/"
             code = ""
             fw = " ".join(svc.get("statutory_framework", [])) if isinstance(svc.get("statutory_framework"), list) else str(svc.get("statutory_framework", ""))
@@ -149,14 +146,11 @@ def build_index():
         fee_rows = []
         for svc in raw_svcs:
             sid = svc.get("id", "")
-            phase = svc.get("phase", 2)
             cat_slug = svc.get("category", "business-setup")
-            url = svc.get("product_path") if phase == 1 else svc.get("hub_path", f"/{cat_slug}/")
-            if not url:
-                url = f"/{cat_slug}/"
+            url = svc.get("product_path") or f"/{cat_slug}/{sid}/"
             if not url.startswith("/"):
                 url = "/" + url
-            if phase == 1 and not url.endswith("/"):
+            if not url.endswith("/"):
                 url = url + "/"
             pricing = svc.get("pricing") or {}
             fee_rows.append({

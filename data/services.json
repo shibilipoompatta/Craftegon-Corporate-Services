@@ -18,10 +18,10 @@
       "statutory_framework": "Companies Act, 2013 (SPICe+ MCA V3, e-MOA/e-AOA, AGILE-PRO-S)",
       "short_description": "Complete SPICe+ Part A & B filing, Name RUN clearance, DIN allocation, e-MOA/e-AOA, PAN/TAN, and bank account setup.",
       "eligibility": [
-        "Minimum 2 Directors & 2 Shareholders (Can be the same individuals)",
-        "At least 1 Director must be a Resident of India",
-        "Valid Address Proof for Registered Office in India",
-        "Class 3 Digital Signature Certificate (DSC) for each director"
+        "Minimum two directors and two shareholders (promoters may hold both roles)",
+        "At least one director must be a Resident of India (182 or more days stay in the previous calendar year)",
+        "Unique company name complying with Rule 8 of the Companies (Incorporation) Rules, 2014",
+        "Valid Indian registered office address with utility bill and owner NOC"
       ],
       "documents_required": {
         "directors": [
@@ -60,20 +60,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "First 30 Days",
-          "action": "First Board Meeting & Auditor Appointment (ADT-1)"
+          "timeline": "Within 30 days of COI",
+          "action": "Appointment of first Statutory Auditor (Form ADT-1 / Board Meeting)",
+          "rule": "Sec 139(6)",
+          "risk": "Procedural non-compliance and delayed annual audit readiness"
         },
         {
-          "timeline": "First 180 Days",
-          "action": "Commencement of Business Filing (Form INC-20A)"
+          "timeline": "Within 180 days of COI",
+          "action": "Declaration of Commencement of Business (Form INC-20A)",
+          "rule": "Sec 10A",
+          "risk": "Penalty on company and directors; restriction on starting business"
         },
         {
-          "timeline": "Annual",
-          "action": "AOC-4 (Financials) and MGT-7A (Annual Return)"
+          "timeline": "Annually by 30 Sep / 30 Oct / 29 Nov",
+          "action": "DIR-3 KYC, Form AOC-4, and Form MGT-7A annual filings",
+          "rule": "Sec 92 / 137",
+          "risk": "Per-day MCA additional fees and DIN deactivation"
         }
       ],
       "icon": "building-2",
-      "whatsapp_message_template": "Hi CraftEgon! I am interested in Private Limited Company Incorporation."
+      "whatsapp_message_template": "Hi CraftEgon! I am interested in Private Limited Company Incorporation.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Is minimum paid-up capital required to register a Private Limited Company?",
+          "answer": "No statutory minimum paid-up capital applies under the Companies (Amendment) Act, 2015. Founders commonly select INR 1 Lakh or INR 10 Lakhs authorized capital."
+        },
+        {
+          "question": "Are government stamp duty and MCA fees included in the base coordination fee?",
+          "answer": "No. The published figure is an indicative coordination fee. Total cost equals Coordination Fee plus actual government disbursements and applicable taxes."
+        },
+        {
+          "question": "Can foreign nationals become directors or shareholders?",
+          "answer": "Yes, subject to FEMA guidelines and having at least one Resident Indian director on the board."
+        }
+      ]
     },
     {
       "id": "llp-registration",
@@ -91,10 +112,10 @@
       "statutory_framework": "Limited Liability Partnership Act, 2008 & LLP (Amendment) Act, 2021 (FiLLiP, Form 3)",
       "short_description": "Comprehensive LLP setup via FiLLiP, RUN-LLP name reservation, DPIN allocation, and LLP Agreement drafting & filing in Form 3.",
       "eligibility": [
-        "Minimum 2 Designated Partners",
-        "At least 1 Designated Partner must be an Indian Resident",
-        "No minimum capital requirement",
-        "Digital Signature Certificate (DSC) for designated partners"
+        "Minimum two designated partners (at least one must be a Resident of India)",
+        "Valid DSC for all designated partners prior to FiLLiP submission",
+        "Unique LLP name distinct from existing companies, LLPs, and registered trademarks",
+        "Physical registered office premises in India with utility bill and owner NOC"
       ],
       "documents_required": {
         "partners": [
@@ -133,20 +154,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Within 30 Days",
-          "action": "Filing of LLP Agreement in Form 3 with MCA"
+          "timeline": "Within 30 days of COI",
+          "action": "Filing of executed LLP Agreement in Form 3",
+          "rule": "Sec 23 LLP Act",
+          "risk": "Per-day additional MCA filing fee with no statutory ceiling"
         },
         {
-          "timeline": "By May 30 Annually",
-          "action": "Filing of Annual Return in Form 11"
+          "timeline": "By 30 May annually",
+          "action": "Annual Return filing in Form 11",
+          "rule": "Sec 35 LLP Act",
+          "risk": "INR 100 per day statutory additional fee until filed"
         },
         {
-          "timeline": "By October 30 Annually",
-          "action": "Statement of Account & Solvency in Form 8"
+          "timeline": "By 30 Oct annually",
+          "action": "Statement of Account and Solvency in Form 8",
+          "rule": "Sec 34 LLP Act",
+          "risk": "INR 100 per day statutory additional fee and partner penalties"
         }
       ],
       "icon": "briefcase",
-      "whatsapp_message_template": "Hi CraftEgon! I want to register a Limited Liability Partnership (LLP)."
+      "whatsapp_message_template": "Hi CraftEgon! I want to register a Limited Liability Partnership (LLP).",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Does share-capital incorporation stamp duty apply to LLPs?",
+          "answer": "No. Share-capital MOA/AOA stamp duty does not apply to LLPs. Stamp duty applies separately on the executed LLP Agreement as per the respective state Stamp Act."
+        },
+        {
+          "question": "Is statutory audit mandatory for every LLP?",
+          "answer": "Statutory audit generally applies only when annual turnover exceeds INR 40 Lakhs or total partner contribution exceeds INR 25 Lakhs."
+        },
+        {
+          "question": "Can an LLP raise venture equity directly?",
+          "answer": "LLPs cannot issue equity shares or ESOPs directly; ventures planning institutional equity rounds commonly incorporate or convert into a Private Limited Company."
+        }
+      ]
     },
     {
       "id": "gst-registration",
@@ -164,10 +206,10 @@
       "statutory_framework": "Central Goods and Services Tax Act, 2017 (Section 22-25, Form GST REG-01)",
       "short_description": "End-to-end GST registration filing on GST Common Portal, TRN generation, Aadhaar authentication, and GSTIN allocation.",
       "eligibility": [
-        "Aggregate turnover > ₹40L for goods (₹20L for special states) or > ₹20L for services",
-        "Inter-state taxable supply of goods/services",
-        "E-commerce sellers and marketplace aggregators",
-        "Voluntary registration for input tax credit eligibility"
+        "Businesses exceeding INR 40 Lakhs turnover for goods (INR 20 Lakhs in special category states) or INR 20 Lakhs for services",
+        "Mandatory Section 24 cases regardless of turnover: inter-state taxable supplies, e-commerce sellers, casual taxable persons",
+        "Entities opting for voluntary registration to claim Input Tax Credit or transact with B2B clients",
+        "Valid PAN, principal place of business address proof, and active bank account"
       ],
       "documents_required": {
         "promoter": [
@@ -206,16 +248,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Monthly (by 11th)",
-          "action": "Filing of Outward Supplies in Form GSTR-1"
+          "timeline": "Within 45 days of GSTIN or before 1st return",
+          "action": "Furnish corporate/business bank account details (Rule 10A)",
+          "rule": "CGST Rule 10A",
+          "risk": "Automatic suspension of GSTIN"
         },
         {
-          "timeline": "Monthly (by 20th)",
-          "action": "Summary Return & Tax Settlement in Form GSTR-3B"
+          "timeline": "Monthly 11th / 20th (or QRMP)",
+          "action": "File Form GSTR-1 and Form GSTR-3B returns",
+          "rule": "Sec 37 / 39 CGST",
+          "risk": "Late fees per day and 18% p.a. interest on delayed tax"
+        },
+        {
+          "timeline": "Annually by 31 Dec",
+          "action": "GSTR-9 annual return (above prescribed turnover threshold)",
+          "rule": "Sec 44 CGST",
+          "risk": "Annual return late fees"
         }
       ],
       "icon": "receipt",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance with new GST Registration."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance with new GST Registration.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Does share-capital incorporation stamp duty apply to GST registration?",
+          "answer": "No. Share-capital stamp duty does not apply to GST filings."
+        },
+        {
+          "question": "Is there a government filing fee for GST REG-01?",
+          "answer": "Portal filing for Form GST REG-01 generally carries no government challan fee; professional coordination fees and taxes apply."
+        },
+        {
+          "question": "What if the GST officer raises a clarification notice (REG-03)?",
+          "answer": "A formal reply in Form GST REG-04 must be filed within 7 working days with supporting address or KYC evidence."
+        }
+      ]
     },
     {
       "id": "monthly-quarterly-gst-return-filing",
@@ -233,9 +300,9 @@
       "statutory_framework": "CGST/SGST Act, 2017 (Sections 37, 39, Rule 59-61, QRMP Scheme)",
       "short_description": "Comprehensive monthly/quarterly GSTR-1 outward filing, GSTR-2B input tax reconciliation, and GSTR-3B tax computation.",
       "eligibility": [
-        "All active GSTIN holders (Regular or Composition taxpayers)",
-        "Businesses under Monthly filing or Quarterly QRMP scheme",
-        "Mandatory nil filing even if zero transactions occur"
+        "All active GST-registered entities (including nil-turnover registrations until cancelled)",
+        "Regular monthly filers (GSTR-1 + GSTR-3B) or QRMP quarterly filers (turnover up to INR 5 Crore)",
+        "Registered businesses claiming Input Tax Credit reconciled against auto-drafted GSTR-2B"
       ],
       "documents_required": {
         "taxpayer": [
@@ -269,20 +336,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "11th of every month",
-          "action": "GSTR-1 Monthly Outward Supply Return"
+          "timeline": "Monthly 11th (QRMP: 13th post-quarter)",
+          "action": "Outward supplies statement in Form GSTR-1",
+          "rule": "Sec 37 CGST",
+          "risk": "Delayed buyer ITC visibility and late fee"
         },
         {
-          "timeline": "20th of every month",
-          "action": "GSTR-3B Monthly Summary & Tax Payment"
+          "timeline": "Monthly 20th (QRMP: 22nd/24th)",
+          "action": "Summary tax return and liability settlement in Form GSTR-3B",
+          "rule": "Sec 39 CGST",
+          "risk": "Late fees and 18% p.a. interest on net cash tax"
         },
         {
-          "timeline": "December 31 Annually",
-          "action": "GSTR-9 Annual Return"
+          "timeline": "Monthly 25th (QRMP months 1 & 2)",
+          "action": "Tax payment deposit via PMT-06 challan",
+          "rule": "QRMP Scheme",
+          "risk": "Interest on shortfall"
         }
       ],
       "icon": "calendar",
-      "whatsapp_message_template": "Hi CraftEgon! I want to set up recurring GST return filing."
+      "whatsapp_message_template": "Hi CraftEgon! I want to set up recurring GST return filing.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Do I still have to file returns if sales were zero this month?",
+          "answer": "Yes. Nil GSTR-1 and Nil GSTR-3B returns are mandatory for every active GSTIN."
+        },
+        {
+          "question": "Can I claim ITC on an invoice missing from GSTR-2B?",
+          "answer": "Under Rule 36(4) and Section 16(2)(aa), ITC cannot generally be claimed unless furnished by the supplier and reflected in GSTR-2B."
+        },
+        {
+          "question": "Who can opt for the QRMP scheme?",
+          "answer": "Taxpayers with aggregate annual turnover up to INR 5 Crore in the preceding financial year, subject to timely prior filing."
+        }
+      ]
     },
     {
       "id": "annual-mca-roc-filings",
@@ -300,8 +388,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 92, 137, Forms AOC-4 & MGT-7/7A)",
       "short_description": "Annual secretarial compliance including drafting AGM documents, Directors' Report, filing Form AOC-4 and Form MGT-7/7A on MCA V3.",
       "eligibility": [
-        "All Private Limited, Public Limited, OPCs, and Section 8 companies",
-        "Entities with completed financial year (ending March 31)"
+        "Every registered Private Limited Company, OPC, and Public Limited Company (even with zero revenue)",
+        "Active LLPs subject to separate Form 11 and Form 8 annual filing schedules",
+        "Requires audited financial statements approved at the Annual General Meeting (AGM) prior to filing"
       ],
       "documents_required": {
         "company": [
@@ -336,20 +425,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Within 30 Days of AGM",
-          "action": "Form AOC-4 Financial Statements Filing"
+          "timeline": "By 30 September",
+          "action": "Hold AGM (6 months from FY end) and complete DIR-3 KYC",
+          "rule": "Sec 96 / Rule 12A",
+          "risk": "DIN deactivation and INR 5,000 reactivation fee"
         },
         {
-          "timeline": "Within 60 Days of AGM",
-          "action": "Form MGT-7/7A Annual Return Filing"
+          "timeline": "Within 30 days of AGM (30 Oct)",
+          "action": "File Financial Statements in Form AOC-4",
+          "rule": "Sec 137 Companies Act",
+          "risk": "INR 100 per day statutory additional fee"
         },
         {
-          "timeline": "By September 30",
-          "action": "DIR-3 KYC for all active directors"
+          "timeline": "Within 60 days of AGM (29 Nov)",
+          "action": "File Annual Return in Form MGT-7 / MGT-7A",
+          "rule": "Sec 92 Companies Act",
+          "risk": "INR 100 per day statutory additional fee"
         }
       ],
       "icon": "landmark",
-      "whatsapp_message_template": "Hi CraftEgon! I need to complete our company's Annual MCA ROC Filings."
+      "whatsapp_message_template": "Hi CraftEgon! I need to complete our company's Annual MCA ROC Filings.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Do zero-revenue companies still need to file AOC-4 and MGT-7A?",
+          "answer": "Yes. Every active registered company must file annual ROC returns regardless of turnover."
+        },
+        {
+          "question": "What is the difference between MGT-7 and MGT-7A?",
+          "answer": "OPCs and Small Companies file the abridged Form MGT-7A; other companies file Form MGT-7."
+        },
+        {
+          "question": "What penalty applies for delayed annual MCA filings?",
+          "answer": "Additional government fees of INR 100 per day per delayed form apply without an upper cap, alongside potential adjudication penalties."
+        }
+      ]
     },
     {
       "id": "director-kyc-appointment-resignation",
@@ -367,9 +477,9 @@
       "statutory_framework": "Companies Act, 2013 (Sections 149, 152, 168, Rule 12A, Forms DIR-3 KYC, DIR-11, DIR-12)",
       "short_description": "Filing of DIR-3 KYC (Web/e-form), DIN reactivation, Director onboarding (DIR-2, DIR-12) and formal cessation/resignation filings.",
       "eligibility": [
-        "Individuals holding Director Identification Number (DIN)",
-        "Companies appointing or taking note of resigning directors",
-        "Compliant board composition (minimum 2 directors for Pvt Ltd)"
+        "Every individual holding an active DIN (Director Identification Number) allotted on or before 31 March of the FY",
+        "Companies adding directors (Form DIR-12), regularizing additional directors, or recording resignations (DIR-11 / DIR-12)",
+        "Valid Class 3 DSC for the director and certifying professional"
       ],
       "documents_required": {
         "director": [
@@ -404,16 +514,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "September 30 Annually",
-          "action": "Mandatory Annual DIR-3 KYC filing"
+          "timeline": "By 30 September annually",
+          "action": "Submit DIR-3 KYC (e-Form or Web KYC) for every DIN holder",
+          "rule": "Rule 12A",
+          "risk": "DIN deactivated; INR 5,000 fee to reactivate"
         },
         {
-          "timeline": "Within 30 Days of event",
-          "action": "Form DIR-12 for Appointment or Resignation"
+          "timeline": "Within 30 days of board/shareholder event",
+          "action": "File Form DIR-12 for director appointment or resignation",
+          "rule": "Sec 152 / 168",
+          "risk": "Per-day additional MCA fees"
+        },
+        {
+          "timeline": "Within 30 days of resignation",
+          "action": "Optional/individual notice by resigning director in Form DIR-11",
+          "rule": "Sec 168 proviso",
+          "risk": "Delayed public record update if company defaults"
         }
       ],
       "icon": "user-check",
-      "whatsapp_message_template": "Hi CraftEgon! I need help with Director KYC or Appointment/Resignation."
+      "whatsapp_message_template": "Hi CraftEgon! I need help with Director KYC or Appointment/Resignation.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Must disqualified or non-active directors also file DIR-3 KYC?",
+          "answer": "Yes, every DIN holder whose status is Approved/Deactivated-for-KYC must file annually to avoid penalties."
+        },
+        {
+          "question": "Can a company maintain fewer than two directors permanently?",
+          "answer": "A Private Limited Company must maintain at least 2 directors (3 for Public, 1 for OPC)."
+        },
+        {
+          "question": "What if email or mobile linked to a DIN changed?",
+          "answer": "An updated e-Form DIR-3 KYC certified by a practicing CA/CS/CMA is required rather than simple Web KYC."
+        }
+      ]
     },
     {
       "id": "corporate-income-tax-return-filing",
@@ -431,9 +566,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Section 139(1), 115BAA/115BAB, Form ITR-6)",
       "short_description": "Comprehensive corporate tax computation, book profit MAT calculations, deduction optimization, and electronic filing of Form ITR-6.",
       "eligibility": [
-        "All companies incorporated in India (Private, Public, OPC)",
-        "Foreign companies with Indian permanent establishment/income",
-        "Mandatory filing irrespective of profit or loss"
+        "Every Private Limited, OPC, and Public Limited Company registered in India (mandatory regardless of profit or loss)",
+        "LLPs and Partnerships file Form ITR-5 (coordinated under same direct-tax practice)",
+        "Class 3 DSC of Managing Director/Authorized Signatory required for electronic verification"
       ],
       "documents_required": {
         "corporate": [
@@ -467,16 +602,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "October 31 of AY",
-          "action": "Filing deadline for corporate taxpayers subject to audit"
+          "timeline": "30 Sep (audit cases)",
+          "action": "Statutory Tax Audit Report filing (Form 3CA/3CB-3CD)",
+          "rule": "Sec 44AB",
+          "risk": "Penalty up to lower of 0.5% of turnover or INR 1.5 Lakh"
         },
         {
-          "timeline": "Quarterly (15th Jun/Sep/Dec/Mar)",
-          "action": "Advance Tax Installments (15%, 45%, 75%, 100%)"
+          "timeline": "31 Oct (non-TP) / 30 Nov (TP)",
+          "action": "Corporate return filing in Form ITR-6",
+          "rule": "Sec 139(1)",
+          "risk": "Late fee (Sec 234F), interest (234A), loss carry-forward barred"
+        },
+        {
+          "timeline": "31 Dec (belated/revised)",
+          "action": "Standard window for belated or revised ITR (if missed)",
+          "rule": "Sec 139(4)/(5)",
+          "risk": "Only Updated Return (ITR-U) available thereafter with extra tax"
         }
       ],
       "icon": "file-text",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance with Corporate ITR-6 filing."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance with Corporate ITR-6 filing.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Must a loss-making or zero-turnover company file ITR-6?",
+          "answer": "Yes. Filing Form ITR-6 is compulsory for every company even with zero income, and timely filing preserves loss carry-forward rights."
+        },
+        {
+          "question": "Can Section 115BAA be opted out later?",
+          "answer": "No. Once opted via Form 10-IC for an assessment year, Section 115BAA generally cannot be withdrawn for subsequent years."
+        },
+        {
+          "question": "Is there a government filing fee for ITR-6?",
+          "answer": "Income Tax portal filing carries no filing fee; applicable income tax, interest, and professional coordination fees apply."
+        }
+      ]
     },
     {
       "id": "tds-registration-quarterly-returns",
@@ -494,8 +654,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Chapter XVII-B, Sections 192-195, Forms 24Q, 26Q, 27Q)",
       "short_description": "TAN registration, periodic TDS deduction computation, challan verification (ITNS 281), and quarterly filing of Forms 24Q and 26Q.",
       "eligibility": [
-        "Any entity making salary, contract, commission, professional fee, or rent payments",
-        "Entities with valid Tax Deduction Account Number (TAN)"
+        "Any company, LLP, or liable business deducting tax at source on salaries (192), professional fees (194J), contracts (194C), rent (194I), etc.",
+        "Valid 10-digit TAN (Tax Deduction and Collection Account Number) allotted via Form 49B",
+        "TRACES portal registration for generating Form 16/16A certificates and handling defaults"
       ],
       "documents_required": {
         "deductor": [
@@ -529,16 +690,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "7th of each month",
-          "action": "TDS Deposit for preceding month (30th April for March)"
+          "timeline": "Monthly 7th (30 Apr for March)",
+          "action": "Deposit deducted TDS via ITNS 281 challan",
+          "rule": "Sec 200 / Rule 30",
+          "risk": "1.5% per month interest and 30% expense disallowance"
         },
         {
-          "timeline": "Quarterly (31st Jul, 31st Oct, 31st Jan, 31st May)",
-          "action": "Quarterly TDS Return Filing (Form 24Q/26Q)"
+          "timeline": "31 Jul / 31 Oct / 31 Jan / 31 May",
+          "action": "File quarterly Form 24Q (salary) and Form 26Q (non-salary)",
+          "rule": "Rule 31A",
+          "risk": "INR 200/day late fee (Sec 234E) plus Sec 271H penalty"
+        },
+        {
+          "timeline": "15 days post-filing (15 Jun for 16)",
+          "action": "Download and issue Form 16 / Form 16A certificates via TRACES",
+          "rule": "Sec 203",
+          "risk": "INR 100/day delay penalty per certificate"
         }
       ],
       "icon": "calculator",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance with TDS compliance and quarterly returns."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance with TDS compliance and quarterly returns.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "What happens if a quarterly TDS return is delayed?",
+          "answer": "Section 234E levies INR 200 per day until filed (capped at TDS amount), and Section 271H permits additional penalties."
+        },
+        {
+          "question": "What is the Q4 TDS return deadline?",
+          "answer": "May 31 following the close of the financial year (Q1: Jul 31, Q2: Oct 31, Q3: Jan 31)."
+        },
+        {
+          "question": "Can expenses be disallowed for unpaid TDS?",
+          "answer": "Yes, under Section 40(a)(ia), 30% of covered resident expenditure may be disallowed if TDS is not deducted or deposited within due dates."
+        }
+      ]
     },
     {
       "id": "trademark-registration-filing",
@@ -556,9 +742,9 @@
       "statutory_framework": "Trade Marks Act, 1999 & Trade Marks Rules, 2017 (Nice Classification, Form TM-A)",
       "short_description": "Comprehensive trademark search across 45 classes, drafting distinctiveness brief, Form TM-A filing on IP India, and TM monitor setup.",
       "eligibility": [
-        "Individuals, Proprietors, Startups, LLPs, Companies, and Trusts",
-        "Holders of unique brand names, logos, catchphrases, or sound marks",
-        "Eligible for 50% govt fee concession with MSME / DPIIT certificate"
+        "Any individual, startup, MSME, LLP, company, trust, or foreign entity using or proposing to use a distinctive brand mark",
+        "Wordmark, logo/device mark, tagline, sound mark, or shape mark mapped to Nice Classes 1 to 45",
+        "DPIIT/Udyam certificate eligible for 50% government challan fee rebate (INR 4,500 vs INR 9,000 standard e-filing per class)"
       ],
       "documents_required": {
         "applicant": [
@@ -593,16 +779,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Within 30 Days of Examination",
-          "action": "File response to Examination Report if objection raised"
+          "timeline": "At filing (TM-A)",
+          "action": "Execute Form TM-48 POA and submit Form TM-A via registered IP Agent",
+          "rule": "Trade Marks Act 1999",
+          "risk": "Delayed priority date"
         },
         {
-          "timeline": "Every 10 Years",
-          "action": "Trademark Renewal in Form TM-R"
+          "timeline": "Within 30 days of Exam Report",
+          "action": "Respond to any Section 9/11 objection report issued by Examiner",
+          "rule": "Rule 33 TM Rules",
+          "risk": "Application marked Abandoned"
+        },
+        {
+          "timeline": "Every 10 years (Form TM-R)",
+          "action": "Renew registered trademark before expiry",
+          "rule": "Sec 25 TM Act",
+          "risk": "Removal from Register after grace period"
         }
       ],
       "icon": "shield-check",
-      "whatsapp_message_template": "Hi CraftEgon! I want to file a Trademark registration for my brand."
+      "whatsapp_message_template": "Hi CraftEgon! I want to file a Trademark registration for my brand.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "When can I start using the TM symbol vs the R symbol?",
+          "answer": "TM may be used once Form TM-A is filed; the registered symbol (R) is lawful only after the Certificate of Registration is issued."
+        },
+        {
+          "question": "Does share-capital incorporation stamp duty apply to trademarks?",
+          "answer": "No. Government IP India application challans apply per class and applicant category at actuals."
+        },
+        {
+          "question": "Is trademark registration guaranteed upon filing?",
+          "answer": "No. Grant is at the sole discretion of the Registrar of Trade Marks after examination and the 4-month public opposition window."
+        }
+      ]
     },
     {
       "id": "trademark-examination-reply-objection",
@@ -620,8 +831,9 @@
       "statutory_framework": "Trade Marks Act, 1999 (Sections 9 & 11 Objections, Form TM-MISC)",
       "short_description": "Formulating detailed legal response countering Section 9 (distinctiveness) or Section 11 (conflict) examination objections with case law citations.",
       "eligibility": [
-        "Trademark applicants issued with an Examination Report with 'Objected' status",
-        "Application within 30 days of examination report dispatch"
+        "Applicants holding an active Form TM-A application that received a Trade Marks Registry Examination Report",
+        "Objections citing Section 9 (absolute grounds: descriptiveness/distinctiveness) or Section 11 (relative grounds: earlier similar marks)",
+        "Contested opposition hearings or court appeals are referred to enrolled trademark advocates (Tier 3)"
       ],
       "documents_required": {
         "applicant": [
@@ -654,12 +866,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Within 30 Days of Notice",
-          "action": "Mandatory written reply submission to avoid abandonment"
+          "timeline": "Within 30 days of dispatch",
+          "action": "Upload formal written Examination Reply on IP India portal",
+          "rule": "Rule 33 TM Rules",
+          "risk": "Application marked Abandoned"
+        },
+        {
+          "timeline": "Prior to Show Cause Hearing",
+          "action": "Prepare hearing submission or request adjournment (Form TM-M)",
+          "rule": "TM Rules 2017",
+          "risk": "Ex-parte refusal order"
+        },
+        {
+          "timeline": "4 months post-Journal",
+          "action": "Monitor third-party opposition window once accepted",
+          "rule": "Sec 21 TM Act",
+          "risk": "Separate TM-O counter-statement deadlines apply"
         }
       ],
       "icon": "file-check",
-      "whatsapp_message_template": "Hi CraftEgon! I received a Trademark Examination Objection and need to file a reply."
+      "whatsapp_message_template": "Hi CraftEgon! I received a Trademark Examination Objection and need to file a reply.",
+      "tier": 2,
+      "faqs": [
+        {
+          "question": "Does receiving an objection mean my trademark is rejected?",
+          "answer": "No. It requests clarification or legal justification before acceptance for Journal publication."
+        },
+        {
+          "question": "What if the 30-day reply window has just passed?",
+          "answer": "Check portal status immediately; an extension (Form TM-M) or restoration strategy depends on whether abandonment order has issued."
+        },
+        {
+          "question": "Does filing a reply guarantee acceptance?",
+          "answer": "No. The Examiner/Registrar decides acceptance based on legal merits, evidence, and hearing submissions."
+        }
+      ]
     },
     {
       "id": "employment-agreements-ndas-noncompete",
@@ -677,8 +918,9 @@
       "statutory_framework": "Indian Contract Act, 1872 (Section 27), Specific Relief Act, 1963, IT Act, 2000",
       "short_description": "Custom drafting of comprehensive employment contracts, proprietary information & invention assignment (PIIA), NDAs, and restrictive covenants.",
       "eligibility": [
-        "Startups, SMEs, and enterprises hiring executives, developers, or contractors",
-        "Organizations protecting proprietary source code, customer databases, or trade secrets"
+        "Startups, SMEs, and enterprises onboarding full-time employees, consultants, interns, or senior executives in India",
+        "Agreements involving IP ownership (PIIA), trade secret NDAs, ESOP references, and DPDP employee notices",
+        "Employment litigation or labour tribunal disputes are handled exclusively by enrolled advocates (Tier 3)"
       ],
       "documents_required": {
         "employer": [
@@ -711,12 +953,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Prior to joining",
-          "action": "Execution of employment agreements and IP assignment"
+          "timeline": "Prior to joining date",
+          "action": "Execute Employment Agreement, PIIA, and Confidentiality/NDA",
+          "rule": "Indian Contract Act",
+          "risk": "Ambiguous IP ownership over code/designs"
+        },
+        {
+          "timeline": "At statutory threshold",
+          "action": "Align gratuity, PF/ESIC, leave, and notice terms with state Shops Act",
+          "rule": "State S&E / Labour Laws",
+          "risk": "Labour inspection non-compliance"
+        },
+        {
+          "timeline": "At employee exit",
+          "action": "Sign Exit Affirmation, IP handover, and asset return acknowledgment",
+          "rule": "Contractual Covenant",
+          "risk": "Post-exit trade secret leakage"
         }
       ],
       "icon": "file-signature",
-      "whatsapp_message_template": "Hi CraftEgon! I need custom employment agreements and NDAs drafted."
+      "whatsapp_message_template": "Hi CraftEgon! I need custom employment agreements and NDAs drafted.",
+      "tier": 3,
+      "faqs": [
+        {
+          "question": "Are 2-year post-employment non-compete clauses enforceable in India?",
+          "answer": "Generally no. Under Section 27 of the Indian Contract Act, 1872, agreements restraining lawful profession post-termination are void (narrow statutory exceptions apply)."
+        },
+        {
+          "question": "Do freelancers automatically assign IP copyright to the hiring company?",
+          "answer": "No. Unlike standard employment works created in the course of employment, independent contractor IP must be assigned in writing under the Copyright Act."
+        },
+        {
+          "question": "Does CraftEgon represent employers in labour courts?",
+          "answer": "No. Court or tribunal representation is referred exclusively to independent enrolled advocates (Tier 3, INR 0 referral fee)."
+        }
+      ]
     },
     {
       "id": "dpdp-act-data-privacy-readiness",
@@ -734,8 +1005,9 @@
       "statutory_framework": "Digital Personal Data Protection Act, 2023 (DPDP Act) & IT Act, 2000",
       "short_description": "Enterprise readiness audit, data mapping, consent notice drafting, data principal grievance workflows, and DPO governance structure.",
       "eligibility": [
-        "Digital platforms, mobile apps, SaaS, FinTech, and e-commerce companies processing personal data in India",
-        "Entities designated as Data Fiduciaries or Significant Data Fiduciaries"
+        "Any organization processing digital personal data of individuals in India (SaaS, fintech, D2C, healthcare, HR portals, B2B apps)",
+        "Entities collecting data online or digitizing offline records acting as Data Fiduciaries",
+        "Data Protection Board (DPBI) or judicial proceedings handled solely by independent enrolled advocates (Tier 3)"
       ],
       "documents_required": {
         "enterprise": [
@@ -768,12 +1040,41 @@
       ],
       "post_registration_deadlines": [
         {
-          "timeline": "Continuous",
-          "action": "Maintenance of consent logs and 72-hour breach reporting readiness"
+          "timeline": "Phased per DPDP Rules",
+          "action": "Publish plain-language Section 5 privacy notices and verifiable consent logs",
+          "rule": "DPDP Act 2023",
+          "risk": "Statutory penalty exposure (see Act Schedule)"
+        },
+        {
+          "timeline": "Ongoing operations",
+          "action": "Maintain Data Principal rights workflows (access, correction, erasure, grievance)",
+          "rule": "Sec 11-14 DPDP",
+          "risk": "Non-compliance complaints before DPBI"
+        },
+        {
+          "timeline": "Upon personal data breach",
+          "action": "Trigger breach notification escalation per notified DPDP Rules",
+          "rule": "Sec 8(6) DPDP",
+          "risk": "Penalties up to INR 250 Cr for safeguard failures"
         }
       ],
       "icon": "lock",
-      "whatsapp_message_template": "Hi CraftEgon! We need a DPDP Act 2023 Compliance & Readiness Audit."
+      "whatsapp_message_template": "Hi CraftEgon! We need a DPDP Act 2023 Compliance & Readiness Audit.",
+      "tier": 3,
+      "faqs": [
+        {
+          "question": "What is the maximum statutory penalty under the DPDP Act, 2023?",
+          "answer": "Up to INR 250 Crore for failure to take reasonable security safeguards to prevent a personal data breach, per the Act's Schedule."
+        },
+        {
+          "question": "Does the DPDP Act apply to employee HR records?",
+          "answer": "Yes, digital personal data processed for employment purposes falls within scope, subject to legitimate-use exemptions under Section 7."
+        },
+        {
+          "question": "Does publishing a privacy policy alone make us DPDP compliant?",
+          "answer": "No. Operational consent records, data minimization, vendor DPAs, breach response, and rights workflows are required alongside notices."
+        }
+      ]
     },
     {
       "id": "one-person-company-registration",
@@ -791,8 +1092,10 @@
       "statutory_framework": "Companies Act, 2013 (Section 2(62), SPICe+ MCA V3)",
       "short_description": "Sole entrepreneur incorporation combining corporate limited liability with single-owner equity control and nominee declaration in Form INC-3.",
       "eligibility": [
-        "Single natural person who is an Indian Citizen",
-        "Nominee consent in Form INC-3"
+        "Single natural person who is an Indian citizen (resident or non-resident meeting Rule 3 residency threshold)",
+        "Mandatory nomination of a second individual as nominee with signed Form INC-3 consent",
+        "Same natural person cannot incorporate more than one OPC at the same time",
+        "Non-banking financial investment activities and charitable Section 8 objects are excluded"
       ],
       "documents_required": {
         "promoter": [
@@ -826,7 +1129,42 @@
         }
       ],
       "icon": "user",
-      "whatsapp_message_template": "Hi CraftEgon! I want to register a One Person Company (OPC)."
+      "whatsapp_message_template": "Hi CraftEgon! I want to register a One Person Company (OPC).",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "First auditor appointment and statutory register setup",
+          "rule": "Sec 139(6)",
+          "risk": "Delayed annual audit and compliance gap"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Commencement of Business filing in Form INC-20A",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty and trading restriction"
+        },
+        {
+          "timeline": "Annually by 30 Sep / 30 Oct / 29 Nov",
+          "action": "DIR-3 KYC, Form AOC-4, and Form MGT-7A annual filings",
+          "rule": "Sec 92 / 137",
+          "risk": "Per-day MCA additional fees"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How many people are needed to start an OPC?",
+          "answer": "One shareholder/director plus one nominee who gives consent in Form INC-3."
+        },
+        {
+          "question": "Does state stamp duty apply to OPC incorporation?",
+          "answer": "Yes. Authorized share capital determines state MOA/AOA stamp duty at actuals on MCA V3."
+        },
+        {
+          "question": "Can an OPC later convert to a Private Limited Company?",
+          "answer": "Yes, by adding at least one more shareholder and director and filing Form INC-6."
+        }
+      ]
     },
     {
       "id": "public-limited-company-incorporation",
@@ -844,8 +1182,10 @@
       "statutory_framework": "Companies Act, 2013 (Section 2(71), SPICe+ MCA V3)",
       "short_description": "Incorporation of public corporate entity eligible for widespread equity participation, capital expansion, and debenture issuance.",
       "eligibility": [
-        "Minimum 7 Shareholders & 3 Directors",
-        "At least 1 Resident Director"
+        "Minimum seven shareholders (natural persons or body corporates) and three directors",
+        "At least one Resident Indian director on the board",
+        "No minimum paid-up capital threshold under the Companies (Amendment) Act, 2015",
+        "Registered office premises in India with ownership proof or lease/NOC"
       ],
       "documents_required": {
         "directors": [
@@ -878,7 +1218,42 @@
         }
       ],
       "icon": "building",
-      "whatsapp_message_template": "Hi CraftEgon! I want to incorporate a Public Limited Company."
+      "whatsapp_message_template": "Hi CraftEgon! I want to incorporate a Public Limited Company.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "First board meeting and appointment of Statutory Auditor (ADT-1)",
+          "rule": "Sec 173 / 139",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Declaration of Commencement of Business (Form INC-20A)",
+          "rule": "Sec 10A",
+          "risk": "Penalty and bar on commencing operations or borrowing"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "Form AOC-4, Form MGT-7, and Secretarial/DIR-3 KYC compliance",
+          "rule": "Sec 92 / 137",
+          "risk": "Additional statutory fees per delayed day"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does incorporating a Public Limited Company list shares on NSE/BSE?",
+          "answer": "No. Incorporation forms an unlisted public company. Stock exchange listing is a separate SEBI-regulated process."
+        },
+        {
+          "question": "How many directors and shareholders are mandatory?",
+          "answer": "At least 3 directors and 7 shareholders at incorporation."
+        },
+        {
+          "question": "Do Public Limited Companies face extra governance rules?",
+          "answer": "Yes, including stricter board meeting, managerial remuneration, and statutory disclosure obligations."
+        }
+      ]
     },
     {
       "id": "nidhi-company-registration",
@@ -896,8 +1271,10 @@
       "statutory_framework": "Companies Act, 2013 (Section 406) & Nidhi Rules, 2014 / NDH-4 compliance",
       "short_description": "Registration of non-banking mutual benefit finance company cultivating savings among members under strict MCA Nidhi regulatory guidelines.",
       "eligibility": [
-        "Minimum 7 members & 3 directors",
-        "Minimum ₹10L paid-up equity capital"
+        "Minimum seven shareholders and three directors incorporated as a Public Limited Company",
+        "Name must end with 'Nidhi Limited' and main objects limited strictly to borrowing/lending among members",
+        "Compliance with Nidhi Rules, 2014 (as amended) regarding net owned funds and member thresholds",
+        "Prohibition on chit funds, hire purchase, leasing finance, insurance, or microfinance outside Nidhi scope"
       ],
       "documents_required": {
         "members": [
@@ -925,7 +1302,42 @@
         }
       ],
       "icon": "coins",
-      "whatsapp_message_template": "Hi CraftEgon! I want to register a Nidhi Company."
+      "whatsapp_message_template": "Hi CraftEgon! I want to register a Nidhi Company.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 120 days of COI",
+          "action": "Filing Form NDH-4 for Central Government Nidhi status declaration (as applicable under amended rules)",
+          "rule": "Nidhi Rules 2014",
+          "risk": "Bar on raising member deposits or opening branches"
+        },
+        {
+          "timeline": "Within 1 year of COI",
+          "action": "Reach minimum 200 members and prescribed Net Owned Funds ratio",
+          "rule": "Rule 5 Nidhi Rules",
+          "risk": "Mandatory NDH-2 extension application or regulatory action"
+        },
+        {
+          "timeline": "Half-yearly (NDH-3) & Annual (NDH-1)",
+          "action": "Statutory member, deposit, and loan ratio returns on MCA V3",
+          "rule": "Nidhi Rules 2014",
+          "risk": "Additional filing fees and deposit restrictions"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a Nidhi Company lend to non-members?",
+          "answer": "No. Deposits and loans are strictly permitted only with registered members."
+        },
+        {
+          "question": "Is RBI NBFC registration required?",
+          "answer": "Notified Nidhi Companies receive limited exemptions from certain RBI NBFC provisions, subject to MCA Nidhi Rules compliance."
+        },
+        {
+          "question": "Is Nidhi approval guaranteed on incorporation?",
+          "answer": "No. Incorporation creates a public company; Nidhi status requires separate compliance and government review under NDH-4."
+        }
+      ]
     },
     {
       "id": "section-8-ngo-company",
@@ -943,8 +1355,10 @@
       "statutory_framework": "Companies Act, 2013 (Section 8, Form INC-12 Licence)",
       "short_description": "Non-profit corporate structure with MCA Section 8 licence for charitable objectives, research, art, education, and CSR grant eligibility.",
       "eligibility": [
-        "Charitable, social, or environmental non-profit objectives",
-        "No dividend distribution to members"
+        "Minimum two directors and two shareholders (Private) or seven shareholders and three directors (Public)",
+        "Non-profit objects covering education, charity, science, arts, sports, research, social welfare, or environment",
+        "Mandatory restriction prohibiting dividend distribution to members",
+        "All income and profits must be applied solely toward promoting the declared charitable objects"
       ],
       "documents_required": {
         "founders": [
@@ -972,7 +1386,42 @@
         }
       ],
       "icon": "heart-handshake",
-      "whatsapp_message_template": "Hi CraftEgon! I want to incorporate a Section 8 NGO Company."
+      "whatsapp_message_template": "Hi CraftEgon! I want to incorporate a Section 8 NGO Company.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 / 180 days of COI",
+          "action": "First auditor appointment (ADT-1) and commencement declaration (INC-20A)",
+          "rule": "Companies Act 2013",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Post-COI (optional tax track)",
+          "action": "Income Tax Section 12AB and 80G provisional applications (Form 10A)",
+          "rule": "Income Tax Act",
+          "risk": "Loss of tax exemption or donor deduction benefits"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "AOC-4, MGT-7, DIR-3 KYC, and ITR-7 filing",
+          "rule": "Sec 92 / 137 / 139",
+          "risk": "MCA late fees and risk of Section 8 license revocation"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does Section 8 incorporation automatically grant 80G tax exemption?",
+          "answer": "No. Section 12AB and 80G approvals require separate applications on the Income Tax e-filing portal after incorporation."
+        },
+        {
+          "question": "Can promoters withdraw profits as dividends?",
+          "answer": "No. All surplus must be reinvested solely toward the entity's charitable objects."
+        },
+        {
+          "question": "Can foreign donations be accepted immediately?",
+          "answer": "No. Receiving foreign contributions requires prior registration or permission under FCRA, 2010."
+        }
+      ]
     },
     {
       "id": "startup-india-dpiit-recognition",
@@ -990,9 +1439,10 @@
       "statutory_framework": "DPIIT Guidelines, Ministry of Commerce & Section 80-IAC / 56(2)(viib) Exemption",
       "short_description": "Official DPIIT recognition unlocking 3-year Section 80-IAC tax holiday, Angel Tax exemption, fast-track patent review, and govt tender advantages.",
       "eligibility": [
-        "Entity incorporated < 10 years ago",
-        "Annual turnover < ₹100 Crore",
-        "Innovative product/service with scalable potential"
+        "Incorporated as Private Limited Company, Registered Partnership Firm, or LLP in India",
+        "Age less than 10 years from the date of incorporation or registration",
+        "Annual turnover has not exceeded INR 100 Crore in any preceding financial year",
+        "Working toward innovation, development, or improvement of products/services with scalable employment or wealth creation potential"
       ],
       "documents_required": {
         "startup": [
@@ -1017,7 +1467,42 @@
         }
       ],
       "icon": "rocket",
-      "whatsapp_message_template": "Hi CraftEgon! I need help securing Startup India DPIIT recognition."
+      "whatsapp_message_template": "Hi CraftEgon! I need help securing Startup India DPIIT recognition.",
+      "tier": 1,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Before 10 years from COI",
+          "action": "Maintain eligibility criteria and updated NSWS/DPIIT profile",
+          "rule": "DPIIT Notification",
+          "risk": "Recognition expiry after 10-year or INR 100 Cr threshold"
+        },
+        {
+          "timeline": "Post-Recognition (optional)",
+          "action": "Separate Inter-Ministerial Board (IMB) application for Section 80-IAC tax holiday",
+          "rule": "Sec 80-IAC",
+          "risk": "Tax exemption not available merely from DPIIT certificate"
+        },
+        {
+          "timeline": "At IP Filing Stage",
+          "action": "Submit DPIIT certificate for fee rebate eligibility under Trade Marks / Patents Rules",
+          "rule": "TM / Patent Rules",
+          "risk": "Standard non-startup government challan rates apply"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does DPIIT recognition automatically grant a 3-year income tax holiday?",
+          "answer": "No. Section 80-IAC tax exemption requires a separate Inter-Ministerial Board (IMB) application and approval."
+        },
+        {
+          "question": "Can a Sole Proprietorship apply for DPIIT recognition?",
+          "answer": "No. Eligible entities are Private Limited Companies, LLPs, and Registered Partnership Firms."
+        },
+        {
+          "question": "Are entities formed by splitting an existing business eligible?",
+          "answer": "No. Reconstructed or split entities are excluded under DPIIT criteria."
+        }
+      ]
     },
     {
       "id": "foreign-subsidiary-setup-india",
@@ -1035,8 +1520,10 @@
       "statutory_framework": "Companies Act, 2013, FEMA 1999 & RBI FDI Regulations (FC-GPR / FIRMS Portal)",
       "short_description": "FDI-compliant Indian subsidiary incorporation for overseas corporations, RBI FIRMS portal onboarding, and Form FC-GPR equity allotment.",
       "eligibility": [
-        "Foreign parent corporation board resolution approving India setup",
-        "At least 1 Indian Resident Director"
+        "Foreign parent body corporate or non-resident promoters investing under permissible FEMA FDI sectors (automatic or government route)",
+        "Minimum two directors (at least one Resident Indian director) and two shareholders",
+        "Foreign corporate charter, board resolution, and KYC documents apostilled or notarized/consularized in the home country",
+        "Registered office premises in India with NOC and recent utility proof"
       ],
       "documents_required": {
         "parent": [
@@ -1069,7 +1556,42 @@
         }
       ],
       "icon": "globe",
-      "whatsapp_message_template": "Hi CraftEgon! We want to establish an Indian Foreign Subsidiary."
+      "whatsapp_message_template": "Hi CraftEgon! We want to establish an Indian Foreign Subsidiary.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of share allotment",
+          "action": "RBI Single Master Form FC-GPR filing on FIRMS portal",
+          "rule": "FEMA 1999",
+          "risk": "Late Submission Fee (LSF) and compounding exposure"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Form INC-20A commencement filing post-inward remittance",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty and business restriction"
+        },
+        {
+          "timeline": "By 15 July annually",
+          "action": "RBI FLA (Foreign Liabilities and Assets) annual return",
+          "rule": "FEMA 1999",
+          "risk": "FEMA contravention and penalty proceedings"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do foreign directors need to visit India for incorporation?",
+          "answer": "Usually no, provided identity/address proofs and board resolutions are properly notarized/apostilled per Indian rules and DSC e-KYC completes."
+        },
+        {
+          "question": "Is RBI reporting mandatory after receiving equity capital?",
+          "answer": "Yes. Form FC-GPR must be filed within 30 days of share allotment through the RBI FIRMS portal."
+        },
+        {
+          "question": "What annual RBI return applies to foreign subsidiaries?",
+          "answer": "The Foreign Liabilities and Assets (FLA) return is generally due annually by July 15."
+        }
+      ]
     },
     {
       "id": "gst-annual-return-gstr9",
@@ -1087,8 +1609,9 @@
       "statutory_framework": "CGST Act, 2017 (Section 44, Rule 80, Form GSTR-9)",
       "short_description": "Annual reconciliation of monthly GSTR-1, GSTR-3B, audited financials, and Table 8A ITC matching for total annual indirect tax settlement.",
       "eligibility": [
-        "All registered taxpayers with regular GSTIN status",
-        "Turnover > ₹2 Cr mandatory filing"
+        "Regular GST taxpayers exceeding annual aggregate turnover threshold (INR 2 Crore as notified annually, subject to CBIC notifications)",
+        "Entities requiring full-year reconciliation across GSTR-1, GSTR-3B, GSTR-2B, and audited books",
+        "Taxpayers voluntarily opting to file annual summary declarations for audit trail clarity"
       ],
       "documents_required": {
         "accounts": [
@@ -1112,7 +1635,42 @@
         }
       ],
       "icon": "file-check",
-      "whatsapp_message_template": "Hi CraftEgon! I need to file our GST Annual Return (GSTR-9)."
+      "whatsapp_message_template": "Hi CraftEgon! I need to file our GST Annual Return (GSTR-9).",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Annually by 31 December",
+          "action": "Filing Form GSTR-9 for the preceding financial year",
+          "rule": "Sec 44 CGST",
+          "risk": "Statutory late fee per day capped by turnover slab"
+        },
+        {
+          "timeline": "Prior to 30 Nov following FY",
+          "action": "Last standard window for prior-FY ITC claims/invoice amendments",
+          "rule": "Sec 16(4) / 37",
+          "risk": "Permanent lapse of unclaimed ITC"
+        },
+        {
+          "timeline": "Concurrent (if turnover > INR 5 Cr)",
+          "action": "Prepare Form GSTR-9C reconciliation statement",
+          "rule": "Rule 80 CGST",
+          "risk": "Scrutiny notices for unreconciled turnover or tax"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can Form GSTR-9 be revised once filed?",
+          "answer": "No. GSTR-9 cannot be revised after submission, so pre-filing reconciliation is critical."
+        },
+        {
+          "question": "Is GSTR-9 mandatory for composition dealers?",
+          "answer": "Composition dealers file Form GSTR-9A/GSTR-4 per notified requirements rather than GSTR-9."
+        },
+        {
+          "question": "What if a tax shortfall is found during GSTR-9 preparation?",
+          "answer": "Short-paid liability is typically discharged voluntarily via Form DRC-03 along with applicable interest."
+        }
+      ]
     },
     {
       "id": "gst-notice-reply-assessment",
@@ -1130,7 +1688,9 @@
       "statutory_framework": "CGST Act, 2017 (Sections 61, 73, 74, Forms DRC-01, ASMT-10)",
       "short_description": "Drafting technical legal responses to scrutiny notices, ITC mismatches (Rule 36(4)), E-way bill detentions, and DRC-01 show-cause notices.",
       "eligibility": [
-        "Taxpayers served with ASMT-10, DRC-01A, DRC-01 or summons"
+        "Taxpayers receiving ASMT-10 scrutiny notices, DRC-01/DRC-01A show cause notices, or ITC mismatch intimations (DRC-01B/DRC-01C)",
+        "Entities facing GST suspension notices (REG-17) or e-way bill detention orders requiring written replies",
+        "Contested departmental hearings or court writs are handled exclusively by enrolled advocates / authorized practitioners (Tier 3)"
       ],
       "documents_required": {
         "notices": [
@@ -1155,7 +1715,42 @@
         }
       ],
       "icon": "alert-circle",
-      "whatsapp_message_template": "Hi CraftEgon! I received a GST Notice and need a professional reply."
+      "whatsapp_message_template": "Hi CraftEgon! I received a GST Notice and need a professional reply.",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "7 days (DRC-01B/01C / REG-17)",
+          "action": "Submit difference explanation or show-cause suspension reply",
+          "rule": "CGST Rules",
+          "risk": "Return filing block or GSTIN cancellation"
+        },
+        {
+          "timeline": "30 days (typical ASMT-10 / DRC-01)",
+          "action": "File written factual and legal response with supporting reconciliations",
+          "rule": "Sec 61 / 73 / 74",
+          "risk": "Ex-parte demand order confirming tax, interest, and penalty"
+        },
+        {
+          "timeline": "Within 3 months of Order",
+          "action": "Evaluate appeal filing window before Appellate Authority (APL-01)",
+          "rule": "Sec 107 CGST",
+          "risk": "Order becomes final and enforceable"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What happens if a GST notice deadline passes without reply?",
+          "answer": "The proper officer may pass an ex-parte assessment order confirming demand, interest, and penalties."
+        },
+        {
+          "question": "Does CraftEgon represent clients in High Court writ petitions?",
+          "answer": "No. Court litigation and formal tribunal representation are conducted solely by independent enrolled advocates (Tier 3)."
+        },
+        {
+          "question": "Should I share portal OTPs directly in the contact form?",
+          "answer": "No. Never enter passwords or OTPs in web forms; credentials are exchanged only directly with your assigned professional."
+        }
+      ]
     },
     {
       "id": "e-invoicing-setup-compliance",
@@ -1173,7 +1768,9 @@
       "statutory_framework": "CGST Rules, 2017 (Rule 48(4), Notification No. 10/2023-CT, IRP Integration)",
       "short_description": "IRP portal registration, API/ERP integration guidance, IRN generation, and dynamic QR code compliance for B2B transactions.",
       "eligibility": [
-        "Businesses with aggregate turnover > ₹5 Crore in any preceding FY"
+        "GST-registered businesses whose aggregate turnover exceeded INR 5 Crore in any preceding financial year since FY 2017-18",
+        "B2B taxable supplies, exports, debit notes, and credit notes issued by covered taxpayers",
+        "Businesses voluntarily preparing ERP/accounting workflows ahead of expected threshold expansion"
       ],
       "documents_required": {
         "entity": [
@@ -1197,7 +1794,42 @@
         }
       ],
       "icon": "qr-code",
-      "whatsapp_message_template": "Hi CraftEgon! I need to implement E-Invoicing for my business."
+      "whatsapp_message_template": "Hi CraftEgon! I need to implement E-Invoicing for my business.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Before issuing B2B invoice",
+          "action": "Report invoice JSON to IRP to obtain IRN and signed QR code",
+          "rule": "Rule 48(4) CGST",
+          "risk": "Invoice treated as invalid; buyer ITC disallowed"
+        },
+        {
+          "timeline": "Within 24 hours of IRN",
+          "action": "Window for cancelling an IRN on IRP (amendment requires credit note)",
+          "rule": "IRP Advisory",
+          "risk": "Must issue formal credit note after 24 hours"
+        },
+        {
+          "timeline": "Within 30 days (notified slab)",
+          "action": "IRP reporting window limit where applicable by turnover notification",
+          "rule": "GSTN Notification",
+          "risk": "IRP rejects late backdated B2B invoices"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does e-invoicing apply to B2C retail invoices?",
+          "answer": "No. Rule 48(4) e-invoicing applies to B2B, SEZ, and export supplies; specified B2C dynamic QR rules apply at higher turnover slabs."
+        },
+        {
+          "question": "Can an IRN be edited after generation?",
+          "answer": "No. Errors require cancellation within 24 hours or issuing a formal credit note thereafter."
+        },
+        {
+          "question": "What if a covered business issues a plain PDF without an IRN?",
+          "answer": "Under Rule 48(5), such an invoice is treated as not being a valid tax invoice and exposes both supplier and buyer to penalties/ITC denial."
+        }
+      ]
     },
     {
       "id": "director-din-allotment",
@@ -1215,8 +1847,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 153, 154, Form DIR-3)",
       "short_description": "Procurement of Director Identification Number (DIN) via Form DIR-3 for onboarding existing corporate boards.",
       "eligibility": [
-        "Individual intending to become director in existing company",
-        "Holding valid PAN & identity proofs"
+        "Proposed directors of existing companies who do not already hold a valid DIN",
+        "Requires verified identity/address proof, active Class 3 DSC, and supporting board resolution of the appointing company",
+        "Applicants incorporating a new company obtain DIN inside SPICe+ rather than separate DIR-3"
       ],
       "documents_required": {
         "applicant": [
@@ -1241,7 +1874,42 @@
         }
       ],
       "icon": "id-card",
-      "whatsapp_message_template": "Hi CraftEgon! I need to obtain a Director Identification Number (DIN)."
+      "whatsapp_message_template": "Hi CraftEgon! I need to obtain a Director Identification Number (DIN).",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Prior to appointment",
+          "action": "Obtain approved DIN before executing Form DIR-12 appointment",
+          "rule": "Sec 152(3)",
+          "risk": "Appointment cannot legally take effect without DIN"
+        },
+        {
+          "timeline": "Within 30 days of change",
+          "action": "Report permanent address/name updates via Form DIR-6",
+          "rule": "Rule 12",
+          "risk": "Mismatch between DIN and company KYC records"
+        },
+        {
+          "timeline": "Annually by 30 September",
+          "action": "Complete annual DIR-3 KYC verification",
+          "rule": "Rule 12A",
+          "risk": "DIN deactivation and INR 5,000 fee"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can one person hold two DINs?",
+          "answer": "No. Holding multiple DINs is prohibited under Section 155 of the Companies Act, 2013."
+        },
+        {
+          "question": "Is DIR-3 needed when incorporating a brand-new company?",
+          "answer": "No. Up to three new DINs are allotted directly through SPICe+ Part B during incorporation."
+        },
+        {
+          "question": "Does a foreign national need a passport for DIN?",
+          "answer": "Yes, a valid passport (notarized/apostilled as required) is mandatory identity proof for foreign applicants."
+        }
+      ]
     },
     {
       "id": "company-name-change",
@@ -1259,7 +1927,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 13, Forms RUN, MGT-14, INC-24)",
       "short_description": "Complete corporate name change including RUN name clearance, drafting EGM special resolution, filing Form MGT-14, and obtaining new COI in INC-24.",
       "eligibility": [
-        "Compliant company with up-to-date ROC filings (AOC-4, MGT-7)"
+        "Active company with up-to-date ROC returns and board/shareholder approval via Special Resolution",
+        "Proposed new name must pass MCA Rule 8 uniqueness and IP India trademark screening",
+        "Companies changing main business objects concurrently may require coordinated MOA alteration"
       ],
       "documents_required": {
         "company": [
@@ -1288,7 +1958,42 @@
         }
       ],
       "icon": "type",
-      "whatsapp_message_template": "Hi CraftEgon! We want to change our company name."
+      "whatsapp_message_template": "Hi CraftEgon! We want to change our company name.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 20 days of RUN approval",
+          "action": "Hold EGM and pass Special Resolution before reserved name expires",
+          "rule": "Companies Rules",
+          "risk": "Reserved name lapses and RUN must be refiled"
+        },
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form MGT-14 and Form INC-24 for Central Government/ROC approval",
+          "rule": "Sec 13 / 117",
+          "risk": "Additional late filing fees"
+        },
+        {
+          "timeline": "Post Fresh COI",
+          "action": "Update PAN, TAN, GST, banks, invoices, stationery, and IP records",
+          "rule": "Sec 12",
+          "risk": "Name display penalties under Section 12(8)"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does a name change alter the company's CIN or legal history?",
+          "answer": "No. CIN, PAN, contracts, assets, and liabilities continue unchanged under the new name."
+        },
+        {
+          "question": "Must we display our old name after changing it?",
+          "answer": "Yes, under Section 12(3) proviso, the former name must be displayed alongside the new name for 2 years."
+        },
+        {
+          "question": "Are GST and bank records updated automatically?",
+          "answer": "No. Separate amendment requests must be filed on GSTN, Income Tax, banks, and licensing portals."
+        }
+      ]
     },
     {
       "id": "registered-office-change",
@@ -1306,7 +2011,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 12, Forms INC-22, INC-23 for RD)",
       "short_description": "Official relocation of corporate office: local jurisdiction (INC-22), intra-state ROC change, or inter-state transfer with Regional Director petition.",
       "eligibility": [
-        "Company requiring relocation of official communication domicile"
+        "Active company shifting office within same city (INC-22), across cities/ROC within state (MGT-14 + RD/INC-23 + INC-22), or across states (INC-23 + newspaper notice)",
+        "Valid premises proof (utility bill within 2 months), rent/lease agreement, and owner NOC",
+        "No pending prosecutions or unresolved creditor objections for inter-state shifts"
       ],
       "documents_required": {
         "premises": [
@@ -1331,7 +2038,42 @@
         }
       ],
       "icon": "map-pin",
-      "whatsapp_message_template": "Hi CraftEgon! We need to change our company's registered office address."
+      "whatsapp_message_template": "Hi CraftEgon! We need to change our company's registered office address.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of shift",
+          "action": "File Form INC-22 with office proofs and geo-tagged premises photo where required",
+          "rule": "Sec 12(4)",
+          "risk": "Penalty per day on company and officers"
+        },
+        {
+          "timeline": "Within 30 days of Special Resolution",
+          "action": "File Form MGT-14 (outside city/state shifts)",
+          "rule": "Sec 117",
+          "risk": "Additional MCA late fees"
+        },
+        {
+          "timeline": "Post-ROC update",
+          "action": "Update GST Principal Place of Business (REG-14 within 15 days), banks, and stationery",
+          "rule": "CGST Rule 19",
+          "risk": "GST field verification adverse report"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a residential address serve as a registered office?",
+          "answer": "Yes, provided utility bill proof and a signed NOC from the legal owner are supplied."
+        },
+        {
+          "question": "Do we need Regional Director approval to shift within the same city?",
+          "answer": "No. Same-city shifts generally require only a Board Resolution and Form INC-22."
+        },
+        {
+          "question": "How soon must GST be updated after shifting offices?",
+          "answer": "Within 15 days of the address change via Form GST REG-14 (inter-state shifts require a new GSTIN in the destination state)."
+        }
+      ]
     },
     {
       "id": "share-transfer-transmission",
@@ -1349,7 +2091,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 56, Form SH-4, Indian Stamp Act)",
       "short_description": "Execution of Form SH-4 share transfer deeds, stamp duty payment via e-stamping, board approval, and updating statutory share registers.",
       "eligibility": [
-        "Private Limited companies executing equity transfer between parties"
+        "Shareholders executing voluntary share transfers (Form SH-4) or legal heirs applying for transmission upon death/succession",
+        "Review of Private Company Articles of Association (AOA) pre-emption and board approval clauses",
+        "FEMA valuation and FC-TRS compliance required where transfers involve non-resident parties"
       ],
       "documents_required": {
         "transfer": [
@@ -1374,7 +2118,42 @@
         }
       ],
       "icon": "shuffle",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance with share transfer documentation."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance with share transfer documentation.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 60 days of SH-4 execution",
+          "action": "Deliver stamped SH-4 and share certificate to the company",
+          "rule": "Sec 56(1)",
+          "risk": "Stale transfer deed requires extension/fresh execution"
+        },
+        {
+          "timeline": "Within 1 month of receipt",
+          "action": "Company approves transfer and endorses share certificate/demat entry",
+          "rule": "Sec 56(4)",
+          "risk": "Statutory penalty on company and officers"
+        },
+        {
+          "timeline": "Within 60 days (if NR involved)",
+          "action": "RBI FIRMS Form FC-TRS reporting for resident/non-resident transfers",
+          "rule": "FEMA 1999",
+          "risk": "Late Submission Fee and compounding"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the difference between share transfer and transmission?",
+          "answer": "Transfer is a voluntary act between living parties via SH-4; transmission occurs by operation of law (death, insolvency, succession)."
+        },
+        {
+          "question": "Is stamp duty payable on share transfers?",
+          "answer": "Yes, statutory transfer stamp duty applies; verify physical vs demat execution mode before payment."
+        },
+        {
+          "question": "Do non-resident share transfers require RBI reporting?",
+          "answer": "Yes, Form FC-TRS must be filed on the RBI FIRMS portal within 60 days of transfer/remittance."
+        }
+      ]
     },
     {
       "id": "tax-audit-report-3cd",
@@ -1392,7 +2171,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Section 44AB, Forms 3CA/3CB and Form 3CD)",
       "short_description": "Comprehensive audit coordination for business turnover > ₹1 Cr (or ₹10 Cr for digital modes) under Section 44AB with 44-clause Form 3CD review.",
       "eligibility": [
-        "Business turnover exceeding prescribed thresholds under Section 44AB"
+        "Businesses with gross turnover exceeding INR 1 Crore (INR 10 Crore where cash receipts and cash payments are each <= 5%)",
+        "Professionals with gross receipts exceeding INR 50 Lakhs (or opting out of Sec 44ADA presumptive taxation within limits)",
+        "Signed exclusively by an independent Chartered Accountant holding a valid ICAI Certificate of Practice (UDIN mandatory)"
       ],
       "documents_required": {
         "accounts": [
@@ -1417,7 +2198,42 @@
         }
       ],
       "icon": "file-search",
-      "whatsapp_message_template": "Hi CraftEgon! We need coordination for Form 3CD Tax Audit."
+      "whatsapp_message_template": "Hi CraftEgon! We need coordination for Form 3CD Tax Audit.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "By 30 September",
+          "action": "Furnish Form 3CA/3CB and Form 3CD on Income Tax portal (accept by taxpayer)",
+          "rule": "Sec 44AB",
+          "risk": "Penalty under Sec 271B (0.5% of turnover or INR 1.5 Lakh, whichever is lower)"
+        },
+        {
+          "timeline": "By 31 October",
+          "action": "File corresponding ITR-6 / ITR-3 / ITR-5 following tax audit",
+          "rule": "Sec 139(1)",
+          "risk": "Late fees, interest, and loss carry-forward bar"
+        },
+        {
+          "timeline": "30 Nov (TP cases)",
+          "action": "Extended audit/ITR schedule where Section 92E Transfer Pricing applies",
+          "rule": "Sec 92E",
+          "risk": "Transfer pricing penalties"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does CraftEgon sign Tax Audit Reports directly?",
+          "answer": "No. Only independent practicing Chartered Accountants with valid ICAI CoP and UDIN sign Form 3CA/3CB-3CD."
+        },
+        {
+          "question": "What does Section 43B(h) MSME disclosure cover?",
+          "answer": "Payments overdue beyond prescribed MSMED Act limits to registered Micro and Small suppliers are tracked and reported in Form 3CD."
+        },
+        {
+          "question": "Is INR 10 Crore threshold automatic for every company?",
+          "answer": "No. Both total cash receipts AND total cash payments must independently stay within 5% of totals."
+        }
+      ]
     },
     {
       "id": "advance-tax-planning-computation",
@@ -1435,7 +2251,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Sections 207-211, Interest Sections 234B/234C)",
       "short_description": "Quarterly income estimation, deduction planning, and advance tax computation to eliminate penal interest under Sections 234B and 234C.",
       "eligibility": [
-        "Any entity or professional with estimated annual tax liability > ₹10,000"
+        "Companies, LLPs, and individuals whose net estimated annual income tax liability (after TDS/TCS) exceeds INR 10,000",
+        "Senior citizens (>= 60 years) without business/profession income are exempt from advance tax",
+        "Applicable across quarterly cumulative installments during the financial year"
       ],
       "documents_required": {
         "financials": [
@@ -1460,7 +2278,42 @@
         }
       ],
       "icon": "trending-up",
-      "whatsapp_message_template": "Hi CraftEgon! I need advance tax calculation and planning assistance."
+      "whatsapp_message_template": "Hi CraftEgon! I need advance tax calculation and planning assistance.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "By 15 June (Q1)",
+          "action": "Pay at least 15% of estimated annual tax liability",
+          "rule": "Sec 211",
+          "risk": "Sec 234C deferment interest (1% p.m. for 3 months)"
+        },
+        {
+          "timeline": "By 15 Sep (Q2) / 15 Dec (Q3)",
+          "action": "Cumulative 45% (Q2) and 75% (Q3) installment payments",
+          "rule": "Sec 211",
+          "risk": "Sec 234C quarterly interest"
+        },
+        {
+          "timeline": "By 15 March (Q4)",
+          "action": "Cumulative 100% of estimated tax liability",
+          "rule": "Sec 211",
+          "risk": "Sec 234C and Sec 234B (if < 90% paid by 31 Mar)"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What if actual profits end up higher than estimated in Q1?",
+          "answer": "Installments can be trued up in subsequent quarters; note Section 234C interest still calculates on prior shortfall percentages."
+        },
+        {
+          "question": "When does Section 234B interest trigger?",
+          "answer": "If total advance tax paid by 31 March is less than 90% of assessed tax."
+        },
+        {
+          "question": "Can excess advance tax be refunded?",
+          "answer": "Yes, excess tax paid is claimed as a refund when filing the annual Income Tax Return."
+        }
+      ]
     },
     {
       "id": "tax-notice-reply-scrutiny",
@@ -1478,7 +2331,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Sections 142(1), 143(2) Faceless Scrutiny, 148)",
       "short_description": "Drafting factual and statutory replies to faceless assessment notices, re-assessment queries, and Section 142(1) inquiries with supporting schedules.",
       "eligibility": [
-        "Assessees served with notices under Section 139(9), 142(1), 143(2), or 148"
+        "Taxpayers receiving Section 143(1) intimations, Section 139(9) defective notices, 143(2)/142(1) faceless scrutiny, or 148A/148 reassessment notices",
+        "Demands requiring rectification (Sec 154) or response to outstanding demand portal flags",
+        "CIT(A), ITAT, and High Court litigation are represented exclusively by independent enrolled advocates / authorized CAs (Tier 3)"
       ],
       "documents_required": {
         "taxpayer": [
@@ -1502,7 +2357,42 @@
         }
       ],
       "icon": "shield-alert",
-      "whatsapp_message_template": "Hi CraftEgon! I received an Income Tax Notice and need help responding."
+      "whatsapp_message_template": "Hi CraftEgon! I received an Income Tax Notice and need help responding.",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "15 days (Sec 139(9) defective)",
+          "action": "File corrected return or explanation on e-filing portal",
+          "rule": "Sec 139(9)",
+          "risk": "Return treated as invalid / never filed"
+        },
+        {
+          "timeline": "As stated on notice (often 15-30 days)",
+          "action": "Submit faceless written response with documentary evidence",
+          "rule": "Sec 142(1) / 148A",
+          "risk": "Best-judgment ex-parte order under Sec 144 and penalties"
+        },
+        {
+          "timeline": "30 days from Order",
+          "action": "File appeal before CIT(A) / NFAC in Form 35 if contesting demand",
+          "rule": "Sec 246A / 249",
+          "risk": "Demand becomes enforceable"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How can I verify if an Income Tax notice is genuine?",
+          "answer": "Check the notice inside the official Income Tax e-Filing portal using its Document Identification Number (DIN)."
+        },
+        {
+          "question": "Should I ignore a Section 143(1)(a) adjustment email?",
+          "answer": "No. Failing to disagree within the 30-day window results in automatic adjustment and potential demand."
+        },
+        {
+          "question": "Does CraftEgon represent clients in High Court writ petitions?",
+          "answer": "No. Court representation is conducted exclusively by independent enrolled advocates (Tier 3)."
+        }
+      ]
     },
     {
       "id": "trademark-renewal",
@@ -1520,7 +2410,9 @@
       "statutory_framework": "Trade Marks Act, 1999 (Section 25, Form TM-R)",
       "short_description": "Preserving brand monopoly by filing Form TM-R for 10-year validity extension with IP India before or within 6 months of expiry.",
       "eligibility": [
-        "Registered trademark owners nearing or within 10-year renewal deadline"
+        "Registered trademark proprietors whose 10-year registration cycle is approaching expiry (Form TM-R)",
+        "Expired marks within 6 months post-expiry (with surcharge) or 6 to 12 months restoration window (Form TM-R restoration)",
+        "Proprietor name/address changes should be aligned via Form TM-P where needed"
       ],
       "documents_required": {
         "trademark": [
@@ -1544,7 +2436,42 @@
         }
       ],
       "icon": "refresh-cw",
-      "whatsapp_message_template": "Hi CraftEgon! I need to renew my registered Trademark."
+      "whatsapp_message_template": "Hi CraftEgon! I need to renew my registered Trademark.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Up to 1 year prior to expiry",
+          "action": "File renewal application in Form TM-R at standard statutory fee",
+          "rule": "Sec 25(3)",
+          "risk": "Late surcharge applies post-expiry"
+        },
+        {
+          "timeline": "Within 6 months post-expiry",
+          "action": "Late renewal with prescribed statutory surcharge",
+          "rule": "Sec 25(3) proviso",
+          "risk": "Mark liable to removal from Register"
+        },
+        {
+          "timeline": "6 to 12 months post-expiry",
+          "action": "Apply for restoration + renewal before permanent removal",
+          "rule": "Sec 25(4)",
+          "risk": "Loss of exclusive statutory rights and priority"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "How early can I renew my registered trademark?",
+          "answer": "Form TM-R can be filed up to 1 year before the expiry date."
+        },
+        {
+          "question": "What happens if a trademark expires and is not renewed within 1 year?",
+          "answer": "It is removed from the Register and ceases to enjoy statutory registration protection; a fresh TM-A filing is normally required."
+        },
+        {
+          "question": "Does renewal require re-examination?",
+          "answer": "Generally no, provided the mark is renewed on time with matching proprietor and class details."
+        }
+      ]
     },
     {
       "id": "copyright-registration",
@@ -1562,7 +2489,9 @@
       "statutory_framework": "Copyright Act, 1957 & Copyright Rules, 2013 (Form XIV)",
       "short_description": "Statutory copyright protection for software code, literary works, website content, cinematograph films, and artistic creations.",
       "eligibility": [
-        "Original authors, software developers, creators, or assignee businesses"
+        "Original literary, artistic (logos/artwork), musical, dramatic, cinematograph, sound recording, or computer software works",
+        "Author, creator, or corporate assignee holding valid ownership/NOC chain",
+        "Artistic works intended for commercial goods require TM-C No Objection Certificate from the Trade Marks Registry"
       ],
       "documents_required": {
         "work": [
@@ -1587,7 +2516,42 @@
         }
       ],
       "icon": "copyright",
-      "whatsapp_message_template": "Hi CraftEgon! I want to secure Copyright registration for my work."
+      "whatsapp_message_template": "Hi CraftEgon! I want to secure Copyright registration for my work.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "30 days post-filing",
+          "action": "Mandatory waiting period for third-party objections before examination",
+          "rule": "Copyright Rules 2013",
+          "risk": "Procedural delay if notice of dispatch incomplete"
+        },
+        {
+          "timeline": "Upon Discrepancy Letter",
+          "action": "Respond promptly to Registrar scrutiny queries",
+          "rule": "Copyright Rules 2013",
+          "risk": "Application treated as abandoned/rejected"
+        },
+        {
+          "timeline": "Post-Registration",
+          "action": "Retain ROC/Certificate copy (valid life + 60 years for most works; 60 years corporate/films)",
+          "rule": "Copyright Act 1957",
+          "risk": "Evidentiary record maintenance"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is copyright registration mandatory to own my software code or content?",
+          "answer": "No. Copyright subsists automatically upon creation, but registration provides strong prima facie proof in disputes and takedowns."
+        },
+        {
+          "question": "Does copyright protect a brand name alone?",
+          "answer": "No. Short brand names and taglines are protected under Trademark law, not Copyright."
+        },
+        {
+          "question": "Does logo artwork need a Trademark NOC?",
+          "answer": "Yes. Artistic works used in relation to goods or services require a Form TM-C search certificate confirming no identical registered mark."
+        }
+      ]
     },
     {
       "id": "llp-to-company-conversion",
@@ -1605,7 +2569,10 @@
       "statutory_framework": "Companies Act, 2013 (Part I of Chapter XXI, Form URC-1)",
       "short_description": "Converting existing LLP into Private Limited company under Chapter XXI preserving continuous brand identity and PAN.",
       "eligibility": [
-        "Active LLP with minimum 2 partners and up-to-date annual filings"
+        "Active LLP with at least two partners (minimum seven for conversion into a Public Company) and up-to-date ROC/LLP filings",
+        "Written consent of all partners approving conversion under Section 366 of the Companies Act, 2013",
+        "Secured creditor NOCs (where applicable) and recent statement of accounts",
+        "Compliance with public advertisement requirements in Form URC-2"
       ],
       "documents_required": {
         "llp": [
@@ -1630,7 +2597,42 @@
         }
       ],
       "icon": "repeat",
-      "whatsapp_message_template": "Hi CraftEgon! I want to convert our LLP into a Private Limited Company."
+      "whatsapp_message_template": "Hi CraftEgon! I want to convert our LLP into a Private Limited Company.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "21 days prior to filing",
+          "action": "Newspaper advertisement in English and vernacular press (Form URC-2)",
+          "rule": "URC Rules 2014",
+          "risk": "Rejection or resubmission of URC-1 application"
+        },
+        {
+          "timeline": "Within 15 days of COI",
+          "action": "Intimation of dissolution/conversion to ROC for prior LLP record",
+          "rule": "Companies Act 2013",
+          "risk": "Dual active compliance obligations"
+        },
+        {
+          "timeline": "Post-COI",
+          "action": "Update GST, PAN/TAN, bank accounts, contracts, and IP ownership",
+          "rule": "Statutory Sync",
+          "risk": "Tax credit and contract continuity issues"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does the old LLP keep existing contracts and GSTIN?",
+          "answer": "Assets and liabilities vest in the converted company, but PAN, bank accounts, GST registration, and key contracts must be updated or newly registered."
+        },
+        {
+          "question": "Is newspaper publication mandatory?",
+          "answer": "Yes, Form URC-2 must be published in one English and one vernacular newspaper before filing."
+        },
+        {
+          "question": "Is minimum 21 days required after the ad?",
+          "answer": "Yes, to invite any objections before ROC processes Form URC-1."
+        }
+      ]
     },
     {
       "id": "company-to-llp-conversion",
@@ -1648,8 +2650,10 @@
       "statutory_framework": "LLP Act, 2008 (Section 56, Third Schedule, Form 18)",
       "short_description": "Conversion of unlisted private company into LLP to minimize compliance overhead and eliminate dividend distribution frictions.",
       "eligibility": [
-        "No security interest or charges pending on company assets",
-        "All shareholders must become partners"
+        "Private or unlisted Public Limited Company with no open secured charges on assets",
+        "Shareholder unanimous consent and up-to-date ROC financial statements and annual returns",
+        "No pending prosecution, insolvency, or regulatory restriction against the company",
+        "Review of Section 47(xiiib) Income Tax Act turnover and asset thresholds for tax-neutral status"
       ],
       "documents_required": {
         "company": [
@@ -1674,7 +2678,42 @@
         }
       ],
       "icon": "shuffle",
-      "whatsapp_message_template": "Hi CraftEgon! I want to convert our Company into an LLP."
+      "whatsapp_message_template": "Hi CraftEgon! I want to convert our Company into an LLP.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 15 days of COI",
+          "action": "Intimation of conversion to the Registrar of Companies in Form 14",
+          "rule": "Third Schedule LLP Act",
+          "risk": "Delay in updating company master status"
+        },
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Filing executed LLP Agreement in Form 3",
+          "rule": "Sec 23 LLP Act",
+          "risk": "Per-day additional MCA filing fees"
+        },
+        {
+          "timeline": "Annual cycle",
+          "action": "LLP Form 11 (30 May), Form 8 (30 Oct), and ITR-5",
+          "rule": "LLP Act 2008",
+          "risk": "Statutory late fees"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is every Private Limited Company conversion to LLP tax-free?",
+          "answer": "No. Capital gains exemption under Section 47(xiiib) applies only if strict turnover, asset, and continuity conditions are satisfied."
+        },
+        {
+          "question": "Can a company with open secured loans convert?",
+          "answer": "Open secured charges generally must be satisfied or cleared with lender consent before conversion."
+        },
+        {
+          "question": "Do shareholders become LLP partners?",
+          "answer": "Yes, all existing shareholders must become partners in the resulting LLP in the same capital ratio under tax-neutral rules."
+        }
+      ]
     },
     {
       "id": "proprietorship-to-company",
@@ -1692,7 +2731,10 @@
       "statutory_framework": "Companies Act, 2013 & Income Tax Act Section 47(xiv) Capital Gains Exemption",
       "short_description": "Slump sale or takeover of sole proprietorship assets into a newly incorporated Private Limited company.",
       "eligibility": [
-        "Proprietor seeking corporate expansion with zero capital gain incidence under Section 47(xiv)"
+        "Active sole proprietorship transitioning operations to a Private Limited Company or OPC",
+        "Drafted takeover/slump-sale agreement capturing business assets, liabilities, and consideration",
+        "Minimum two directors/shareholders (Private Limited) or one member plus nominee (OPC)",
+        "CA assessment of GST transfer (Form GST ITC-02) and Section 47(xiv) Income Tax Act conditions"
       ],
       "documents_required": {
         "business": [
@@ -1716,7 +2758,42 @@
         }
       ],
       "icon": "layers",
-      "whatsapp_message_template": "Hi CraftEgon! I want to convert my Sole Proprietorship to Private Limited."
+      "whatsapp_message_template": "Hi CraftEgon! I want to convert my Sole Proprietorship to Private Limited.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of COI",
+          "action": "Board approval of takeover agreement and auditor appointment (ADT-1)",
+          "rule": "Companies Act 2013",
+          "risk": "Misaligned asset ownership and tax cutoff"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Form INC-20A commencement filing",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty"
+        },
+        {
+          "timeline": "Post-Takeover",
+          "action": "Close or surrender redundant proprietorship GSTIN after ITC-02 transfer",
+          "rule": "CGST Rules",
+          "risk": "Duplicate return obligations"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can the proprietorship PAN be reused by the new company?",
+          "answer": "No. The new company receives a separate corporate PAN, TAN, and GSTIN."
+        },
+        {
+          "question": "What happens to existing GST Input Tax Credit?",
+          "answer": "Eligible unutilized ITC may be transferred on a going-concern transfer using Form GST ITC-02."
+        },
+        {
+          "question": "Is the sole proprietor required to hold majority shares for tax neutrality?",
+          "answer": "Under Section 47(xiv), retaining at least 50% shareholding for 5 years is one of the conditions for capital gains exemption."
+        }
+      ]
     },
     {
       "id": "branch-office-liaison-office",
@@ -1734,7 +2811,10 @@
       "statutory_framework": "FEMA 1999 (Master Direction No. 10/2015-16, Form FNC, Form FC-1)",
       "short_description": "RBI AD Category-I bank approval and ROC registration (Form FC-1) for foreign corporate liaison and branch entities in India.",
       "eligibility": [
-        "Foreign entities with profitable track record (3-5 years) and net worth criteria"
+        "Foreign parent body corporate seeking Indian Branch Office (BO), Liaison Office (LO), or Project Office (PO)",
+        "Prescribed track record of profitable operations (5 years for BO; 3 years for LO) and net worth threshold (USD 100k BO; USD 50k LO) or parent guarantee under FEMA rules",
+        "Sponsoring Authorized Dealer (AD) Category-I bank submission in India",
+        "Strict adherence to permitted vs restricted activities (Liaison Offices cannot earn local commercial income)"
       ],
       "documents_required": {
         "parent": [
@@ -1759,7 +2839,42 @@
         }
       ],
       "icon": "building-library",
-      "whatsapp_message_template": "Hi CraftEgon! We want to establish a Liaison or Branch Office in India."
+      "whatsapp_message_template": "Hi CraftEgon! We want to establish a Liaison or Branch Office in India.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of establishment",
+          "action": "MCA Form FC-1 filing for foreign company place of business",
+          "rule": "Sec 380 Companies Act",
+          "risk": "Daily penalties on foreign company and officers"
+        },
+        {
+          "timeline": "Within 5 working days of setup",
+          "action": "Report registered office and setup details to local Police/DGP as required",
+          "rule": "RBI Master Direction",
+          "risk": "Regulatory non-compliance"
+        },
+        {
+          "timeline": "Annually by 30 Sep / 30 days of FY close",
+          "action": "Annual Activity Certificate (AAC) via AD Bank and MCA Form FC-3/FC-4",
+          "rule": "FEMA / Companies Act",
+          "risk": "RBI approval withdrawal or compounding"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a Liaison Office raise invoices or earn revenue in India?",
+          "answer": "No. All expenses of a Liaison Office must be met exclusively through inward remittances from the foreign parent."
+        },
+        {
+          "question": "How long does approval typically take?",
+          "answer": "Timelines depend heavily on AD bank scrutiny, apostille completeness, and whether RBI prior approval is triggered."
+        },
+        {
+          "question": "Which entity option allows unrestricted local commercial contracts?",
+          "answer": "An Indian subsidiary (Private Limited Company) generally offers broader commercial flexibility than a Branch or Liaison Office."
+        }
+      ]
     },
     {
       "id": "producer-company-registration",
@@ -1777,7 +2892,10 @@
       "statutory_framework": "Companies Act, 2013 (Chapter XXIA, SPICe+ MCA V3)",
       "short_description": "Specialized agricultural and farmer producer organization (FPO) corporate incorporation to access NABARD and SFAC grants.",
       "eligibility": [
-        "10 or more individual primary producers or 2 or more producer institutions"
+        "Minimum ten primary producers (individuals) OR two producer institutions (or combination thereof)",
+        "Minimum five directors on the initial board",
+        "Mandatory primary-producer certificate/evidence (agriculture, dairy, fisheries, handloom, or eligible primary activity)",
+        "Registered office premises in India with NOC and recent utility proof"
       ],
       "documents_required": {
         "farmers": [
@@ -1801,7 +2919,42 @@
         }
       ],
       "icon": "sprout",
-      "whatsapp_message_template": "Hi CraftEgon! I need to incorporate a Farmer Producer Company."
+      "whatsapp_message_template": "Hi CraftEgon! I need to incorporate a Farmer Producer Company.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 90 days of COI",
+          "action": "First General Meeting of members to adopt articles/plans",
+          "rule": "Sec 378ZA",
+          "risk": "Governance non-compliance"
+        },
+        {
+          "timeline": "Within 180 days of COI",
+          "action": "Commencement of Business filing in Form INC-20A",
+          "rule": "Sec 10A",
+          "risk": "Statutory penalty"
+        },
+        {
+          "timeline": "Annually post-AGM",
+          "action": "Appointment of Chief Executive, statutory audit, AOC-4, and MGT-7",
+          "rule": "Chapter XXIA",
+          "risk": "Late fees and grant eligibility issues"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can non-producer investors hold equity in a Producer Company?",
+          "answer": "No. Only primary producers or producer institutions may hold membership shares."
+        },
+        {
+          "question": "How many promoters and directors are required?",
+          "answer": "Minimum 10 individual producers (or 2 producer institutions) and minimum 5 directors."
+        },
+        {
+          "question": "Is every Producer Company guaranteed government grants?",
+          "answer": "No. Grant eligibility depends on separate scheme criteria such as SFAC/NABARD notifications."
+        }
+      ]
     },
     {
       "id": "gst-refund-export-inverted-duty",
@@ -1819,7 +2972,9 @@
       "statutory_framework": "CGST Act, 2017 (Section 54, Rules 89-96, Form GST RFD-01)",
       "short_description": "Claiming accumulated input tax credit refunds for zero-rated exports (LUT/IGST) or inverted duty tax rate structures.",
       "eligibility": [
-        "Exporters of goods/services or manufacturers with input tax rate higher than output rate"
+        "Zero-rated exporters of goods/services (under LUT or with IGST payment) holding accumulated unutilized ITC",
+        "Businesses facing Inverted Duty Structure (input tax rates exceeding output supply tax rates)",
+        "Taxpayers with excess cash ledger balance, deemed export claims, or mistaken tax payments"
       ],
       "documents_required": {
         "refund": [
@@ -1843,7 +2998,42 @@
         }
       ],
       "icon": "badge-percent",
-      "whatsapp_message_template": "Hi CraftEgon! I need help filing a GST Refund claim."
+      "whatsapp_message_template": "Hi CraftEgon! I need help filing a GST Refund claim.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 2 years of relevant date",
+          "action": "Filing Form GST RFD-01 application",
+          "rule": "Sec 54(1) CGST",
+          "risk": "Claim becomes time-barred"
+        },
+        {
+          "timeline": "Annually before 1 Apr",
+          "action": "Renew Letter of Undertaking (LUT Form RFD-11) for zero-rated exports",
+          "rule": "Rule 96A CGST",
+          "risk": "Exports must pay IGST instead of exporting under LUT"
+        },
+        {
+          "timeline": "Within 15 days of RFD-03",
+          "action": "Respond to deficiency memo by refiling corrected claim",
+          "rule": "CGST Rule 90",
+          "risk": "Refund processing remains halted"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can capital goods ITC be claimed under inverted duty refunds?",
+          "answer": "Generally no; Rule 89(5) restricts inverted duty refunds primarily to inputs (not input services or capital goods)."
+        },
+        {
+          "question": "Is FIRC/BRC mandatory for service export refunds?",
+          "answer": "Yes. Realization of export proceeds in convertible foreign exchange (or permitted INR under RBI rules) must be documented."
+        },
+        {
+          "question": "Are GST refunds granted automatically?",
+          "answer": "No. Claims undergo officer verification and are sanctioned via RFD-06 only after documentary satisfaction."
+        }
+      ]
     },
     {
       "id": "gst-audit-form-gstr9c",
@@ -1861,7 +3051,9 @@
       "statutory_framework": "CGST Act, 2017 (Section 35(5), Section 44, Form GSTR-9C)",
       "short_description": "Annual reconciliation statement between audited annual balance sheet and aggregate GST turnover reported across all returns.",
       "eligibility": [
-        "Registered taxpayers with aggregate annual turnover > ₹5 Crore"
+        "GST-registered entities whose aggregate turnover exceeded INR 5 Crore in the relevant financial year",
+        "Reconciliation across audited financial statements (entity-level) and state-wise GSTIN returns",
+        "Self-certified under Section 44 (professional CA review strongly recommended for complex multi-state reconciliations)"
       ],
       "documents_required": {
         "audit": [
@@ -1885,14 +3077,49 @@
         }
       ],
       "icon": "clipboard-check",
-      "whatsapp_message_template": "Hi CraftEgon! We need assistance with Form GSTR-9C reconciliation."
+      "whatsapp_message_template": "Hi CraftEgon! We need assistance with Form GSTR-9C reconciliation.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Annually by 31 December",
+          "action": "Filing Form GSTR-9C alongside Form GSTR-9",
+          "rule": "Sec 44 / Rule 80",
+          "risk": "Late fee and audit scrutiny risk"
+        },
+        {
+          "timeline": "Prior to filing GSTR-9C",
+          "action": "Complete statutory financial statement audit for the entity",
+          "rule": "Companies Act / IT Act",
+          "risk": "Unreconciled provisional figures"
+        },
+        {
+          "timeline": "Concurrent",
+          "action": "Discharge any confirmed differential liability via Form DRC-03",
+          "rule": "CGST Rules",
+          "risk": "Accruing interest under Section 50"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does Form GSTR-9C still require mandatory CA signature?",
+          "answer": "Since FY 2020-21, GSTR-9C shifted to self-certification by the taxpayer, though independent CA preparation and review remain common for multi-state entities."
+        },
+        {
+          "question": "Is INR 5 Crore checked per GSTIN or per PAN?",
+          "answer": "Aggregate turnover is calculated at the PAN level across all GSTINs in India."
+        },
+        {
+          "question": "Does filing GSTR-9C prevent departmental GST audit?",
+          "answer": "No. Tax authorities may still select taxpayers for audit under Section 65 based on risk parameters."
+        }
+      ]
     },
     {
       "id": "input-tax-credit-reconciliation",
       "title": "Input Tax Credit (ITC) Reconciliation",
       "category": "gst-advisory",
       "hub_path": "/gst-advisory/",
-      "product_path": "/input-tax-credit-reconciliation/",
+      "product_path": "/gst-advisory/input-tax-credit-reconciliation/",
       "phase": 3,
       "pricing": {
         "base_professional_fee": 4999,
@@ -1903,7 +3130,9 @@
       "statutory_framework": "CGST Act, 2017 (Section 16, Rule 36(4), GSTR-2B Matching)",
       "short_description": "Automated invoice-level matching between purchase ledger and auto-drafted GSTR-2B to maximize legal tax credits.",
       "eligibility": [
-        "Businesses with high volume vendor invoices seeking to avoid Rule 36(4) disallowance"
+        "Businesses with substantial vendor spend claiming monthly or quarterly Input Tax Credit under Section 16 CGST",
+        "Entities experiencing recurring vendor filing delays or DRC-01C mismatch warnings",
+        "Multi-GSTIN organizations preparing for GSTR-9/9C annual reconciliation or departmental audits"
       ],
       "documents_required": {
         "data": [
@@ -1927,7 +3156,42 @@
         }
       ],
       "icon": "git-compare",
-      "whatsapp_message_template": "Hi CraftEgon! I need help with ITC matching and GSTR-2B reconciliation."
+      "whatsapp_message_template": "Hi CraftEgon! I need help with ITC matching and GSTR-2B reconciliation.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "14th of following month",
+          "action": "Auto-drafted Form GSTR-2B generated on GST portal",
+          "rule": "Rule 60 CGST",
+          "risk": "Delayed review risks over-claiming ITC"
+        },
+        {
+          "timeline": "Monthly 20th",
+          "action": "Align GSTR-3B Table 4 claim strictly with reconciled GSTR-2B",
+          "rule": "Rule 36(4)",
+          "risk": "Automated DRC-01C intimation and interest"
+        },
+        {
+          "timeline": "30 Nov post-FY",
+          "action": "Cutoff for missing prior-FY invoice ITC claims",
+          "rule": "Sec 16(4)",
+          "risk": "Permanent loss of eligible credit"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What happens if a vendor fails to pay tax or file GSTR-1?",
+          "answer": "Credit missing from GSTR-2B generally cannot be availed until the vendor reports it within statutory deadlines."
+        },
+        {
+          "question": "What is the 180-day vendor payment rule?",
+          "answer": "Under Rule 37, if supplier invoice value plus tax is unpaid beyond 180 days, availed ITC must be reversed with interest and can be reclaimed upon payment."
+        },
+        {
+          "question": "Can blocked credits under Section 17(5) be claimed via annual return?",
+          "answer": "No. Statutorily ineligible credits remain disallowed in both periodic and annual returns."
+        }
+      ]
     },
     {
       "id": "gst-litigation-appeal",
@@ -1945,7 +3209,9 @@
       "statutory_framework": "CGST Act, 2017 (Section 107, Form GST APL-01)",
       "short_description": "Preparation of appeal memorandums, statements of facts, and grounds of appeal before the Joint/Additional Commissioner (Appeals).",
       "eligibility": [
-        "Taxpayers aggrieved by adjudication orders in Form DRC-07"
+        "Taxpayers aggrieved by an adjudicated GST assessment, demand, penalty, or refund rejection order (DRC-07 / RFD-06)",
+        "Cases requiring formal first-stage appeal (Form GST APL-01) or GST Appellate Tribunal (GSTAT) escalation",
+        "Exclusive Tier 3 delivery: drafted and represented by independent enrolled advocates (INR 0 CraftEgon referral fee)"
       ],
       "documents_required": {
         "appeal": [
@@ -1969,7 +3235,42 @@
         }
       ],
       "icon": "scale",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance preparing a GST Appeal."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance preparing a GST Appeal.",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 3 months (+1 month condonable)",
+          "action": "File first appeal in Form GST APL-01 before Appellate Authority",
+          "rule": "Sec 107 CGST",
+          "risk": "Right of appeal permanently barred beyond condonation window"
+        },
+        {
+          "timeline": "At appeal filing",
+          "action": "Mandatory pre-deposit (10% of disputed tax subject to statutory cap)",
+          "rule": "Sec 107(6)",
+          "risk": "Appeal not admitted; recovery proceedings continue"
+        },
+        {
+          "timeline": "Post-order (tribunal/court)",
+          "action": "Evaluate GSTAT or High Court writ timeline with enrolled counsel",
+          "rule": "Sec 112 CGST",
+          "risk": "Finality of confirmed demand"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does CraftEgon charge a referral fee for GST litigation advocates?",
+          "answer": "No. CraftEgon charges INR 0 referral fee for Tier 3 enrolled advocate introductions; legal counsel fees are agreed directly with the advocate."
+        },
+        {
+          "question": "Is a pre-deposit required to file an appeal under Section 107?",
+          "answer": "Yes. Admitted tax plus 10% of disputed tax (up to statutory ceiling) is required under Section 107(6)."
+        },
+        {
+          "question": "Can an appeal be filed beyond 4 months?",
+          "answer": "The Appellate Authority generally cannot condone delays beyond the statutory 1-month extension window past 3 months."
+        }
+      ]
     },
     {
       "id": "board-resolution-drafting",
@@ -1987,7 +3288,9 @@
       "statutory_framework": "Companies Act, 2013 & ICSI Secretarial Standards (SS-1, SS-2)",
       "short_description": "Precision drafting of certified true copies of board and shareholder resolutions for bank accounts, loan sanctions, investments, and agreements.",
       "eligibility": [
-        "Corporate entities executing formal business decisions"
+        "Companies requiring compliant draft minutes/resolutions for banking, borrowing, contracts, leases, statutory appointments, or equity actions",
+        "Must conform to Secretarial Standards SS-1 (Board Meetings) and SS-2 (General Meetings)",
+        "Certain resolutions (Section 117) require filing Form MGT-14 within 30 days"
       ],
       "documents_required": {
         "company": [
@@ -2011,7 +3314,42 @@
         }
       ],
       "icon": "pen-tool",
-      "whatsapp_message_template": "Hi CraftEgon! I need customized Board Resolutions drafted."
+      "whatsapp_message_template": "Hi CraftEgon! I need customized Board Resolutions drafted.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Minimum 7 days prior",
+          "action": "Circulate board meeting notice and agenda (shorter notice where permitted)",
+          "rule": "Sec 173(3) / SS-1",
+          "risk": "Procedural invalidity of meeting"
+        },
+        {
+          "timeline": "Within 15 days / 30 days",
+          "action": "Circulate draft minutes and record final signed minutes in Minutes Book",
+          "rule": "Sec 118 / SS-1",
+          "risk": "Secretarial audit findings and statutory fines"
+        },
+        {
+          "timeline": "Within 30 days (Sec 117 items)",
+          "action": "File Form MGT-14 on MCA V3 where statutorily required",
+          "rule": "Sec 117",
+          "risk": "Per-day additional filing fees"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Are certified true copies (CTC) accepted by banks?",
+          "answer": "Yes, CTC extracts signed by authorized directors or the Company Secretary are standard for bank and regulatory requests."
+        },
+        {
+          "question": "Can urgent Board Resolutions be passed by circulation?",
+          "answer": "Many routine items may pass by circulation under Section 175, except matters reserved specifically for physical/VC meetings."
+        },
+        {
+          "question": "Do all Board Resolutions need ROC filing?",
+          "answer": "No. Only specified matters under Section 117(3) require Form MGT-14 filing."
+        }
+      ]
     },
     {
       "id": "moa-aoa-amendment",
@@ -2029,7 +3367,9 @@
       "statutory_framework": "Companies Act, 2013 (Sections 13, 14, Form MGT-14)",
       "short_description": "Altering Main Object clauses, capital clauses, or internal governance articles in AOA to reflect business pivot or investor terms.",
       "eligibility": [
-        "Companies expanding business scope or adopting SHA/investor provisions"
+        "Companies modifying main business objects, authorized capital, registered office state, name, or shareholder governance clauses",
+        "Requires Board approval followed by Shareholder Special Resolution (75% majority) at EGM/AGM (Ordinary Resolution for capital increase where AOA allows)",
+        "Special Resolution must be filed on MCA V3 in Form MGT-14"
       ],
       "documents_required": {
         "charter": [
@@ -2053,7 +3393,42 @@
         }
       ],
       "icon": "file-code",
-      "whatsapp_message_template": "Hi CraftEgon! We need to alter our company's MOA and AOA."
+      "whatsapp_message_template": "Hi CraftEgon! We need to alter our company's MOA and AOA.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "21 clear days prior (EGM)",
+          "action": "Issue General Meeting notice with explanatory statement",
+          "rule": "Sec 101 / 102",
+          "risk": "Invalid meeting resolution"
+        },
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form MGT-14 with altered MOA/AOA copies",
+          "rule": "Sec 117 / 13 / 14",
+          "risk": "Additional MCA late fees"
+        },
+        {
+          "timeline": "Immediate post-registration",
+          "action": "Append alteration to every issued copy of MOA/AOA",
+          "rule": "Sec 15",
+          "risk": "Statutory penalty per copy issued without updates"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a company start a new unrelated business line without altering MOA?",
+          "answer": "No. Activities outside the MOA main/ancillary objects are ultra vires and require an object-clause amendment first."
+        },
+        {
+          "question": "Do Shareholders' Agreement clauses automatically bind the company?",
+          "answer": "Key governance clauses generally need to be incorporated into the AOA to become binding under company law."
+        },
+        {
+          "question": "Is postal ballot required for certain companies?",
+          "answer": "Specified entities above prescribed member thresholds must follow Section 110 postal ballot rules."
+        }
+      ]
     },
     {
       "id": "increase-authorized-capital",
@@ -2071,7 +3446,9 @@
       "statutory_framework": "Companies Act, 2013 (Sections 61, 64, Form SH-7)",
       "short_description": "Enhancing authorized capital ceiling to enable new funding rounds, equity allotment, or ESOP pool creation with Form SH-7 filing.",
       "eligibility": [
-        "Companies planning equity expansion beyond existing capital threshold"
+        "Companies planning fresh equity issuance, rights issue, bonus shares, or ESOP pools exceeding existing authorized capital ceiling",
+        "AOA must authorize share capital alteration (otherwise AOA must be amended first via MGT-14)",
+        "Shareholder Ordinary Resolution approved at EGM/AGM under Section 61(1)(a)"
       ],
       "documents_required": {
         "company": [
@@ -2095,7 +3472,42 @@
         }
       ],
       "icon": "dollar-sign",
-      "whatsapp_message_template": "Hi CraftEgon! We want to increase our company's Authorized Share Capital."
+      "whatsapp_message_template": "Hi CraftEgon! We want to increase our company's Authorized Share Capital.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of resolution",
+          "action": "File Form SH-7 with altered MOA, notice, and resolution",
+          "rule": "Sec 64(1)",
+          "risk": "INR 500 per day statutory penalty up to caps"
+        },
+        {
+          "timeline": "At SH-7 filing",
+          "action": "Pay incremental MCA filing fee and state MOA stamp duty differential at actuals",
+          "rule": "MCA / Stamp Act",
+          "risk": "Filing rejected until challans clear"
+        },
+        {
+          "timeline": "Post-SH-7 approval",
+          "action": "Proceed with share allotment filings (PAS-3) under updated ceiling",
+          "rule": "Sec 39 / 42 / 62",
+          "risk": "Allotment exceeds authorized capital and is invalid"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does increasing authorized capital mean shares are issued automatically?",
+          "answer": "No. It only raises the ceiling. Issuing shares requires a separate allotment process (e.g., PAS-3, rights issue, or private placement)."
+        },
+        {
+          "question": "Does state stamp duty apply to authorized capital increases?",
+          "answer": "Yes. Incremental state stamp duty applies at actuals based on the state of registered office and increase slab."
+        },
+        {
+          "question": "How long after EGM must Form SH-7 be filed?",
+          "answer": "Within 30 days of passing the resolution under Section 64."
+        }
+      ]
     },
     {
       "id": "company-winding-up-strike-off",
@@ -2113,7 +3525,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 248, Form STK-2, STK-3 Indemnity)",
       "short_description": "Fast-track legal closure and strike-off of defunct companies with zero assets/liabilities under MCA Section 248.",
       "eligibility": [
-        "Inoperative companies for 2 preceding financial years with no active bank accounts or liabilities"
+        "Voluntary Fast-Track Strike-Off (Form STK-2, Sec 248): defunct companies with zero assets, zero liabilities, no pending litigation, and inactive bank accounts",
+        "Overdue annual filings must generally be regularized prior to STK-2 unless exempted",
+        "Insolvent or contested winding-up proceedings proceed exclusively via NCLT / IBC with enrolled advocates (Tier 3)"
       ],
       "documents_required": {
         "closure": [
@@ -2138,7 +3552,42 @@
         }
       ],
       "icon": "x-circle",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance with Company Strike Off (Form STK-2)."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance with Company Strike Off (Form STK-2).",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Before STK-2 submission",
+          "action": "Settle all liabilities, close bank accounts, and collect final NIL-liability balance sheet",
+          "rule": "Sec 248(2)",
+          "risk": "ROC rejects strike-off or creditors object"
+        },
+        {
+          "timeline": "Within 30 days of STK-2 notice",
+          "action": "Track public Gazette notice (STK-6) and creditor/tax objection window",
+          "rule": "Rule 7 Strike-Off Rules",
+          "risk": "Application kept pending until objections resolve"
+        },
+        {
+          "timeline": "Post STK-7 Dissolution",
+          "action": "Archive statutory books and final tax return records",
+          "rule": "Sec 248(5)",
+          "risk": "Liability of officers persists for prior defaults"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a company with active bank balance or pending loans use STK-2?",
+          "answer": "No. Assets and liabilities must be settled to nil and bank accounts closed before applying under Section 248(2)."
+        },
+        {
+          "question": "Does strike-off erase unpaid statutory taxes or director liability?",
+          "answer": "No. Section 248(7) preserves the liability of directors and officers for past obligations."
+        },
+        {
+          "question": "Can a struck-off company avoid prior-year AOC-4/MGT-7 filings?",
+          "answer": "In most cases overdue returns up to the end of the FY in which operations ceased must be completed prior to STK-2."
+        }
+      ]
     },
     {
       "id": "merger-amalgamation-advisory",
@@ -2156,7 +3605,9 @@
       "statutory_framework": "Companies Act, 2013 (Section 233 Fast-Track Scheme for Small Companies/Holding-Subsidiary)",
       "short_description": "Corporate amalgamation without NCLT intervention under Section 233 between two small companies or holding and wholly-owned subsidiary.",
       "eligibility": [
-        "Holding & wholly-owned subsidiary companies or 2 or more small companies"
+        "Fast-track mergers (Sec 233): small companies, holding/wholly-owned subsidiaries, or prescribed classes via Regional Director",
+        "Regular mergers/demergers (Sec 230-232): require NCLT scheme petitions, creditor/shareholder meetings, and statutory approvals",
+        "Formal NCLT petitions and hearings are represented exclusively by independent enrolled advocates (Tier 3, INR 0 referral fee)"
       ],
       "documents_required": {
         "scheme": [
@@ -2180,7 +3631,42 @@
         }
       ],
       "icon": "git-merge",
-      "whatsapp_message_template": "Hi CraftEgon! We need advisory on Fast-Track Mergers under Section 233."
+      "whatsapp_message_template": "Hi CraftEgon! We need advisory on Fast-Track Mergers under Section 233.",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "30 days (Sec 233 objections)",
+          "action": "Send notice of proposed scheme to ROC and Official Liquidator (CAA-9)",
+          "rule": "Sec 233(1)(a)",
+          "risk": "Scheme referred to NCLT on objections"
+        },
+        {
+          "timeline": "Within 7 days of meeting (Sec 233)",
+          "action": "File approved scheme (CAA-11) with Regional Director, ROC, and OL",
+          "rule": "Sec 233(2)",
+          "risk": "Procedural delay or rejection"
+        },
+        {
+          "timeline": "Within 30 days of RD/NCLT order",
+          "action": "File certified order in Form INC-28 on MCA V3",
+          "rule": "Sec 232(5)",
+          "risk": "Scheme does not take legal effect"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Does CraftEgon appear before the NCLT?",
+          "answer": "No. NCLT representation is handled exclusively by independent enrolled advocates (Tier 3, INR 0 referral fee)."
+        },
+        {
+          "question": "Which companies qualify for fast-track mergers without NCLT?",
+          "answer": "Generally two or more small companies, a holding company with its wholly-owned subsidiary, or other classes notified under Section 233."
+        },
+        {
+          "question": "Is state stamp duty payable on NCLT/RD merger orders?",
+          "answer": "Yes, conveyance/order stamp duty depends on the respective state Stamp Act."
+        }
+      ]
     },
     {
       "id": "transfer-pricing-documentation",
@@ -2198,7 +3684,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Section 92E, Rule 10D, Form 3CEB)",
       "short_description": "Benchmarking international transactions with Associated Enterprises (AE) using CUP/TNMM methods and compiling Form 3CEB report.",
       "eligibility": [
-        "Entities with international transactions or specified domestic transactions > ₹20 Cr with related entities"
+        "Indian entities entering into international transactions with Associated Enterprises (AEs) under Section 92B",
+        "Specified Domestic Transactions (SDTs) exceeding statutory threshold (INR 20 Crore)",
+        "Form 3CEB attestation signed exclusively by an independent practicing Chartered Accountant"
       ],
       "documents_required": {
         "transfer_pricing": [
@@ -2222,7 +3710,42 @@
         }
       ],
       "icon": "network",
-      "whatsapp_message_template": "Hi CraftEgon! We need Transfer Pricing Study and Form 3CEB documentation."
+      "whatsapp_message_template": "Hi CraftEgon! We need Transfer Pricing Study and Form 3CEB documentation.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "By 31 October",
+          "action": "File Form 3CEB Accountant's Report on e-Filing portal",
+          "rule": "Sec 92E",
+          "risk": "INR 1 Lakh fixed penalty (Sec 271BA)"
+        },
+        {
+          "timeline": "By 30 November",
+          "action": "File Form ITR-6 for transfer-pricing covered taxpayers",
+          "rule": "Sec 139(1)",
+          "risk": "Late fees and loss disallowance"
+        },
+        {
+          "timeline": "By 30 Nov (Master File 3CEAA)",
+          "action": "Master File / CbCR filings where MNE group thresholds trigger",
+          "rule": "Sec 286 / 92D",
+          "risk": "Severe non-filing penalties (INR 5 Lakh+)"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Form 3CEB required even for a single small transaction with a foreign parent?",
+          "answer": "Yes. Section 92E applies to every international transaction with an Associated Enterprise regardless of amount."
+        },
+        {
+          "question": "Does maintaining Transfer Pricing documentation require turnover above INR 1 Crore?",
+          "answer": "Rule 10D contemporaneous study generally triggers above INR 1 Crore of international transactions (INR 10 Crore for SDT), while Form 3CEB has no minimum floor."
+        },
+        {
+          "question": "Can TPO scrutiny occur years later?",
+          "answer": "Yes. Keeping robust contemporaneous Rule 10D records avoids Sec 271G (2% of transaction value) penalties during audit."
+        }
+      ]
     },
     {
       "id": "international-tax-treaty-advisory",
@@ -2240,7 +3763,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Section 90, 90A, Double Tax Avoidance Agreements)",
       "short_description": "Treaty relief optimization under DTAA, Permanent Establishment (PE) risk assessment, and beneficial tax rate certifications.",
       "eligibility": [
-        "Cross-border enterprises, non-residents with Indian income, or software exporters"
+        "Businesses making or receiving cross-border royalties, technical service fees (FTS), dividends, interest, or management recharges",
+        "Non-residents evaluating Permanent Establishment (PE), Place of Effective Management (POEM), or DTAA relief",
+        "Requires Tax Residency Certificate (TRC) and electronic Form 10F to claim treaty benefits"
       ],
       "documents_required": {
         "treaty": [
@@ -2265,7 +3790,42 @@
         }
       ],
       "icon": "globe-2",
-      "whatsapp_message_template": "Hi CraftEgon! I need Cross-Border International Tax & DTAA Advisory."
+      "whatsapp_message_template": "Hi CraftEgon! I need Cross-Border International Tax & DTAA Advisory.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Prior to outbound payment",
+          "action": "Determine TDS rate under Act vs DTAA (Sec 90) and verify TRC/Form 10F",
+          "rule": "Sec 195",
+          "risk": "Higher domestic withholding or Sec 40(a)(i) disallowance"
+        },
+        {
+          "timeline": "Quarterly (31 Jul/Oct/Jan, 31 May)",
+          "action": "File Form 27Q withholding return for non-resident payments",
+          "rule": "Rule 31A",
+          "risk": "Late fees and TRACES defaults"
+        },
+        {
+          "timeline": "Annual ITR window",
+          "action": "Verify Foreign Tax Credit (Form 67) claims before return filing",
+          "rule": "Rule 128",
+          "risk": "Denied FTC double-tax relief"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is a foreign vendor TRC alone sufficient to claim DTAA rates?",
+          "answer": "No. Electronic Form 10F and a No-PE declaration are generally required alongside a valid TRC."
+        },
+        {
+          "question": "What if a lower treaty rate is applied without documentation?",
+          "answer": "The payer may be treated as an assessee-in-default for short deduction with interest and 100% expense disallowance risk under Sec 40(a)(i)."
+        },
+        {
+          "question": "Are all SaaS payments taxed as royalties?",
+          "answer": "Taxability depends on exact contractual rights and judicial interpretation of the relevant treaty's royalty/FTS wording; case-by-case review is essential."
+        }
+      ]
     },
     {
       "id": "belated-revised-itr-filing",
@@ -2283,7 +3843,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Sections 139(4) Belated, 139(5) Revised, 234F Penalty)",
       "short_description": "Filing missed tax returns before December 31 deadline or rectifying omitted deductions in previously filed returns.",
       "eligibility": [
-        "Taxpayers who missed July/October statutory deadlines or discovered errors in original filing"
+        "Individuals, firms, LLPs, or companies that missed the Section 139(1) original deadline (Belated ITR, Sec 139(4))",
+        "Taxpayers discovering omissions, unreported bank interest, or errors in a filed return (Revised ITR, Sec 139(5))",
+        "Entities beyond 31 December filing an Updated Return (ITR-U, Sec 139(8A)) with additional tax"
       ],
       "documents_required": {
         "tax": [
@@ -2307,7 +3869,42 @@
         }
       ],
       "icon": "history",
-      "whatsapp_message_template": "Hi CraftEgon! I need to file a Belated or Revised Income Tax Return."
+      "whatsapp_message_template": "Hi CraftEgon! I need to file a Belated or Revised Income Tax Return.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "By 31 December of AY",
+          "action": "Standard deadline for Belated (139(4)) or Revised (139(5)) ITR",
+          "rule": "Sec 139(4)/(5)",
+          "risk": "Window closes; only ITR-U allowed afterwards"
+        },
+        {
+          "timeline": "Within 24 months (or notified window) from end of AY",
+          "action": "Updated Return (ITR-U) for reporting omitted positive income",
+          "rule": "Sec 139(8A)",
+          "risk": "Additional 25%/50% tax (higher in extended slabs); cannot claim refunds/losses"
+        },
+        {
+          "timeline": "Within 30 days of upload",
+          "action": "E-verify the filed return via Aadhaar OTP / EVC / DSC",
+          "rule": "CBDT Rule",
+          "risk": "Unverified return is treated as invalid"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can business losses be carried forward via a Belated Return?",
+          "answer": "Generally no; timely filing under Section 139(1) is required to carry forward most business and capital losses (exceptions apply such as unabsorbed depreciation)."
+        },
+        {
+          "question": "Can ITR-U be filed to claim a missed refund?",
+          "answer": "No. Section 139(8A) does not permit filing an Updated Return that claims a refund or reduces tax liability."
+        },
+        {
+          "question": "Is there a limit on revising a return before 31 December?",
+          "answer": "No statutory count limit applies within the revision window, provided corrections are genuine and bona fide."
+        }
+      ]
     },
     {
       "id": "form-15ca-15cb-foreign-remittance",
@@ -2325,7 +3922,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Section 195, Rule 37BB, Forms 15CA & 15CB)",
       "short_description": "CA certification in Form 15CB and electronic filing of Form 15CA on Income Tax portal for overseas wire transfers.",
       "eligibility": [
-        "Entities or individuals remitting funds abroad to foreign vendors, employees, or associates"
+        "Indian residents, companies, or LLPs making outbound foreign currency remittances to non-residents",
+        "Part A (<= INR 5L taxable/FY), Part B (AO order), Part C (> INR 5L taxable/FY requiring CA Form 15CB), Part D (non-taxable exempt list)",
+        "Form 15CB certificate signed exclusively by an independent practicing Chartered Accountant (UDIN required)"
       ],
       "documents_required": {
         "remittance": [
@@ -2350,7 +3949,42 @@
         }
       ],
       "icon": "send",
-      "whatsapp_message_template": "Hi CraftEgon! I need Form 15CA and 15CB certification for foreign remittance."
+      "whatsapp_message_template": "Hi CraftEgon! I need Form 15CA and 15CB certification for foreign remittance.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Prior to bank wire dispatch",
+          "action": "Submit signed Form 15CA (+ Form 15CB where applicable) to AD bank",
+          "rule": "Rule 37BB",
+          "risk": "Bank halts remittance or Sec 271-I INR 1 Lakh penalty applies"
+        },
+        {
+          "timeline": "Monthly 7th post-deduction",
+          "action": "Deposit applicable Section 195 TDS before remittance/by due date",
+          "rule": "Sec 200",
+          "risk": "Interest and disallowance under Sec 40(a)(i)"
+        },
+        {
+          "timeline": "Quarterly (31 Jul/Oct/Jan, 31 May)",
+          "action": "Report non-resident payment and TDS in Form 27Q",
+          "rule": "Rule 31A",
+          "risk": "Late fees and TRACES default"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do all foreign payments require Form 15CB?",
+          "answer": "No. Taxable remittances up to INR 5 Lakhs/FY use Part A, and notified exempt personal/import items use Part D or are exempt under Rule 37BB."
+        },
+        {
+          "question": "Can Form 15CA be withdrawn if a bank rejects the transfer?",
+          "answer": "Yes, Form 15CA can generally be withdrawn within 7 days of submission if unused."
+        },
+        {
+          "question": "Who issues Form 15CB?",
+          "answer": "Only an independent practicing Chartered Accountant with a valid ICAI Certificate of Practice and UDIN."
+        }
+      ]
     },
     {
       "id": "capital-gains-computation",
@@ -2368,7 +4002,9 @@
       "statutory_framework": "Income Tax Act, 1961 (Sections 45-55, Sections 54, 54EC, 54F Exemption)",
       "short_description": "Tax structuring for sale of immovable property, unlisted equity, ESOP liquidation, and Section 54/54EC reinvestment planning.",
       "eligibility": [
-        "Individuals or entities executing significant property or share transactions"
+        "Individuals, HUFs, companies, or NRIs selling equity shares, mutual funds, unlisted shares, startups, crypto/VDAs, or immovable property",
+        "Transactions involving ESOP liquidity, slump sale, buyback, or Section 54/54EC/54F reinvestment claims",
+        "Requires purchase/sale contract notes, stamp duty/property deeds, and improvement cost records"
       ],
       "documents_required": {
         "asset": [
@@ -2393,7 +4029,42 @@
         }
       ],
       "icon": "line-chart",
-      "whatsapp_message_template": "Hi CraftEgon! I need assistance computing Capital Gains Tax."
+      "whatsapp_message_template": "Hi CraftEgon! I need assistance computing Capital Gains Tax.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "At next Advance Tax date",
+          "action": "Remit applicable advance tax on realized gains (post-gain quarters)",
+          "rule": "Sec 211 / 234C",
+          "risk": "Interest shortfall on underpaid taxes"
+        },
+        {
+          "timeline": "Within 6 months (Sec 54EC)",
+          "action": "Invest long-term property gains in notified bonds (up to INR 50L cap)",
+          "rule": "Sec 54EC",
+          "risk": "Exemption disallowed"
+        },
+        {
+          "timeline": "31 Jul / 31 Oct ITR due date",
+          "action": "Deposit unutilized Sec 54/54F proceeds into CGAS and report in ITR",
+          "rule": "Sec 54 / 54F",
+          "risk": "Taxable gain crystalizes in year of sale"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why do broker P&L reports differ from taxable capital gains?",
+          "answer": "FIFO lot rules, corporate actions, grandfathering adjustments, and Section 50C/50CA FMV rules often require manual reconciliation."
+        },
+        {
+          "question": "Can capital losses offset salary or business income?",
+          "answer": "No. Short-term or long-term capital losses can generally offset only eligible capital gains (and carry forward up to 8 AYs if filed on time)."
+        },
+        {
+          "question": "What about NRIs selling Indian property?",
+          "answer": "Buyers must withhold Section 195 TDS on NRI property sales unless a lower-deduction certificate (Sec 197) is obtained in advance."
+        }
+      ]
     },
     {
       "id": "patent-filing-advisory",
@@ -2411,7 +4082,9 @@
       "statutory_framework": "Patents Act, 1970 & Patent Rules, 2003 (Form 1, Form 2 Specification)",
       "short_description": "Prior art patentability search, provisional/complete specification drafting with patent claims, and Form 1 filing on IP India.",
       "eligibility": [
-        "Inventors, tech startups, and research institutions with novel technological inventions"
+        "Inventions meeting statutory tests of novelty, inventive step (non-obviousness), and industrial applicability under the Patents Act, 1970",
+        "Exclusions under Section 3 (such as pure software per se, abstract algorithms, business methods, or medical treatments)",
+        "Patent specifications must be drafted and filed by independent registered Patent Agents"
       ],
       "documents_required": {
         "invention": [
@@ -2436,7 +4109,42 @@
         }
       ],
       "icon": "lightbulb",
-      "whatsapp_message_template": "Hi CraftEgon! I want to file a Patent Application for our invention."
+      "whatsapp_message_template": "Hi CraftEgon! I want to file a Patent Application for our invention.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 12 months of Provisional",
+          "action": "File Complete Specification (Form 2) to preserve priority date",
+          "rule": "Sec 9 Patents Act",
+          "risk": "Provisional application deemed abandoned"
+        },
+        {
+          "timeline": "31 months (PCT) / 12 months (Conv.)",
+          "action": "File foreign priority / PCT national phase entry where expanding globally",
+          "rule": "PCT / Paris Conv.",
+          "risk": "Loss of international priority"
+        },
+        {
+          "timeline": "Within 31 months (RFE) / 6 mo (FER)",
+          "action": "Request for Examination (Form 18) and First Examination Report reply",
+          "rule": "Rule 24B Patents Rules",
+          "risk": "Application deemed withdrawn or refused"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can I pitch or publish my invention before filing a patent?",
+          "answer": "Public disclosure prior to filing can destroy novelty and bar patent protection in India and abroad. File provisional first."
+        },
+        {
+          "question": "Can a pure business method or standalone app algorithm be patented in India?",
+          "answer": "Section 3(k) bars pure mathematical/business methods or computer programs per se unless tied to technical effect/hardware integration."
+        },
+        {
+          "question": "Does CraftEgon draft or sign patent claims directly?",
+          "answer": "No. Claims drafting and Patent Office prosecution are executed exclusively by independent registered Patent Agents."
+        }
+      ]
     },
     {
       "id": "trademark-assignment-licensing",
@@ -2454,7 +4162,9 @@
       "statutory_framework": "Trade Marks Act, 1999 (Sections 37-45, Form TM-P)",
       "short_description": "Drafting commercial trademark assignment deeds (with/without goodwill) and recording title changes on Form TM-P with IP India.",
       "eligibility": [
-        "Brand owners transferring or licensing trademark rights to third parties or subsidiaries"
+        "Registered or pending trademark owners transferring ownership (Assignment) or granting permitted use (Registered User / License)",
+        "Executed stamped Assignment Deed or License Agreement (with or without goodwill)",
+        "Recordal application filed with Trade Marks Registry via Form TM-P (assignment) or Form TM-U (registered user)"
       ],
       "documents_required": {
         "assignment": [
@@ -2479,7 +4189,42 @@
         }
       ],
       "icon": "award",
-      "whatsapp_message_template": "Hi CraftEgon! I need help with Trademark Assignment or Licensing."
+      "whatsapp_message_template": "Hi CraftEgon! I need help with Trademark Assignment or Licensing.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 6 months of assignment",
+          "action": "File Form TM-P with Registry to record ownership change",
+          "rule": "Sec 45 TM Act",
+          "risk": "Extension fees/scrutiny delays on ownership title"
+        },
+        {
+          "timeline": "Within 6 months of license deed",
+          "action": "File Form TM-U for Registered User recordal (where opted)",
+          "rule": "Sec 49 TM Act",
+          "risk": "Unrecorded licensee lacks statutory enforcement standing"
+        },
+        {
+          "timeline": "At deed execution",
+          "action": "Pay state stamp duty on Assignment Deed and review GST treatment",
+          "rule": "Stamp Act / CGST",
+          "risk": "Unstamped deed inadmissible as evidence"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is a founder-to-company trademark assignment taxable?",
+          "answer": "Transfers carry stamp duty and potential GST/income tax implications depending on consideration and valuation; confirm with a CA."
+        },
+        {
+          "question": "Can a pending Form TM-A application be assigned?",
+          "answer": "Yes. Both pending and registered marks can be assigned and recorded via Form TM-P."
+        },
+        {
+          "question": "What is the difference between assignment and licensing?",
+          "answer": "Assignment permanently transfers ownership; licensing grants temporary usage permission while the original owner retains title."
+        }
+      ]
     },
     {
       "id": "design-registration",
@@ -2497,7 +4242,9 @@
       "statutory_framework": "Designs Act, 2000 & Design Rules, 2001 (Form 1)",
       "short_description": "Protecting aesthetic, ornamental, and ergonomic shapes/configurations of industrial products with the Patent Office Kolkata.",
       "eligibility": [
-        "Manufacturers and hardware designers with novel product aesthetics"
+        "New and original visual shapes, configurations, patterns, ornamentations, or GUI/product appearances applied by industrial process",
+        "Must NOT be disclosed publicly anywhere before the filing date (strict novelty)",
+        "Excludes purely functional engineering features, trademarks, or artistic works covered separately under Copyright"
       ],
       "documents_required": {
         "design": [
@@ -2521,7 +4268,42 @@
         }
       ],
       "icon": "pen-tool",
-      "whatsapp_message_template": "Hi CraftEgon! I want to register an Industrial Design for my product."
+      "whatsapp_message_template": "Hi CraftEgon! I want to register an Industrial Design for my product.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Prior to product launch",
+          "action": "File Design Application (Form 1) with Locarno class and view drawings",
+          "rule": "Designs Act 2000",
+          "risk": "Prior public launch destroys novelty"
+        },
+        {
+          "timeline": "Within 6 months of filing",
+          "action": "Respond to Design Office formality/examination objections",
+          "rule": "Rule 18 Designs Rules",
+          "risk": "Application deemed abandoned"
+        },
+        {
+          "timeline": "Before Year 10 expiry",
+          "action": "Apply to extend initial 10-year term for 5 additional years (Form 3)",
+          "rule": "Sec 11(2)",
+          "risk": "Design falls into public domain after 10 years"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "What is the maximum term of an Indian design registration?",
+          "answer": "15 years total: 10 years initially plus a single 5-year extension under Section 11."
+        },
+        {
+          "question": "Does design registration protect how a product works?",
+          "answer": "No. Functional mechanisms require patent protection; design protects purely visual/ornamental features."
+        },
+        {
+          "question": "Can I register a product design already sold on Instagram or Amazon?",
+          "answer": "Public pre-disclosure generally destroys novelty and renders a subsequent design application invalid or cancellable."
+        }
+      ]
     },
     {
       "id": "geographical-indication-advisory",
@@ -2539,7 +4321,9 @@
       "statutory_framework": "Geographical Indications of Goods Act, 1999 (Form GI-1)",
       "short_description": "Advisory for producer collectives and artisan associations to register GI tags or obtain Authorized User certification.",
       "eligibility": [
-        "Producer associations or cooperatives representing geographical agricultural/craft goods"
+        "Associations of producers, cooperatives, statutory bodies, or organizations representing legitimate regional producers",
+        "Agricultural, natural, or manufactured/handicraft goods possessing distinctive regional origin quality or reputation",
+        "Individual companies cannot monopolize a GI tag; authorized users register separately under GI Act, 1999"
       ],
       "documents_required": {
         "collective": [
@@ -2563,7 +4347,42 @@
         }
       ],
       "icon": "map",
-      "whatsapp_message_template": "Hi CraftEgon! I need advisory regarding Geographical Indication (GI) registration."
+      "whatsapp_message_template": "Hi CraftEgon! I need advisory regarding Geographical Indication (GI) registration.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "3 to 4 months post-Journal",
+          "action": "Monitor GI Journal publication opposition window",
+          "rule": "Sec 14 GI Act",
+          "risk": "Contested opposition proceedings"
+        },
+        {
+          "timeline": "Every 10 years",
+          "action": "Renew registered GI tag / Authorized User certificate",
+          "rule": "Sec 18 GI Act",
+          "risk": "Lapse of registered GI/user standing"
+        },
+        {
+          "timeline": "Post-GI Grant",
+          "action": "Onboard eligible regional producers as Authorized Users (Form GI-3)",
+          "rule": "Sec 17 GI Act",
+          "risk": "Producers cannot legally affix GI logo"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a single private company own a GI tag exclusively?",
+          "answer": "No. A GI tag is a collective regional right registered by a representative association or statutory authority."
+        },
+        {
+          "question": "Can an individual producer register as an Authorized User?",
+          "answer": "Yes, eligible producers within the defined geographic region apply via Form GI-3 once the GI is registered."
+        },
+        {
+          "question": "How long does GI registration last?",
+          "answer": "10 years, renewable indefinitely every 10 years under Section 18."
+        }
+      ]
     },
     {
       "id": "posh-policy-icc-setup",
@@ -2581,7 +4400,9 @@
       "statutory_framework": "Sexual Harassment of Women at Workplace (Prevention, Prohibition and Redressal) Act, 2013",
       "short_description": "Mandatory workplace POSH policy formulation, external member appointment facilitation, and annual report filing with District Officer.",
       "eligibility": [
-        "Any workplace employing 10 or more employees (statutory obligation under Section 4)"
+        "Every Indian workplace (company, LLP, branch, NGO, or firm) employing 10 or more employees (permanent, contract, intern, or remote)",
+        "Requires mandatory constitution of an Internal Committee (IC) headed by a senior woman presiding officer plus an external member",
+        "Annual reporting of POSH case counts to the District Officer (and Board Report disclosure for companies)"
       ],
       "documents_required": {
         "workplace": [
@@ -2605,7 +4426,42 @@
         }
       ],
       "icon": "users",
-      "whatsapp_message_template": "Hi CraftEgon! We need to implement POSH Policy and setup our Internal Committee."
+      "whatsapp_message_template": "Hi CraftEgon! We need to implement POSH Policy and setup our Internal Committee.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Immediately at 10+ headcount",
+          "action": "Adopt POSH Policy and issue formal IC Constitution Order",
+          "rule": "Sec 4 POSH Act 2013",
+          "risk": "Up to INR 50,000 fine; license cancellation on repeat breach"
+        },
+        {
+          "timeline": "Annually (31 Jan / notified date)",
+          "action": "Submit IC Annual Report to District Officer",
+          "rule": "Sec 21 POSH Act",
+          "risk": "Statutory penalty and adverse compliance rating"
+        },
+        {
+          "timeline": "Annually in Board Report",
+          "action": "Disclose POSH Act compliance status inside Director's Report",
+          "rule": "Companies Rules 2014",
+          "risk": "MCAROC disclosure defect under Sec 134"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Do remote-only startups with 10+ employees need an IC?",
+          "answer": "Yes. The statutory threshold counts total personnel associated with the employer, including remote, contract, and probationary staff."
+        },
+        {
+          "question": "Who can serve as the External Member of the IC?",
+          "answer": "An individual from an NGO/association committed to women's issues or familiar with sexual harassment law (with zero employment conflict)."
+        },
+        {
+          "question": "Must a company disclose POSH compliance in its ROC Board Report?",
+          "answer": "Yes, companies must include a statement confirming compliance with provisions relating to constitution of the Internal Committee."
+        }
+      ]
     },
     {
       "id": "hr-policy-employee-handbook",
@@ -2623,7 +4479,9 @@
       "statutory_framework": "Industrial Employment (Standing Orders) Act, 1946 & State Shop Acts",
       "short_description": "Comprehensive corporate employee handbook covering leave policies, remote work, code of conduct, performance management, and grievance escalation.",
       "eligibility": [
-        "Growing startups and established companies standardizing human resource governance"
+        "Growing startups, SMEs, and multi-state teams standardizing workplace policies beyond ad-hoc offer letters",
+        "Entities aligning leave, attendance, code of conduct, remote work, and disciplinary policies with Indian labour codes and state S&E Acts",
+        "Not a substitute for statutory Standing Orders where factory/industrial thresholds apply"
       ],
       "documents_required": {
         "organization": [
@@ -2647,7 +4505,42 @@
         }
       ],
       "icon": "book-open",
-      "whatsapp_message_template": "Hi CraftEgon! We need a comprehensive HR Policy and Employee Handbook."
+      "whatsapp_message_template": "Hi CraftEgon! We need a comprehensive HR Policy and Employee Handbook.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "At onboarding",
+          "action": "Collect signed employee acknowledgment of handbook policies",
+          "rule": "Internal Governance",
+          "risk": "Weak evidentiary basis during disputes"
+        },
+        {
+          "timeline": "Annually / on law change",
+          "action": "Review leave, holiday, maternity, gratuity, and POSH clauses",
+          "rule": "State S&E / Central Acts",
+          "risk": "Outdated clauses conflicting with amended statutes"
+        },
+        {
+          "timeline": "At 10/20/100 headcount gates",
+          "action": "Trigger POSH, PF/ESIC, bonus, and Standing Orders applicability reviews",
+          "rule": "Labour Laws",
+          "risk": "Missed statutory registration thresholds"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Can a US/UK employee handbook template be used directly in India?",
+          "answer": "No. Foreign templates omit statutory Indian rules such as Maternity Benefit, Gratuity, POSH, Section 27 limits, and state leave rules."
+        },
+        {
+          "question": "Does an Employee Handbook override statutory law?",
+          "answer": "No. Mandatory statutory minimums always prevail over stricter or less favorable policy clauses."
+        },
+        {
+          "question": "Must every employee sign acknowledgment?",
+          "answer": "Yes, documented acceptance ensures policies are enforceable during HR or disciplinary reviews."
+        }
+      ]
     },
     {
       "id": "esic-epfo-registration-compliance",
@@ -2665,7 +4558,9 @@
       "statutory_framework": "Employees' Provident Funds Act, 1952 & ESI Act, 1948",
       "short_description": "EPF and ESIC establishment registration, UAN generation, monthly ECR filing, and contribution challan settlement.",
       "eligibility": [
-        "Establishments employing 20+ workers (EPF) or 10+ workers in notified areas (ESIC)"
+        "EPFO: mandatory for establishments employing 20 or more persons (voluntary registration permitted below 20)",
+        "ESIC: mandatory for covered establishments with 10 or more employees earning up to INR 21,000/month (INR 25,000 for PwD) in notified areas",
+        "Integrated registration triggered via SPICe+/AGILE-PRO-S for new companies or Shram Suvidha Portal for existing entities"
       ],
       "documents_required": {
         "establishment": [
@@ -2689,7 +4584,42 @@
         }
       ],
       "icon": "user-plus",
-      "whatsapp_message_template": "Hi CraftEgon! We need ESIC and EPFO registration and compliance setup."
+      "whatsapp_message_template": "Hi CraftEgon! We need ESIC and EPFO registration and compliance setup.",
+      "tier": 1,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Monthly 15th",
+          "action": "Deposit EPF ECR contribution and ESI monthly contribution",
+          "rule": "EPF / ESI Acts",
+          "risk": "Statutory interest (12% p.a.) and damages up to 25%+"
+        },
+        {
+          "timeline": "Within 1 month of crossing 20/10",
+          "action": "Complete registration and allot UAN / IP numbers to eligible staff",
+          "rule": "EPF / ESI Acts",
+          "risk": "Backdated contribution demand and penalty"
+        },
+        {
+          "timeline": "Half-yearly / Annual",
+          "action": "Maintain statutory registers, inspection books, and KYC updates",
+          "rule": "Labour Rules",
+          "risk": "Inspection deficiency notices"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "We got a PF/ESI number automatically during incorporation. Must we pay immediately?",
+          "answer": "Companies incorporated via SPICe+/AGILE-PRO-S receive numbers automatically; actual contribution liability triggers upon crossing statutory employee thresholds (verify dormant status rules)."
+        },
+        {
+          "question": "Do contractors count toward the 20-employee EPFO threshold?",
+          "answer": "Contract workers deployed through contractors generally count toward total establishment strength for coverage checks."
+        },
+        {
+          "question": "What is the monthly due date for PF and ESI payments?",
+          "answer": "The 15th day of the following month."
+        }
+      ]
     },
     {
       "id": "shop-establishment-trade-license",
@@ -2707,7 +4637,9 @@
       "statutory_framework": "State Shops and Commercial Establishments Act & Municipal Corporation Acts",
       "short_description": "State labour department shop registration (Gumasta) and municipal trade license for commercial office premises.",
       "eligibility": [
-        "Commercial offices, retail units, tech development centres in municipal limits"
+        "Every commercial office, retail store, IT workspace, warehouse, or service establishment operating within municipal/state boundaries",
+        "Governed separately by each state's Shops & Commercial Establishments Act and municipal Trade License bylaws",
+        "Required frequently for corporate bank account opening, payment gateway KYC, and local labour inspections"
       ],
       "documents_required": {
         "premises": [
@@ -2732,7 +4664,42 @@
         }
       ],
       "icon": "store",
-      "whatsapp_message_template": "Hi CraftEgon! I need a Shop & Establishment / Trade License."
+      "whatsapp_message_template": "Hi CraftEgon! I need a Shop & Establishment / Trade License.",
+      "tier": 1,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Within 30 days of opening",
+          "action": "Apply for state Shops & Establishments Registration",
+          "rule": "State S&E Act",
+          "risk": "Municipal/labour fine and inspection notice"
+        },
+        {
+          "timeline": "Annually / Multi-year (by state)",
+          "action": "Renew Municipal Trade License prior to FY expiry",
+          "rule": "Municipal Act",
+          "risk": "Late penalty or sealing notice"
+        },
+        {
+          "timeline": "Within 15-30 days of change",
+          "action": "Report address, headcount, or closure amendments",
+          "rule": "State S&E Act",
+          "risk": "Ongoing renewal demand on defunct premises"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is Shop & Establishment registration different from a Municipal Trade License?",
+          "answer": "Yes. Shop & Establishment is a state labour law registration; Trade License is issued by the local municipal corporation/panchayat."
+        },
+        {
+          "question": "Are renewal rules the same across India?",
+          "answer": "No. Some states issue lifetime certificates while others require annual or 3-to-5-year renewals."
+        },
+        {
+          "question": "Do home-based or virtual offices always need a Trade License?",
+          "answer": "Requirements depend on specific local municipal bylaws and whether physical commercial activity occurs at the premises."
+        }
+      ]
     },
     {
       "id": "ai-governance-policy-framework",
@@ -2750,7 +4717,9 @@
       "statutory_framework": "MeitY Advisory on Generative AI, IT Act 2000 & DPDP Act 2023",
       "short_description": "Enterprise guidelines for workplace AI adoption, proprietary source code leakage protection, model bias mitigation, and compliance.",
       "eligibility": [
-        "Tech companies, SaaS platforms, and enterprises using GenAI / LLMs in daily operations"
+        "Enterprises, SaaS builders, agencies, and regulated teams deploying generative AI, LLMs, or automated decision tools",
+        "Organizations handling client IP, source code, or personal data subject to DPDP Act, 2023 and contractual NDAs",
+        "Not a statutory certification; delivers operational internal governance policies and risk controls"
       ],
       "documents_required": {
         "tech": [
@@ -2774,7 +4743,42 @@
         }
       ],
       "icon": "cpu",
-      "whatsapp_message_template": "Hi CraftEgon! We need an Enterprise AI Governance & Acceptable Use Policy."
+      "whatsapp_message_template": "Hi CraftEgon! We need an Enterprise AI Governance & Acceptable Use Policy.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Prior to enterprise rollout",
+          "action": "Publish Acceptable Use Policy and vendor/model data-training review",
+          "rule": "Internal / Contract",
+          "risk": "Confidential data leakage and client NDA breach"
+        },
+        {
+          "timeline": "Quarterly / Semi-annual",
+          "action": "Update approved tool register, prompt hygiene, and bias testing logs",
+          "rule": "DPDP / ISO 42001 ref",
+          "risk": "Shadow AI exposure"
+        },
+        {
+          "timeline": "Contract renewal",
+          "action": "Verify AI indemnity, IP ownership, and zero-training clauses in vendor MSAs",
+          "rule": "Contract Law",
+          "risk": "Unclear ownership of AI-assisted deliverables"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is there a single standalone AI Act in India today?",
+          "answer": "India currently regulates AI through a mix of existing statutes (IT Act, DPDP Act 2023, Copyright Act, sectoral RBI/SEBI rules) and MeitY advisories."
+        },
+        {
+          "question": "Can AI-generated code or artwork always be copyrighted in India?",
+          "answer": "Copyright law centers on human authorship; document human creative contribution and avoid risking client IP warranties."
+        },
+        {
+          "question": "Does this service provide ISO/IEC 42001 accredited certification?",
+          "answer": "No. Accredited ISO certification can only be issued by an accredited third-party certification body; we coordinate readiness documentation."
+        }
+      ]
     },
     {
       "id": "esg-sustainability-framework",
@@ -2792,7 +4796,9 @@
       "statutory_framework": "SEBI BRSR Guidelines, Companies Act 2013 (Section 135 CSR)",
       "short_description": "Environmental, Social, and Governance compliance blueprint, carbon accounting policies, and Business Responsibility reporting (BRSR).",
       "eligibility": [
-        "Corporations seeking ESG certifications, institutional investment, or global supply chain integration"
+        "Mid-market suppliers, exporters, funded startups, and corporates preparing Environment, Social & Governance disclosures",
+        "Value-chain partners responding to BRSR Core (top 1,000 listed entity) upstream/downstream data questionnaires",
+        "Statutory BRSR assurance for listed companies is performed exclusively by independent qualified assurance providers"
       ],
       "documents_required": {
         "corporate": [
@@ -2816,7 +4822,42 @@
         }
       ],
       "icon": "leaf",
-      "whatsapp_message_template": "Hi CraftEgon! We need an ESG Governance & Sustainability Framework."
+      "whatsapp_message_template": "Hi CraftEgon! We need an ESG Governance & Sustainability Framework.",
+      "tier": 2,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Annual FY Cycle",
+          "action": "Compile Scope 1/2 energy, waste, water, diversity, and governance KPIs",
+          "rule": "SEBI BRSR / Customer",
+          "risk": "Missed enterprise tender or supply-chain scoring"
+        },
+        {
+          "timeline": "Board Review Cycle",
+          "action": "Approve Code of Conduct, Whistleblower, Anti-Bribery, and DEI policies",
+          "rule": "Corporate Governance",
+          "risk": "Institutional investor governance gaps"
+        },
+        {
+          "timeline": "Annual filing (listed entities)",
+          "action": "Align BRSR disclosures with Annual Report timelines",
+          "rule": "SEBI LODR",
+          "risk": "Listed entity regulatory non-compliance"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Is BRSR mandatory for Private Limited startups?",
+          "answer": "No. SEBI BRSR applies directly to the top 1,000 listed companies by market cap, though suppliers to those entities increasingly receive ESG data requests."
+        },
+        {
+          "question": "Do you issue carbon-neutral or ESG ratings?",
+          "answer": "No. We coordinate policy frameworks and data readiness packs; third-party ratings/assurance must be issued by independent accredited bodies."
+        },
+        {
+          "question": "Can we reuse existing POSH and HR policies inside ESG?",
+          "answer": "Yes. Statutory social disclosures (POSH, safety, diversity, grievance) integrate directly into the 'S' pillar."
+        }
+      ]
     },
     {
       "id": "co-founder-agreement-sha",
@@ -2834,7 +4875,9 @@
       "statutory_framework": "Companies Act, 2013 & Indian Contract Act, 1872",
       "short_description": "Structuring founder equity split, reverse vesting schedules, drag-along/tag-along rights, IP assignment, and deadlock resolution.",
       "eligibility": [
-        "Startup co-founders, seed stage companies, and angel funded entities"
+        "Two or more co-founders incorporating or operating a startup, or existing shareholders entering angel/seed investment rounds",
+        "Agreements covering equity split, reverse vesting, cliff, IP assignment, decision rights, deadlocks, and exit/buyback clauses",
+        "Final contested disputes and formal shareholder litigation are handled exclusively by enrolled advocates (Tier 3)"
       ],
       "documents_required": {
         "founders": [
@@ -2858,7 +4901,42 @@
         }
       ],
       "icon": "shield",
-      "whatsapp_message_template": "Hi CraftEgon! I need a customized Co-Founder Agreement and SHA drafted."
+      "whatsapp_message_template": "Hi CraftEgon! I need a customized Co-Founder Agreement and SHA drafted.",
+      "tier": 3,
+      "post_registration_deadlines": [
+        {
+          "timeline": "Before equity issuance / launch",
+          "action": "Execute Co-Founder Agreement with IP assignment and vesting schedule",
+          "rule": "Indian Contract Act",
+          "risk": "Deadlocks or departing founder retaining unvested equity"
+        },
+        {
+          "timeline": "Within 30 days of SHA signing",
+          "action": "Incorporate critical SHA rights into company AOA (Form MGT-14)",
+          "rule": "Sec 14 / 117",
+          "risk": "Shareholder clauses may be unenforceable against the company"
+        },
+        {
+          "timeline": "At each funding round",
+          "action": "Amend SHA / AOA and update Register of Members & Cap Table",
+          "rule": "Companies Act 2013",
+          "risk": "Conflicting investor rights"
+        }
+      ],
+      "faqs": [
+        {
+          "question": "Why isn't a signed Co-Founder Agreement alone enough for investor rounds?",
+          "answer": "Indian courts have held that shareholder rights contradicting or absent from the Articles of Association (AOA) may not bind the company."
+        },
+        {
+          "question": "What if a co-founder leaves after 6 months holding 40% equity?",
+          "answer": "Without a reverse vesting clause and transfer mechanics executed upfront, the company generally cannot compel the departing founder to forfeit issued shares."
+        },
+        {
+          "question": "Does stamp duty apply to Shareholders' Agreements?",
+          "answer": "Yes. Executed agreements should be stamped under the relevant state Stamp Act."
+        }
+      ]
     }
   ]
 }

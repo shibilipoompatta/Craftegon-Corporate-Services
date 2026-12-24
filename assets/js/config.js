@@ -2,8 +2,9 @@
   'use strict';
 
   var config = {
-    brandName: 'CraftEgon Corporate Services',
-    brandShort: 'CraftEgon CCS',
+    brandName: 'CraftEgon Corporate Services (CCS)',
+    brandShort: 'CCS',
+    brandFull: 'CraftEgon Corporate Services (CCS)',
     legalEntity: 'CraftEgon LLP',
     headquarters: 'Markaz Knowledge City HQ, Kozhikode, Kerala 673580',
     secondaryOffice: 'Technopark Phase 1, Thiruvananthapuram, Kerala 695581',

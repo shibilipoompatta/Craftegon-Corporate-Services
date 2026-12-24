@@ -200,14 +200,13 @@ def render_service_card(service, cat_slug):
     is_govt_var = bool((service.get("pricing") or {}).get("is_govt_fee_variable"))
     govt_note = "+ Govt Fees at Actuals + Taxes" if is_govt_var else "+ Applicable Taxes"
 
-    tier_badge = (
-        '<span class="ccs-mono-tag ccs-badge-ice">DEEP DOSSIER</span>'
-        if is_phase_1
-        else '<span class="ccs-mono-tag ccs-badge-brass">HUB FILING</span>'
-    )
+    tier = int(service.get("tier") or 2)
+    tier_label = "TIER 1 | DIRECT OPS" if tier == 1 else ("TIER 3 | ADVOCATE" if tier == 3 else "TIER 2 | CA / CS / IP")
+    tier_cls = "ccs-badge-live" if tier == 1 else ("ccs-badge-brass" if tier == 3 else "ccs-badge-ice")
+    tier_badge = f'<span class="ccs-mono-tag {tier_cls}">{tier_label}</span>'
 
-    primary_href = escape(product_path, quote=True) if is_phase_1 else "#inquiry"
-    primary_label = "View Full Dossier" if is_phase_1 else "Request Brief"
+    primary_href = escape(product_path, quote=True)
+    primary_label = "View Full Details"
 
     wa_raw = service.get("whatsapp_message_template") or f"Hi CraftEgon Desk, I need guidance on {service.get('title', 'corporate compliance')}."
     wa_text = scrub_plain(wa_raw)

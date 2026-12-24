@@ -8,8 +8,8 @@ zero emojis, zero em/en dashes.
 """
 from html import escape
 
-ASSET_VER = "4"
-BRAND = "CraftEgon Corporate Services"
+ASSET_VER = "5"
+BRAND = "CraftEgon Corporate Services (CCS)"
 LEGAL_ENTITY = "CraftEgon LLP"
 OFFICE_HQ = "Markaz Knowledge City HQ, Kozhikode, Kerala 673580"
 OFFICE_TECH = "Technopark Phase 1, Thiruvananthapuram, Kerala 695581"
@@ -82,7 +82,7 @@ def render_header(active=""):
   <div class="ccs-print-only mb-4 pb-3 border-b border-hairline">
     <div class="flex items-center justify-between gap-4">
       <div>
-        <p class="font-display text-lg font-bold tracking-wider">CRAFTEGON CORPORATE SERVICES</p>
+        <p class="font-display text-lg font-bold tracking-wider">CRAFTEGON CORPORATE SERVICES (CCS)</p>
         <p class="text-xs">{LEGAL_ENTITY} | {OFFICE_HQ} | {OFFICE_TECH}</p>
       </div>
       <div class="text-right text-xs font-mono">
@@ -94,12 +94,9 @@ def render_header(active=""):
 
   <header class="sticky top-0 z-40 ccs-header-surface">
     <div class="ccs-container h-16 lg:h-[72px] flex items-center justify-between gap-2 sm:gap-3">
-      <a href="/" class="flex items-center gap-2 shrink-0 min-h-[44px]" aria-label="CraftEgon Corporate Services Home">
-        <img src="/assets/images/logo.svg" alt="CraftEgon" width="36" height="36" data-lcp="true" fetchpriority="high" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0">
-        <span class="flex flex-col leading-none">
-          <span class="font-display text-[13px] sm:text-base font-bold text-ink-primary tracking-[0.04em] sm:tracking-[0.08em] whitespace-nowrap">CRAFTEGON</span>
-          <span class="ccs-mono-tag text-brass mt-0.5 whitespace-nowrap">CCS</span>
-        </span>
+      <a href="/" class="flex items-center gap-2.5 shrink-0 min-h-[44px]" aria-label="CraftEgon Corporate Services (CCS) Home">
+        <img src="/assets/images/logo.svg?v={ASSET_VER}" alt="CraftEgon Corporate Services (CCS)" width="36" height="36" data-lcp="true" fetchpriority="high" class="w-8 h-8 sm:w-9 sm:h-9 shrink-0">
+        <span class="font-display text-lg sm:text-xl font-bold text-ink-primary tracking-[0.10em] whitespace-nowrap">CCS</span>
       </a>
 
       <nav class="hidden lg:flex items-center gap-0.5" aria-label="Primary navigation">
@@ -245,8 +242,8 @@ def render_footer(include_constellation=False, include_calculator=False, include
     <div class="ccs-container py-12">
       <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
         <div>
-          <p class="font-display text-base font-bold text-ink-primary tracking-[0.08em]">CRAFTEGON</p>
-          <p class="ccs-mono-tag text-brass mt-1">{LEGAL_ENTITY} | CORPORATE SERVICES</p>
+          <p class="font-display text-sm font-bold text-ink-primary tracking-[0.06em]">CRAFTEGON CORPORATE SERVICES (CCS)</p>
+          <p class="ccs-mono-tag text-brass mt-1">{LEGAL_ENTITY} | INDIA STATUTORY OPERATIONS</p>
           <p class="text-xs text-ink-muted mt-3 leading-relaxed">Statutory compliance coordination across MCA V3, GSTN, CBDT, and IP India. Published fees are indicative coordination fees: Total = Coordination Fee + Actual Government Disbursements + Taxes.</p>
         </div>
 
